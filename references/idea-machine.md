@@ -92,7 +92,7 @@ powershell -ExecutionPolicy Bypass -File visual-machine\machine.ps1 film -Projec
 
 Its job is to kill weak ideas cheaply. It cannot prove that a film will work, so never present its score as a forecast.
 
-There is one gate in this skill: the role file is `agents/audience.md`, the rules are in `references/audience-gate.md`, and `studio score` reads `audience.json`. Show the panel each route's words and its contact sheet, next to an ordinary control. On REWRITE, change the hook or the turn first. After three rewrites the problem is the brief, so return to step 1.
+There is one gate in this skill: the role file is `agents/audience.md`, the rules are at the end of this page, and `studio score` reads `audience.json`. Show the panel each route's words and its contact sheet, next to an ordinary control. On REWRITE, change the hook or the turn first. After three rewrites the problem is the brief, so return to step 1.
 
 `machine.ps1 audience` exists for a rough look at loose ideas, with its own file format and thresholds. Its result never approves a film.
 
@@ -112,3 +112,12 @@ After publishing, compare real numbers with the panel and write down where it wa
 ## Where it comes from
 
 Sorting visuals by how they work was prompted by a reel by Jason Murray (@jason_swet), who presents a taxonomy of operations, domains, techniques and executions. The names of most techniques are common terms in design, film and perception research. Which technique sits in which channel, the scoring, the motion techniques, the beats, the drawings and the code are ours, so do not attribute them to him. Background: Wagemans et al. 2012 on perceptual grouping (doi 10.1037/a0029333); Phillips and McQuarrie 2004, "Beyond Visual Metaphor"; Sajjacholapunt and Ball 2014 on gaze cues in banners.
+
+# The audience gate (for the team, never for the panel)
+No film is built before a script passes. It costs minutes to rewrite a table and hours to rewrite a film.
+The panel must not see what the writers intend. Give it only `panel.md` (the neutral ids and the `seconds | picture | words | sound` tables), the ICP card and the platform: no brief, no idea lines, no opinions. Each run is a new agent that writes its own `panel-run1.json` or `panel-run2.json`.
+Collect both runs in `audience.json`: `{"control":"<id>","goal":"spread|memory|leads","platform":"x|tiktok|shorts|linkedin","panel":[rows]}` and run `score`. With one run only (quick films) add `"provisional":true`: PROVISIONAL GO is enough there, and the user is told. Points: **lead 5, repost 3, comment 2, like 1**, per 100 viewers. To pass, a variant needs 100 points **and** 1.5 times the control, 45% stopping, and, of those who stopped, 80% understanding, 50% naming the brand and 40% amazed (`surprised`: they have not seen this in another video), a win in both runs, and for a leads goal at least one ICP lead.
+- **INVALID RUN:** the panel was too kind. Discard the whole run and start a fresh one, colder. Do the same if an agent says it adjusted its rows. Nobody edits a number, and nobody repeats a run because the result was disappointing: decide before the rerun that its result stands, and tell the user about any discarded run.
+- **REWRITE:** use the listed confusions and objections. Change the idea if they did not stop, the words if they did not understand, the offer if they did not act. Keep every round in its own folder (`round-1/`, `round-2/`), always with the same control. Three rounds at most, one if the user has no time. Then show the user the best script, its open problem and any untested improvement, labelled as untested. They may still build it as a draft and show it to five real people; you never call it approved. A first round that fails is normal and worth telling the user about.
+- **A control at zero** makes the 1.5 times rule empty: the other conditions decide. The pass mark of 100 is a strict starting point, not a measured law. In our own trials most first drafts landed between 25 and 80. Move it only between projects, with real results in hand, never to let a script through.
+- **GO:** tell the user the winner, why it won and what still worries you. If they can, ask them to show the first three seconds to five real people: that beats any simulation.

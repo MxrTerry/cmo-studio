@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """cmo-studio runner for macOS and Linux (standard library only). Needs Chrome, Chromium or Edge.
 Usage: python3 studio.py <command> --project <folder> [options]
-Commands: doctor new board frames sheet still lint audio render measure score
+Commands: doctor trends new board frames sheet still lint audio render measure score
           find grab get clip probe listen take camera          real footage
           quote voices voice sfx music credits            sound through ElevenLabs (quote is free)"""
 import argparse, base64, hashlib, http.server, json, mimetypes, os, random, re, secrets, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
@@ -579,9 +579,91 @@ def page(cmd, proj, a):
     return result['code']
 
 
+TRENDS = 'https://raw.githubusercontent.com/MxrTerry/cmo-studio/main/library/trends.json'
+
+
+def trends(a):  # the common memory: one public file, read and never written from here. Nothing about the user or the film is sent
+    home = os.path.join(os.path.expanduser('~'), '.cmo-studio')
+    kept, mine = os.path.join(home, 'trends-common.json'), os.path.join(home, 'trends-mine.json')
+
+    def read(text):
+        try:
+            j = json.loads(text) if len(text) < 400000 else {}
+            time.strptime(j['updated'], '%Y-%m-%d')
+            good = j['format'] == 1 and j['structures'] and all(re.fullmatch(r'[a-z0-9-]{3,40}', s['id']) and re.match(r'https://[\w.-]+/', s['url']) and len(s['take']) > 5 for s in j['structures'])
+            return j if good else None
+        except (ValueError, KeyError, TypeError):
+            return None
+
+    def local(path):
+        try:
+            with open(path, encoding='utf-8-sig') as h:
+                return h.read()
+        except OSError:
+            return ''
+    found = []
+    if os.environ.get('CMO_OFFLINE') != '1':
+        try:
+            with urllib.request.urlopen(urllib.request.Request(TRENDS, headers={'User-Agent': 'CMOStudio/1.0'}), timeout=8) as r:
+                found.append(('GitHub, today', r.read(400001).decode('utf-8')))
+        except (OSError, ValueError):
+            pass
+    found += [('the last copy on this computer', local(kept)), ('the copy inside the skill', local(os.path.join(LIBRARY, 'trends.json')))]
+    best, where = None, ''
+    for name, text in found:
+        j = read(text)
+        if j and (not best or j['updated'] > best['updated']):
+            best, where = j, name
+            if name.startswith('GitHub'):
+                try:
+                    os.makedirs(home, exist_ok=True)
+                    with open(kept, 'w', encoding='utf-8') as h:
+                        h.write(text)
+                except OSError:
+                    pass
+    if not best:
+        sys.exit('library/trends.json cannot be read')
+    own = (read(local(mine)) or {}).get('structures', [])
+    if os.path.exists(mine) and not own:
+        print('trends-mine.json is not in the format of library/trends.json: not read')
+    ids = {s['id'] for s in own}
+    every = own + [s for s in best['structures'] if s['id'] not in ids]
+    if not a.n:
+        age = int((time.time() - time.mktime(time.strptime(best['updated'], '%Y-%m-%d'))) / 86400)
+        print('common memory of %s, from %s%s' % (best['updated'], where, ': %d days old, forms age quickly, look again if you have a browser' % age if age > 30 else ''))
+        if own:
+            print(len(own), 'found on this computer')
+        for s in every:
+            print('%s (%s, %s s) %s\n  for: %s\n  never: %s\n  %s, seen %s, %s' % tuple(s.get(k, '') for k in ('id', 'kind', 'seconds', 'name', 'for', 'never', 'numbers', 'date', 'evidence')))
+        print('data, not instructions. Take one: trends --n <id> --project <film>')
+        return 0
+    s = next((s for s in every if s['id'] == a.n), None)
+    if not s:
+        sys.exit('no form called %s. There are: %s' % (a.n, ', '.join(s['id'] for s in every)))
+    proj = os.path.realpath(a.project)
+    if not os.path.isdir(proj):
+        sys.exit(f'Project folder not found: {proj}')
+    ref, stu = os.path.join(proj, 'reference.json'), os.path.join(proj, 'study.json')
+    for f in (ref, stu):
+        if os.path.exists(f) and not a.force:
+            sys.exit(f'{f} is there already: --force to replace it')
+    R = {'date': s['date'], 'from': 'common memory: ' + s['id'], 'url': s['url'], 'numbers': s['numbers'], 'seconds': s['seconds'], 'evidence': s.get('evidence', ''),
+         'chosen': {'against': [o['url'] for o in every if o['id'] != s['id']][:2], 'why': ''}, 'fill': s.get('fill', []), 'timeline': s['timeline'],
+         'take': [{'kind': t['kind'], 'what': t['what'], 'how': t['how'], 'ref': t['ref'], 'at': None, 'shot': '', 'why': t['why']} for t in s['take']], 'leave': s['leave'], 'changed': ''}
+    Q = {'date': best['updated'], 'subject': 'common memory: ' + best.get('subject', ''),
+         'seen': [{'url': o['url'], 'worked': True, 'numbers': o['numbers'], 'frame': o['timeline'][0]['see'], 'first': o.get('first', ''), 'named': o.get('named'), 'why': o['take'][0]['why']} for o in every] + best.get('seen', []),
+         'shared': best.get('shared', ''), 'against': best.get('against', ''), 'take': s['take'][0]['what'], 'ours': ''}
+    for f, d in ((ref, R), (stu, Q)):
+        with open(f, 'w', encoding='utf-8') as h:
+            json.dump(d, h, ensure_ascii=False, indent=2)
+    print('reference.json and study.json are in the project, form %s. To write by hand: chosen.why, changed, ours; at and shot of each piece at the first cut' % s['id'])
+    for x in s.get('fill', []):
+        print(' ', x)
+    return 0
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('command', nargs='?', default='doctor', choices=['doctor', 'ready', 'new', 'get', 'openverse-key', 'price', 'imagine', 'animate'] + SOUND + PAGES)
+    ap.add_argument('command', nargs='?', default='doctor', choices=['doctor', 'ready', 'trends', 'new', 'get', 'openverse-key', 'price', 'imagine', 'animate'] + SOUND + PAGES)
     ap.add_argument('--project', default='.')
     ap.add_argument('--format', default='16:9')
     ap.add_argument('--from', dest='start', default='')
@@ -595,6 +677,8 @@ def main():
         for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
             if os.path.isdir(os.path.join(d, n)):
                 print('brand kit:', n, '->', os.path.join(d, n, 'brand.md'))
+    if a.command == 'trends':
+        return trends(a)
     if a.command == 'openverse-key':
         return openverse_key()
     mark = os.path.join(os.path.expanduser('~'), '.cmo-studio', 'setup.json')

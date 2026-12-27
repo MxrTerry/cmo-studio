@@ -32,7 +32,7 @@ Whenever a real person, place or object can be filmed, the field director sends 
 1. Read the source like a buyer: what is claimed, what is shown. ICP card: who, the moment that makes them look, what they use now, what it costs them, their own words with a link.
 2. Stage (pre-seed to series A+, or personal brand 0-1k, 1k-10k, 10k+), with evidence. One goal: Spread, Memory or Leads. One verb for the viewer.
 3. The promise, the enemy, three proofs with sources, the voice in three words, what it must never look like.
-4. One current signal this audience has noticed, linked and dated (a film for strangers in a feed: `agents/on-call.md`, trend researcher). Real comments of buyers, sorted into questions, objections and requests: the exact words go into the ICP card. Five rival videos: what they all do is what we do not.
+4. One current signal this audience has noticed, linked and dated (`study.json` of the scout room, read before anything else). Real comments of buyers, sorted into questions, objections and requests: the exact words go into the ICP card. Five rival videos: what they all do is what we do not.
 5. **The sentence the film must leave behind, eight words or fewer.**
 6. What is real and available: photos, screens, places, people who agreed. Before a launch: is the name used, is the date a holiday?
 Mark every line `fact` (source), `user said` or `guess`. Guesses that change the film become questions, three at most.

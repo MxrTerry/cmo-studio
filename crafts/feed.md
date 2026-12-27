@@ -4,12 +4,12 @@ For every tall film that strangers meet while scrolling. A documentary for peopl
 **Why this page exists.** Three shorts passed all thirteen laws and stood still: 19 views in the first two and a half hours for the first one. They were well made, and they stopped the wrong people. One opened on a sad dog and named the tool after thirty-six seconds; the voice said 1.7 words a second, while a short on the same subject that worked said 3.35 without a hole. A good film with a slow door is a closed room.
 
 ## 1. Look before you write: `study.json`
-**Every time, before the words.** Formulas get old in weeks, so none is copied from here: it is found again in what works now.
-1. Search the subject of the film where it will be published (search page, or five links from the user when there is no browser). Only look: never download, never copy a picture, a sentence or a sound.
+**Every time, before the words; the scout does it (`agents/scout-room.md`), for wide films too.** Formulas get old in weeks, so none is copied from here: it is found again in what works now.
+1. Search the subject of the film where it will be published (search page; no browser: `trends` fills this file from the common memory, and says that the subject was not searched). Only look: never download, never copy a picture, a sentence or a sound.
 2. Take **five or more recent posts that worked** and **two that did not, from the same authors**. The second half is what teaches: the audience is the same, so the difference is in the film. An author's hit against their own miss says more than ten hits.
 3. For each: link, date, numbers, what the **first frame** shows, the first words, the second in which the subject is named, words in the first ten seconds, what it gives away.
 4. Write what the hits share **and the misses lack**, then the counter-example that spoils your rule. No counter-example means you did not look.
-5. Take one mechanism. Say what is ours in it: the subject, the picture, the proof.
+5. Take one mechanism. Say what is ours in it: the subject, the picture, the proof. Then the best of them is taken apart to the tenth of a second: `reference.json`.
 ```json
 { "date": "2026-12-27", "subject": "making videos with Claude",
   "seen": [ { "url": "https://...", "worked": true, "numbers": "1M views, 41K comments", "frame": "a title that stays, and the results running in a phone", "first": "names the tool and counts the effects", "named": 0.1, "why": "the promise is concrete and already visible" } ],

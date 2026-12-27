@@ -354,7 +354,7 @@ A panel of richly written fictional personas looks convincing and is close to gu
 Expected actions per 1,000 views = 1,000 x base rate for the platform x relative index.
 - Relative index = this variant's simulated action rate / the control's simulated action rate, **capped between 0.5 and 2.0** and shrunk halfway to 1. Example: raw 1.8 becomes 1.4. [craft, reflects over-estimated effects in F5]
 - Weighted points = likes x 1 + comments x 2 + reposts x the user's weight. Compute it on the expected counts above, never on raw panel counts.
-- Use the score to **rank drafts and to reject**, not to approve. The pass rule used by this skill is in `references/audience-gate.md`; check these four as well: understood by second 5; brand identified at the end; beats the control in both orders; no false or unprovable claim.
+- Use the score to **rank drafts and to reject**, not to approve. The pass rule used by this skill is in `references/idea-machine.md`, last part; check these four as well: understood by second 5; brand identified at the end; beats the control in both orders; no false or unprovable claim.
 - For lead generation, points from likes are nearly irrelevant. Score "would click", "would forward to a colleague" and ICP match.
 - Stop after 3 revision rounds. More optimisation against a synthetic panel fits the panel, not the public.
 

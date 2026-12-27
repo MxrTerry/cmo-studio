@@ -87,10 +87,6 @@ Short films with large reach, and how to make a burst, a passage or a hook: `cra
 | Everything at once | 4 panels, then one takes the frame | showreel, changelog |
 
 ## 6. Study a new video
-When the user sends a link they love, measure it before imitating it.
-1. Open the page in a browser tool and make sure the video plays. Paste `engine/watch.js` into the JavaScript tool, then run `const r = await watchVideo(document.querySelector('video'), {from:0, to:40}); r.stats`. Long films: several calls.
-2. Append `r.sheet` to the page and take a screenshot to see the shots. Read the frames for composition, type and colour.
-3. For a file the user owns: put it in the project and run `studio measure -Film name.mp4`, which adds tempo and loudness.
-4. Write an entry like the ones above: structure in beats, picture, why it works, what to take, what not to take. Add it to the user's own `my-edit-library.md`, not to this file.
+The reverse engineer does it, step by step: `agents/scout-room.md` B. For a file the user owns, put it in the project and run `studio measure -Film name.mp4`, which adds tempo and loudness. An entry worth keeping goes in the user's own `my-edit-library.md`, not in this file: structure in beats, picture, why it works, what to take, what to leave.
 
 Do not download the video from the platform, and do not lift frames, clips or music from it.

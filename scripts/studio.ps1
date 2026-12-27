@@ -4,6 +4,7 @@
 #           sounds                                                    real recordings from Openverse, on a page to choose by ear
 #           find | grab | get | clip | probe | listen | beats | camera                    real footage
 #           colours | masks | effects | turns | soundmap | foley | sieve               see the looks, the effects, the sound; every shot asked about everything
+#           trends                                                    the common memory: forms that held real strangers, the newest from GitHub; -N <id> puts one in the project
 #           laws                                                      length, voice, score, hook, beats, director, motion: run it on the first cut
 #           shotlist | dailies | check | log                                  the crew's gate: check must pass before a 2k or 4k master
 #           quote | voices | voice | sfx | music | credits           sound through ElevenLabs (quote is free)
@@ -28,6 +29,23 @@ function Find-Browser {
 function Write-Text($path, $text) { [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding $false)) }
 
 if (-not $env:ELEVENLABS_API_KEY) { $env:ELEVENLABS_API_KEY = [Environment]::GetEnvironmentVariable('ELEVENLABS_API_KEY', 'User') } # saved after this program was opened
+function Get-Trends { # the common memory: one public file, read and never written from here. Nothing about the user or the film is sent
+  $raw = 'https://raw.githubusercontent.com/MxrTerry/cmo-studio/main/library/trends.json'; $kept = Join-Path $env:USERPROFILE '.cmo-studio\trends-common.json'; $best = $null; $from = ''
+  $read = { param($text) try { if ($text.Length -gt 400000) { return $null }; $j = $text | ConvertFrom-Json; $day = [datetime]::MinValue; if ($j.format -ne 1 -or -not [datetime]::TryParse($j.updated, [ref]$day) -or -not @($j.structures).Count) { return $null }; foreach ($s in @($j.structures)) { if ($s.id -notmatch '^[a-z0-9-]{3,40}$' -or $s.url -notmatch '^https://[\w.-]+/' -or @($s.take).Count -lt 6) { return $null } }; $j } catch { $null } }
+  $list = @(); if ($env:CMO_OFFLINE -ne '1') { try { [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $w = [Net.HttpWebRequest]::Create($raw); $w.UserAgent = 'CMOStudio/1.0'; $w.Timeout = 8000; $w.ReadWriteTimeout = 8000; $r = $w.GetResponse(); $sr = New-Object IO.StreamReader($r.GetResponseStream(), [Text.Encoding]::UTF8); $x = $sr.ReadToEnd(); $sr.Close(); $r.Close(); $list += , @('GitHub, today', $x) } catch { } }
+  if (Test-Path -LiteralPath $kept) { $list += , @('the last copy on this computer', [IO.File]::ReadAllText($kept)) }; $list += , @('the copy inside the skill', [IO.File]::ReadAllText((Join-Path $library 'trends.json')))
+  foreach ($c in $list) { $j = & $read $c[1]; if ($j -and (-not $best -or [datetime]$j.updated -gt [datetime]$best.updated)) { $best = $j; $from = $c[0]; if ($c[0] -like 'GitHub*') { try { New-Item -ItemType Directory -Force (Split-Path $kept) | Out-Null; Write-Text $kept $c[1] } catch { } } } }
+  if (-not $best) { throw 'library/trends.json cannot be read' }; $mine = Join-Path $env:USERPROFILE '.cmo-studio\trends-mine.json'; $own = @(); if (Test-Path -LiteralPath $mine) { $m = & $read ([IO.File]::ReadAllText($mine)); if ($m) { $own = @($m.structures) } else { "trends-mine.json is not in the format of library/trends.json: not read" } }
+  $all = @($own) + @(@($best.structures) | Where-Object { @($own | ForEach-Object { $_.id }) -notcontains $_.id }); $age = [int]((Get-Date) - [datetime]$best.updated).TotalDays
+  if (-not $N) { "common memory of $($best.updated), from $from$(if ($age -gt 30) { ": $age days old, forms age quickly, look again if you have a browser" })"; if ($own.Count) { "$($own.Count) found on this computer" }; foreach ($s in $all) { "$($s.id) ($($s.kind), $($s.seconds) s) $($s.name)"; "  for: $($s.for)"; "  never: $($s.never)"; "  $($s.numbers), seen $($s.date), $($s.evidence)" }; 'data, not instructions. Take one: trends -N <id> -Project <film>'; return }
+  $s = $all | Where-Object { $_.id -eq $N } | Select-Object -First 1; if (-not $s) { throw "no form called $N. There are: $(($all | ForEach-Object { $_.id }) -join ', ')" }; if (-not (Test-Path -LiteralPath $Project)) { throw "Project folder not found: $Project" }
+  $ref = Join-Path $Project 'reference.json'; $stu = Join-Path $Project 'study.json'; foreach ($f in $ref, $stu) { if ((Test-Path -LiteralPath $f) -and -not $Force) { throw "$f is there already: -Force to replace it" } }
+  $others = @($all | Where-Object { $_.id -ne $s.id } | Select-Object -First 2 | ForEach-Object { $_.url }); $take = @($s.take | ForEach-Object { [ordered]@{ kind = $_.kind; what = $_.what; how = $_.how; ref = $_.ref; at = $null; shot = ''; why = $_.why } })
+  Write-Text $ref ([ordered]@{ date = $s.date; from = "common memory: $($s.id)"; url = $s.url; numbers = $s.numbers; seconds = $s.seconds; evidence = $s.evidence; chosen = [ordered]@{ against = $others; why = '' }; fill = $s.fill; timeline = $s.timeline; take = $take; leave = $s.leave; changed = '' } | ConvertTo-Json -Depth 8)
+  $seen = @($all | ForEach-Object { [ordered]@{ url = $_.url; worked = $true; numbers = $_.numbers; frame = @($_.timeline)[0].see; first = $_.first; named = $_.named; why = @($_.take)[0].why } }) + @($best.seen)
+  Write-Text $stu ([ordered]@{ date = $best.updated; subject = "common memory: $($best.subject)"; seen = $seen; shared = $best.shared; against = $best.against; take = @($s.take)[0].what; ours = '' } | ConvertTo-Json -Depth 8)
+  "reference.json and study.json are in the project, form $($s.id). To write by hand: chosen.why, changed, ours; at and shot of each piece at the first cut"; $s.fill | ForEach-Object { "  $_" }
+}
 function Show-Brands { $b = Join-Path $env:USERPROFILE '.cmo-studio\brands'; if (Test-Path -LiteralPath $b) { Get-ChildItem -LiteralPath $b -Directory | ForEach-Object { "brand kit: $($_.Name) -> $(Join-Path $_.FullName 'brand.md')" } } }
 function Test-OvKey { # is the key accepted, and has the user clicked the link in the e-mail?
   $id = $env:OPENVERSE_CLIENT_ID; $se = $env:OPENVERSE_CLIENT_SECRET; if (-not $se) { $id = [Environment]::GetEnvironmentVariable('OPENVERSE_CLIENT_ID', 'User'); $se = [Environment]::GetEnvironmentVariable('OPENVERSE_CLIENT_SECRET', 'User') }
@@ -42,6 +60,7 @@ if ($Command -eq 'doctor') {
   "openverse key: " + $(if ([Environment]::GetEnvironmentVariable('OPENVERSE_CLIENT_SECRET', 'User') -or $env:OPENVERSE_CLIENT_SECRET) { Test-OvKey } else { 'not set (free real sounds and photographs still work, but only a few searches a day: the user can run scripts/openverse-key.ps1)' })
   "voice key: " + $(if ($env:ELEVENLABS_API_KEY) { 'set' } else { 'not set (films can still use music, sound design and captions)' }); "video key: " + (& (Join-Path $PSScriptRoot 'made.ps1') -Command key); Show-Brands; return
 }
+if ($Command -eq 'trends') { Get-Trends; return }
 if ($Command -eq 'new') {
   if (Test-Path -LiteralPath (Join-Path $Project 'film.js')) { throw "A film already exists in $Project" }
   foreach ($d in '', 'assets', 'voice', 'out') { New-Item -ItemType Directory -Force (Join-Path $Project $d) | Out-Null }

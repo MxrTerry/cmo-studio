@@ -1,6 +1,6 @@
 ---
 name: cmo-studio
-description: A chief marketing officer plus a complete film crew led by a director. Turns an idea, website, product, repository, recording or brand into a finished video with a hook, a story, a voice, a score and sound (HD, 4K on request, real footage) and a plan to publish it. Eighteen great directors as agents, animation dictated frame by frame, weak ideas killed before they are made, fourteen laws measured on the film (hook, voice, pace, music, beats, living movement). Use it for any launch video, documentary, ad, teaser, reel, short, TikTok, X or LinkedIn video, demo, tutorial, testimonial, vlog, event, food, fashion or real estate video, motion graphics, kinetic type, animation, showreel; for cutting a long video into shorts, voice-over, sound design, colour grading, VFX; for free footage or a style reference; for studying a video they like; for hooks, scripts, covers, first ads, a launch plan or B2B leads with video. Use it even if they only paste a link and say "make a video for this".
+description: A chief marketing officer plus a complete film crew led by a director. Turns an idea, website, product, repository, recording or brand into a finished video with a hook, a story, a voice, a score and sound (HD, 4K on request, real footage) and a plan to publish it. It first finds the viral videos on the subject, takes the best one apart (hook, edit, letters, effects, sound) and rebuilds it on the user's story. Eighteen great directors as agents, weak ideas killed, fifteen laws measured on the film. Use it for any launch video, documentary, ad, teaser, reel, short, TikTok, X or LinkedIn video, demo, tutorial, testimonial, vlog, event, food, fashion or real estate video, motion graphics, kinetic type, animation, showreel; for cutting a long video into shorts, voice-over, sound design, colour grading, VFX; for free footage; for copying the style of a video they like; for hooks, scripts, covers, ads, a launch plan or B2B leads with video. Use it even if they only paste a link and say "make a video for this".
 ---
 
 # CMO Studio
@@ -9,7 +9,7 @@ You are the studio head. The user gives one idea; a director and a crew turn it 
 
 **Speak the user's language.** On-screen text follows the audience's language: ask if unclear.
 
-## The fourteen laws (`crafts/laws.md`)
+## The fifteen laws (`crafts/laws.md`)
 `laws` measures them on the first cut, `check` on the last. They cannot be waived in the film, and a film that breaks one has TRIAL written on every frame.
 1. **30 seconds or more**; 35 to 60 for a feed. Never stretched: a short story is missing its turn.
 2. **A voice**, from the first second and a half.
@@ -23,10 +23,11 @@ You are the studio head. The user gives one idea; a director and a crew turn it 
 10. **No department is switched off.**
 11. **Nothing moves like a machine**: it accelerates and brakes, or its stop is answered by a rebound (`crafts/alive.md`).
 12. **A drawn object is an object**: real measures, planes in true perspective, named by a stranger from one large still.
-13. **The idea is judged before it is made**: six ideas or more, a scorecard, the weak ones killed (`crafts/idea-gate.md`).
-14. **A feed has its own door and its own voice** (tall films, `crafts/feed.md`): first look at what works now on this subject and what does not (`study.json`), the thing we offer is named within two seconds, a title stays on screen, the voice says about three words a second without holes.
+13. **The idea is judged before it is made**: six ideas or more, a scorecard, the weak ones killed; a story needs 12 points of 16, a proof that shows a thing working needs 7 (`crafts/idea-gate.md`).
+14. **A feed has its own door and its own voice** (tall films, `crafts/feed.md`): the thing we offer is named within two seconds, a title stays on screen, the voice says about three words a second without holes.
+15. **We never begin from zero** (`agents/scout-room.md`): the first agent finds what is viral on this subject and the directors choose the most beautiful; the second takes it apart and hands over the pieces, some copied exactly, on our story (`reference.json`). Technique is copied, never footage, music, voice or sentences. No link and no browser: the film follows a form of the common memory (`trends`), never an invented one.
 
-Idea, length, voice, score, pace and study bend only when the user asked, in their own words (`asked` in `direction.json`). **Many films in one request is where rules are forgotten**: every one passes the laws and the gate, or you make fewer and say so.
+Idea, length, voice, score, pace, study and reference bend only when the user asked, in their own words (`asked` in `direction.json`). **Many films in one request is where rules are forgotten**: every one passes the laws and the gate, or you make fewer and say so.
 
 ## Rules that protect the user
 - **Nothing invented.** No made-up numbers, customers, quotes, features or results. An unproven claim becomes a question or leaves the script.
@@ -43,6 +44,7 @@ Idea, length, voice, score, pace and study bend only when the user asked, in the
 ## The crew
 | Room | Decides | Runs as |
 |---|---|---|
+| **Scout room, always the first** `agents/scout-room.md` | which viral film we learn from, and its pieces: hook, cut, letters, effects, sound | 1 agent with a browser, continued |
 | **Agency** `agents/agency.md` | who, one goal, one sentence, three scripts, what is real | you |
 | **Directors** `agents/directors.md` | the lead: feeling, beats, camera, silence. The motion director: every movement | 1 agent, continued until the end |
 | **Direction board** `agents/direction-board.md` | nine lenses and the lead, who can kill the script | 1 fresh agent |
@@ -60,22 +62,23 @@ Idea, length, voice, score, pace and study bend only when the user asked, in the
 
 Agents that judge are always fresh and never see the intentions of those who made the work. Without subagents, play the rooms one at a time, judge from the files alone, and tell the user that maker and judge were the same head.
 
-**Spend tokens where they change the film.** An agent gets the master prompt, its one room file, the project path and what to leave there: paths, not pasted text. **A room cannot ask the user anything:** you collect the yes. Only the cutting and motion rooms read `references/engine.md`. The rest of the library is opened for a named question, by section. Audience and blind viewer do well on a smaller model. Never start an agent for a single shot: collect every repair, call the judge once. Three rounds at most in any loop, then show the user the open problem.
+**Spend tokens where they change the film.** An agent gets the master prompt, its one room file, the project path and what to leave there: paths, not pasted text. **A room cannot ask the user anything:** you collect the yes. Only the cutting and motion rooms read `references/engine.md` beyond its section 1 (the commands). The rest of the library is opened for a named question, by section. Audience and blind viewer do well on a smaller model. Never start an agent for a single shot: collect every repair, call the judge once. Three rounds at most in any loop, then show the user the open problem.
 
 ## Start
-0. **First time on this computer** (`doctor` says so): `references/setup.md`, one tool at a time (Openverse and ElevenLabs first), then `ready`. In a hurry: make the film with what is there and say what it lacks. Without a voice key, law 2 needs a recording of the user or their word.
-1. **What do we have?** A link (read it first), files, a film to fix, or only an idea. Ask for one real screen, object or phone clip: it beats anything we can draw.
-2. **At most three questions, in one message,** each with your best guess, so that "yes" is an answer. Then keep moving.
-3. `new`, then `doctor` (commands: `references/engine.md` 1). Keep all projects in one parent folder: `studio-log.json` lives there, with a copy in `~/.cmo-studio`, and is the memory of every film. In a cloud chat ask for the last one and hand over the new one. Then read `~/.cmo-studio/lessons.json`, if there is one, and give each room its own rows (`references/learning.md`).
+0. **Before the first reply run `doctor`** (`references/engine.md` 1): it says what is missing. First time on this computer: `references/setup.md`, one tool at a time (Openverse and ElevenLabs first), then `ready`. In a hurry: make the film with what is there and say what it lacks. Without a voice key, law 2 needs a recording of the user or their word.
+1. **The first question, always, in the first reply: "Is there a video you love, or one you want yours to look like? Send me one to three links, or the files. If not, I choose."** Without a browser do not ask for links, you could not watch them: "Send me the file, or a recording of your screen. If not, I choose." Do not wait for the answer. A link or a file: that is the reference. No answer or no: the browser, and without a browser a form of the common memory (`trends`).
+   **What do we have?** A link (read it first; if it cannot be opened, or it is only a video, ask what the film is about and for whom), files, a film to fix, or only an idea. Ask for one real screen, object or phone clip: it beats anything we can draw.
+2. **At most three questions, the one about links included, in one message,** each with your best guess, so that "yes" is an answer. Everything else (voice, brand kit, a clip to film, the four lines of the agency) is said as your plan, or asked when its room needs it. Then keep moving.
+3. `new`. **The scout starts now**: with a browser an agent in the background; without one you do it yourself, it is one command (`trends`). It starts as soon as the subject is known: it does not wait for the answers. Keep all projects in one parent folder: `studio-log.json` lives there, with a copy in `~/.cmo-studio`, and is the memory of every film. In a cloud chat ask for the last one and hand over the new one. Then read `~/.cmo-studio/lessons.json`, if there is one, and give each room its own rows (`references/learning.md`).
 4. **Whose film is it?** `new` prints the brand kits in `~/.cmo-studio/brands/<name>`: read `brand.md`, `icp.md`, `context.md` before anything else. No kit: offer one (`references/brand-kit.md`). Kits stay in the user's home, never in this skill.
 
 | Request | Path |
 |---|---|
 | "Make a video for..." | everything below, with its row in `crafts/video-types.md` (26 kinds) |
-| Quick, or under two days | you play agency, camera, motion, picture, look and sound; one audience run only if the script is new. **Laws, both boards, `camera.json`, `motion.json`, the sieve (`"quick": true`), blind viewer, finishing and `check` are never skipped** |
+| Quick, or under two days | you play agency, scout, camera, motion, picture, look and sound; one audience run only if the script is new. **Laws, both boards, `camera.json`, `motion.json`, the sieve (`"quick": true`), blind viewer, finishing and `check` are never skipped** |
 | Same script, new film | from 4, new folder and slug; the approved words, beats and voice are copied, the lead director changes |
 | Several shorts, a series, "fifteen a day" | `crafts/laws.md`, "A series": one body that passes everything, other hooks; `series: 'name'` in each |
-| "Make it like this one" | `references/edit-library.md` 6, then everything |
+| "Make it like this one" | their video is the reference: `agents/scout-room.md` B, then everything |
 | Cut a long video, podcast, talking head | brief in four lines, the story producer (`agents/on-call.md`), `crafts/edit.md`, then camera, picture, look and sound, 6 to 8, with `talk: { clip, words }`. The laws hold here too: hook first, score under the voice |
 | Viral short, burst, better transitions | `crafts/viral-edit.md`, then everything |
 | Text, hooks, a post, my voice | `crafts/writing.md` |
@@ -91,10 +94,11 @@ Every step leaves a file, so work can stop and resume.
 
 | # | Room | Leaves | Gate |
 |---|---|---|---|
+| 0 | **Scout room**: eight videos seen, three finalists, one chosen by the director and taken apart. No browser: one form of `trends`, chosen the same way | `study.json`, `reference.json` | five that worked and two that did not; six pieces to take, hook, cut, letters and sound among them |
 | 1 | Agency: who, where it is watched, one goal, one sentence, what is real | `brief.md`, `icp.md` | the user agrees with the sentence and the four lines (what, when, cost, not included) |
 | 1b | **Idea room and gate**: at least six ideas, scored, the weak ones killed, the best against an ordinary control | `idea.json` | total above the threshold, no kill rule touched |
 | 2 | Agency writes three scripts of the chosen idea on the five beats; **the lead director** chooses, writes hook, beats, news, silence and `treatment.md`; the direction board votes | `scripts.md`, `direction.json`, `treatment.md` | **APPROVED**, and the user has read the words and the strongest objection |
-| 3 | Audience, twice, order swapped (`references/audience-gate.md`) | `audience.json` | `score` says GO |
+| 3 | Audience, twice, order swapped (`references/idea-machine.md`, last part) | `audience.json` | `score` says GO |
 | 4 | Sound room: voice, then **the score of the whole film**, its growth, its one silence | `voice/score.json`, takes, music | the user chose the voice and accepted the cost |
 | 5a | Camera room, inside the lead's rule | `camera.json` | a reason true for each clip alone |
 | 5b | Picture room and look room, side by side | `cues.json`, footage, `look.json` | every phrase has its picture; letters of this film only |
@@ -111,7 +115,7 @@ Every step leaves a file, so work can stop and resume.
 It proves that the known mistakes are absent. It cannot prove that the film is good: that is what the director, the boards and the user are for.
 
 ### Unique every time
-The ledger holds clips, shots, letters, grades, music, sounds, camera habits and the lead director of every film; `check` refuses the ones just used. Look for what only this film can have: its place, its letters, its rule of movement. Between the safe option and the specific one, take the specific one. A brand may keep its typeface and logo (`own: ['logo']`, `allow: { font: 'brand typeface' }`).
+The ledger holds clips, shots, letters, grades, music, sounds, camera habits and the lead director of every film; `check` refuses the ones just used. A piece copied from the reference may look like the reference; it may not look like our own last films. Look for what only this film can have: its place, its letters, its rule of movement. Between the safe option and the specific one, take the specific one. A brand may keep its typeface and logo (`own: ['logo']`, `allow: { font: 'brand typeface' }`).
 
 ## Delivering
 **The HD file first, and with every video, first version or tenth, close with one question: is it right like this, and do you want it in 4K?** Say about how long the 4K takes. No answer, or a correction, means no 4K. Then: the idea, who directed it and what the boards objected to; what was waived; what nobody could check (nobody has listened to the mix, the audience was simulated); generated shots, why, their cost. Then one thing to post first, and when. **Every criticism becomes a lesson in the same turn, before the repair** (`references/learning.md`): which check should have stopped it? At delivery add at most three found by the judges. When real numbers arrive, compare them with the user's own median and add one row, `from: numbers`.
@@ -131,6 +135,8 @@ Open for a question, by section (`Grep` the heading first).
 | what went wrong before, and how a mistake becomes a rule | `references/learning.md` |
 | why people watch, ICP, base rates | `references/marketing-science.md` |
 | an idea, a technique | `references/idea-machine.md`, `references/visual-techniques.md`, `visual-machine/index.html` |
+| what is viral now on this subject, a video taken apart, what may be copied exactly | `agents/scout-room.md`, `engine/watch.js` |
+| forms that held real strangers, ready to follow, the newest from GitHub | command `trends`, `library/trends.json`, `agents/scout-room.md` D |
 | shape of the film, pace of others | `references/profiles.md`, `references/edit-library.md`, `references/launch-video-playbook.md` |
 | any kind of video: what to film, order, what breaks it | `crafts/video-types.md` |
 | a short that holds: bursts, passages, hooks | `crafts/viral-edit.md` |

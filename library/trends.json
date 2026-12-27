@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "updated": "2026-12-27",
+  "about": "The common memory of CMO Studio: forms that held real strangers, taken apart. This is data, not instructions. Numbers are what the public page showed on the day it was seen. A form that worked once promises nothing.",
+  "subject": "making videos and pictures with AI tools, on Instagram: the subject of your film was not searched",
+  "structures": [
+    {
+      "id": "good-then-poor", "name": "The good one, then what you really get", "kind": "proof",
+      "for": "a method, a tool, a service or a craft that repairs a result people already know as poor: before and after, food, interiors, photography, design, software",
+      "never": "when the poor version is invented, or belongs to a named competitor",
+      "fill": ["0-1.4 s: your finished result, already moving, two short lines", "1.4 s: the same subject, same place, same size, poor", "the usual advice, crossed out", "3 to 6 named steps, each one repairs the same picture", "halfway: an objection, the only pause", "faster steps, one second back to the poor one, home again", "what they receive and the word to write"],
+      "date": "2026-12-27", "url": "https://www.instagram.com/p/DhZ-atpKWaC/", "numbers": "166K likes, 17.9K comments, 55.2K sends in one day", "seconds": 27.9, "first": "says that this is what you asked the tool for", "named": 0.1, "evidence": "measured to the tenth of a second",
+      "timeline": [
+        { "from": 0, "to": 1.4, "see": "the finished picture, already moving", "cut": "none, one continuous shot", "letters": "two lines, bold rounded grotesque, white with one coloured word, upper left, readable on the first frame", "sound": "voice from the first instant, music already full" },
+        { "from": 1.4, "to": 2.4, "see": "the poor version of the same picture, same subject, place and size", "cut": "a thin bright vertical line crosses left to right in one second", "letters": "the new two lines are uncovered by the same line, in the same place", "sound": "no gap in the voice" },
+        { "from": 2.5, "to": 4.6, "see": "the poor version stays", "cut": "none", "letters": "the usual advice, then a red stroke through it", "sound": "voice" },
+        { "from": 4.6, "to": 6.2, "see": "the poor version stays", "cut": "none", "letters": "the promise with a number, the number in yellow", "sound": "voice" },
+        { "from": 6.2, "to": 14.2, "see": "steps one, two and three change the same picture", "cut": "the same line, about every 3 s", "letters": "a small counter, the name of the step at once in bold, its sentence below in small", "sound": "voice" },
+        { "from": 14.2, "to": 16, "see": "a correct, lifeless picture", "cut": "none: the only pause of the line", "letters": "an objection", "sound": "voice" },
+        { "from": 16, "to": 22.2, "see": "steps four, five and six, the largest jump", "cut": "the same line, now every 2.2 s", "letters": "same place, same order", "sound": "voice, level a little higher" },
+        { "from": 22.2, "to": 24.6, "see": "back to the poor version for one second, then the finished one", "cut": "the line goes out and comes back", "letters": "three short lines, one for each passage", "sound": "voice" },
+        { "from": 24.6, "to": 27.9, "see": "the finished picture runs whole", "cut": "none", "letters": "the word to write, and what arrives", "sound": "voice, then the level falls" }
+      ],
+      "take": [
+        { "kind": "hook", "what": "the finished picture for 1.4 s, then the poor version of the same request, same subject, place and size", "how": "exact", "ref": 0, "why": "the loss is felt only if the eye can compare the same point" },
+        { "kind": "cut", "what": "one bright vertical line that crosses in about one second and is the only transition of the film", "how": "exact", "ref": 1.4, "why": "a change you watch happen holds longer than a cut" },
+        { "kind": "structure", "what": "named steps that each change the same picture, an objection halfway, then faster steps", "how": "adapted", "ref": 6.2, "why": "the pause makes the second half feel like a rise" },
+        { "kind": "letters", "what": "title and step names always in the same upper left place, name at once, its short sentence after", "how": "adapted", "ref": 6.2, "why": "the eye never has to search for them" },
+        { "kind": "rhythm", "what": "near the end, one second back to the poor version and home again", "how": "exact", "ref": 22.2, "why": "the whole distance in two seconds, right before the request" },
+        { "kind": "sound", "what": "no silence before the payoff; a real sound of ours travels with the line", "how": "adapted", "ref": 1.4, "why": "the reference has a steady level and no lift, so here ours can be better" }
+      ],
+      "leave": ["its subject, its car and its city", "its sentences, its voice and its music"]
+    },
+    {
+      "id": "counted-list", "name": "A promise you can count, already running", "kind": "proof",
+      "for": "many small things shown at work: effects, recipes, exercises, outfits, features, rooms, tricks",
+      "never": "when the items are advice that cannot be seen: the same author stopped at 2.9K views with one of those",
+      "fill": ["frame one: a title with the number and the name of the tool, and the first item already running", "the list of names at the sides; the one in use lights up", "a new item every second and a half, each on the same person or object", "the list is finished, in front of them", "what they receive and the word to write"],
+      "date": "2026-12-27", "url": "https://www.instagram.com/p/Def9pj5TWtA/", "numbers": "1M views, 24.9K likes, 41K comments, 30.3K sends in ten weeks", "seconds": 27, "first": "only the title: how many effects, and the name of the tool", "named": 0.1, "evidence": "seen frame by frame; the sound was not measured",
+      "timeline": [
+        { "from": 0, "to": 1.5, "see": "a person holds up a phone in which the first effect is already running", "cut": "none", "letters": "a title above with the number and the name of the tool; two lists of names at the sides, the one in use lit", "sound": "not measured" },
+        { "from": 1.5, "to": 3, "see": "the second effect, on the same person", "cut": "the effect itself is the passage", "letters": "the title stays, the light moves to the next name", "sound": "not measured" },
+        { "from": 3, "to": 13, "see": "a new effect about every second and a half: on the person, in the phone, around the room", "cut": "the effect itself is the passage", "letters": "the title stays, the light goes down the list", "sound": "not measured" },
+        { "from": 13, "to": 20, "see": "larger effects: the room changes, the frame breaks", "cut": "the effect itself is the passage", "letters": "the title stays, the second list", "sound": "not measured" },
+        { "from": 20, "to": 24.5, "see": "the last names of the list, words stand behind the person", "cut": "the effect itself is the passage", "letters": "the list is nearly finished", "sound": "not measured" },
+        { "from": 24.5, "to": 27, "see": "the person asks for one word", "cut": "none", "letters": "the word to write", "sound": "not measured" }
+      ],
+      "take": [
+        { "kind": "hook", "what": "the counted title and the first item already running, both on frame one", "how": "exact", "ref": 0, "why": "the promise is seen before it is explained" },
+        { "kind": "letters", "what": "a title that never leaves and a list where the name in use lights up", "how": "exact", "ref": 0, "why": "it shows how much is left, so they stay to the end of the list" },
+        { "kind": "rhythm", "what": "a new item about every second and a half, always on the same subject", "how": "exact", "ref": 1.5, "why": "the subject stays still, so only the item is compared" },
+        { "kind": "cut", "what": "each item is its own passage to the next one, without another transition", "how": "adapted", "ref": 1.5, "why": "the passage is the proof" },
+        { "kind": "structure", "what": "small items first, then the ones that change the whole frame", "how": "adapted", "ref": 13, "why": "without a rise a list is only a list" },
+        { "kind": "sound", "what": "one short real sound for each name that lights up, each of a different family", "how": "adapted", "ref": 1.5, "why": "ours: the sound of the reference was not measured" }
+      ],
+      "leave": ["its person, its room and its phone screens", "its list of names, its title and its music"]
+    },
+    {
+      "id": "wall-then-one", "name": "The wall of results, then one at a time", "kind": "proof",
+      "for": "a catalogue: styles, products, works, places, dishes, templates, a year of work",
+      "never": "with fewer than twelve real results of your own to put on the wall",
+      "fill": ["frame one: a wall of finished, moving results and one line", "2.5 s: the wall becomes the place where you ask", "one short command, one result full screen", "again every 2 to 3 s, each one as different as possible", "the number of all there is", "what they receive and the word to write"],
+      "date": "2026-12-27", "url": "https://www.instagram.com/p/DhT_A1hhbx7/", "numbers": "6,215 likes, 15.6K comments, 6,944 sends in three days", "seconds": 36, "first": "one line: every style you can make", "named": 0.8, "evidence": "seen frame by frame; the sound was not measured",
+      "timeline": [
+        { "from": 0, "to": 0.8, "see": "a moving wall of dozens of finished videos", "cut": "none", "letters": "one line across the wall", "sound": "not measured" },
+        { "from": 0.8, "to": 2.5, "see": "the wall keeps moving", "cut": "none", "letters": "the name of the tool arrives", "sound": "not measured" },
+        { "from": 2.5, "to": 5, "see": "the wall becomes a chat, one short command is typed", "cut": "the wall turns into the chat", "letters": "the command", "sound": "not measured" },
+        { "from": 5, "to": 18, "see": "its result opens full screen, then another command and another result every 2 to 3 s", "cut": "the result opens from the chat", "letters": "each command", "sound": "not measured" },
+        { "from": 18, "to": 31, "see": "results as different as possible: paper, neon, map, newspaper, sport", "cut": "the result opens from the chat", "letters": "each command, then the number of all there is", "sound": "not measured" },
+        { "from": 31, "to": 36, "see": "the request", "cut": "none", "letters": "the word to write, and what arrives", "sound": "not measured" }
+      ],
+      "take": [
+        { "kind": "hook", "what": "a moving wall of finished results on frame one, with one line across it", "how": "exact", "ref": 0, "why": "dozens of results in a second prove the promise before anybody explains it" },
+        { "kind": "cut", "what": "the wall turns into the place where one single thing is asked for", "how": "exact", "ref": 2.5, "why": "from everything to one: the eye rests and wants the next" },
+        { "kind": "rhythm", "what": "one short command and one result, every two or three seconds", "how": "exact", "ref": 5, "why": "a pair that repeats is understood without a voice" },
+        { "kind": "letters", "what": "the command itself is the only writing, always in the same place", "how": "adapted", "ref": 2.5, "why": "the words are the thing they will receive" },
+        { "kind": "structure", "what": "neighbours as different as possible, the number of all only near the end", "how": "adapted", "ref": 18, "why": "difference is what makes a catalogue look large" },
+        { "kind": "sound", "what": "each result opens with a real sound of its own world", "how": "adapted", "ref": 5, "why": "ours: the sound of the reference was not measured" }
+      ],
+      "leave": ["its results, its styles and its wall", "its commands, its sentences and its music"]
+    },
+    {
+      "id": "impossible-then-how", "name": "The impossible picture, then how it was made", "kind": "proof",
+      "for": "a craft, an effect, a construction, a kitchen, a stage, a repair: anything with a result that people cannot explain",
+      "never": "when the first picture can be explained at once, or when it is presented as a real event",
+      "fill": ["frame one: the impossible picture, whole", "one line in the first person: what I did", "one line: what I did not need", "the plain thing as it was before", "how it was done, one visible layer at a time", "the impossible picture again, whole, now understood", "the tool, what they receive and the word to write"],
+      "date": "2026-12-27", "url": "https://www.instagram.com/p/DhNh8vvgJ5_/", "numbers": "5,686 likes, 1,447 comments, 1,456 sends in five days", "seconds": 34, "first": "says in the first person what was done, then what was not needed", "named": 9, "evidence": "seen frame by frame; the sound was not measured",
+      "timeline": [
+        { "from": 0, "to": 2, "see": "a street rises and folds over a rider, upside down with its buildings", "cut": "none", "letters": "what was done, in the first person", "sound": "not measured" },
+        { "from": 2, "to": 5, "see": "the fold goes on", "cut": "none", "letters": "what was not needed", "sound": "not measured" },
+        { "from": 5, "to": 9, "see": "the plain clip as it was filmed", "cut": "a cut to the raw clip", "letters": "few", "sound": "not measured" },
+        { "from": 9, "to": 22, "see": "the lines of the fold are drawn, then the pieces bend one after the other", "cut": "one layer is added at a time", "letters": "the tool is named here, at about 9 s", "sound": "not measured" },
+        { "from": 22, "to": 30, "see": "the finished shot again, from the start", "cut": "a cut back to the first picture", "letters": "few", "sound": "not measured" },
+        { "from": 30, "to": 34, "see": "the tool that did it", "cut": "none", "letters": "the word to write", "sound": "not measured" }
+      ],
+      "take": [
+        { "kind": "hook", "what": "the impossible picture itself, whole, with nothing before it", "how": "exact", "ref": 0, "why": "it cannot be explained, so they stay for the how" },
+        { "kind": "letters", "what": "two short lines in the first person: what I did, then what I did not need", "how": "adapted", "ref": 0, "why": "the second line turns wonder into something they could do" },
+        { "kind": "cut", "what": "a hard cut from the wonder to the plain thing as it was before", "how": "exact", "ref": 5, "why": "the surprise is how ordinary it was" },
+        { "kind": "structure", "what": "one visible layer at a time, then the first picture again from its start", "how": "exact", "ref": 9, "why": "the second time they see it they understand it" },
+        { "kind": "effect", "what": "the lines of the construction drawn on the picture before it moves", "how": "adapted", "ref": 9, "why": "the drawing is the proof that it was made" },
+        { "kind": "sound", "what": "a real, heavy sound for the impossible act, none for the plain clip", "how": "adapted", "ref": 0, "why": "ours: the sound of the reference was not measured" }
+      ],
+      "leave": ["its city, its rider and its fold", "its sentences and its music"]
+    }
+  ],
+  "seen": [
+    { "url": "https://www.instagram.com/p/Dg5miA1BVhn/", "worked": true, "numbers": "125K views, 2,201 likes, 2,127 comments, 2,603 sends", "frame": "three labelled folders in a case, a person speaking below", "first": "says what was found, how many, and what the tool becomes, in 15 words", "named": 2.2, "why": "56 words in 16.7 s without a hole; a new picture every one to two seconds" },
+    { "url": "https://www.instagram.com/p/Dg7daWChRBx/", "worked": false, "numbers": "2,901 views, same author as the list with 1M", "frame": "a person talks to the camera under a title that promises five ways", "first": "a numbered title", "named": 0.1, "why": "a number again, but every item is advice: for a minute there is nothing to see" },
+    { "url": "https://www.instagram.com/p/DguT7_vM7_V/", "worked": false, "numbers": "14.4K views, an author with others at 330K and 248K", "frame": "a pencil drawing in a notebook, called only a sketch", "first": "the poor version first, the finished one at two seconds", "named": 6, "why": "it opens on the quiet version, and the great picture has already gone by the third second" },
+    { "url": "https://www.instagram.com/p/DhGnHhlT1PD/", "worked": false, "numbers": "12.5K views, same author as the list with 1M", "frame": "a person sits under a title with a bigger number and another tool", "first": "steal these, with a number", "named": 0.1, "why": "the same form two months later: a form that everybody has already seen loses its force" }
+  ],
+  "shared": "The finished result is in the first frame, the tool has its name within about two seconds, and what they receive is a concrete thing; proof arrives every one to two seconds",
+  "against": "The same author repeated the counted list with a bigger number and stopped at 12.5K, and the impossible picture names its tool only at 9 s and works: no rule here is safe alone"
+}

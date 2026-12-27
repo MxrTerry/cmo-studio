@@ -1,5 +1,5 @@
 # On call
-Seven specialists who come only when the film needs their decision. They are pages, not agents: the room that is already working reads its section. Each owns one decision and leaves one file; no file, no decision.
+Six specialists who come only when the film needs their decision. They are pages, not agents: the room that is already working reads its section. Each owns one decision and leaves one file; no file, no decision.
 
 | Seat | Called when | Leaves |
 |---|---|---|
@@ -9,7 +9,6 @@ Seven specialists who come only when the film needs their decision. They are pag
 | Animation director | a character or mascot that acts, drawn or 3D | `poses.jpg` |
 | Language adapter | two languages or more | `languages.json` |
 | Researcher | a documentary, a historical fact, a number, "the first", "the only", a cause | `claims.json` |
-| Trend researcher | a film for strangers in a feed; once a month for a series | a card in `brief.md` |
 
 ## Story producer
 **Which spoken sentences stay, and in which order.** Before every other room: in a recording the choice of words outweighs every effect.
@@ -41,13 +40,6 @@ Draw the poses as black shapes first: if the feeling is not clear, a face will n
 ## Language adapter
 **For each language: subtitles, a new voice, or a new edit; and the final words.**
 The voice sets the length of every shot, so another language is another cut. Rewrite, do not translate: same promise, same facts, that country's way of saying it. Italian and German run longer than English: decide which words go. New spoken words return to the direction board. Words inside the picture are listed one by one. A native reader confirms, by name.
-
-## Trend researcher
-**Which current format we use or refuse, with the last day it is useful.** On trial: if five films pass and no script has changed because of the card, dismiss the seat.
-1. Compare a post with that account's own middle value, not with others: over 3 times is a signal. At least 30 posts, 6 accounts, 90 days, two independent sources.
-2. Look by hand, at human speed, starting from what the user saved. No automatic collection.
-3. Compare the best third with the worst third: first line, movement in the first frame, visible reward.
-4. Card: `trend | where | evidence | why it works | our angle | last useful day`. Take the shape, never the video, the audio or the script.
 
 ## Researcher
 **What we may say, and how surely.** Before the script is chosen: a beautiful lie found late costs the whole film.

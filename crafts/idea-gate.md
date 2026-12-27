@@ -54,10 +54,12 @@ It finds weakness. **It does not predict views; never say it does** (section C).
 | `show` | payoff with the sound off | a sentence, a claim, an offer | a picture that needs one line of help | the picture answers alone, the proof happens in the frame |
 | `make` | hook, turn, payoff: a named source for each | one needs what we cannot have, a missing consent, or a faked real thing | one is still to be shot or found, or is called only "stock" | all three in hand: file, archive page, or a drawn world that admits it |
 
+**Stories and proofs.** Write the kind in `idea.json`. A **story** makes them feel something through a turn: every rule below holds. A **proof** shows a useful thing at work (a result, a list, a transformation step by step) and gives it away: a turn would be a lie there, and the title rightly announces what comes. For a proof: `"kind": "proof"`, `"proof": { "thing": "what the viewer takes away", "seen": "the shot in which it works" }`; the control still loses three times of four; no 0 on `stop`, `own`, `send`, `show`, `make`, while `turn`, `question` and `feel` may be 0; **7 of 16 at least**, the lower of the two judges. Only a film that shows the thing working is a proof: a person who talks about it is not.
+
 **Kill rules**
 1. **Any 0 kills.** A great turn nobody stops for is not seen.
-2. **Below 12 of 16 kills.**
-3. **`send` must be 2** to be chosen: messages really written, not imagined.
+2. **Below 12 of 16 kills** a story, below 7 a proof.
+3. **`send` must be 2** for a story, 1 for a proof: messages really written, not imagined.
 4. **The control must lose three times of four,** at least once in each order. Neither counts as lost.
 5. Dead without scoring: `slop` · `twin` · `guest` (the brief sells something; take the product away and the story still stands) · `unproved` (it rests on a number or result we cannot show).
 6. **One repair,** only of the weak key, under a new id (`c` becomes `c2`), with fresh judges; if the first half or the turn changed, fresh readers too. Dies again: it stays dead. Nobody edits a score.
@@ -67,7 +69,7 @@ Two survivors: more wins, then the higher total, then the stranger picture. **Qu
 
 **The file**
 ```json
-{ "ideas": [
+{ "kind": "story", "ideas": [
     { "id": "c2", "line": "...", "picture": "...", "operator": "neighbour",
       "scores": { "stop": 2, "own": 2, "question": 1, "turn": 1, "feel": 1, "send": 2, "show": 2, "make": 1 }, "total": 12, "killed": null },
     { "id": "d", "line": "...", "picture": "...", "operator": "unsaid", "scores": {}, "total": 0, "killed": "slop: fits any product" } ],
@@ -82,6 +84,8 @@ Six ideas or more, five different operators, four with at least the six keys. Th
 **Data.** Awe, amusement, anger and anxiety travel, sadness less ([news articles](https://doi.org/10.1509/jmr.10.0353)). People share what says something about them or does something for the other ([Scholz](https://pmc.ncbi.nlm.nih.gov/articles/PMC5358393)). Too vague and too complete both lose clicks ([headline tests](https://doi.org/10.1038/s41598-024-81575-9)). **Official:** Instagram ranks reels on the chance of being reshared, watched to the end and liked, and shows less the muted and the mostly text ([source](https://about.instagram.com/blog/announcements/instagram-ranking-explained)).
 **Craft, not data:** operators, keys, equal weights, 12, three of four (luck alone gives that almost one time in three). Readers and judges are simulated.
 **The limit.** A public scorer of hooks, tried on real ones, told good from deliberately bad (AUC .83), but a creator's hits from their own misses hardly at all (.56; a coin is .50) ([source](https://github.com/Jakeschincariol/instagram-agent-skill/blob/HEAD/skills/ig-reel/hookscore.py)). Expect the same: this removes the bad, it does not find the hit.
+
+**Tested on real posts, 27 December 2026.** Two blind judges scored seven real shorts on the same subject; the lower total counts. Hits: 17 effects in a phone (1M views) 7, a car from toy to film (166K likes) 9, a wall of styles (15.6K comments) 7, a folding city (5.7K likes) 13. Misses by the same or similar authors: advice said to camera (2.9K views) 3, a sketch that becomes a game (14.4K) 10, 33 effects (12.5K) 8. With the old rule, 12 for everybody, **three hits of four died.** So the threshold for proofs is that of the weakest real hit. The gate throws away the empty film; it did **not** tell the other two misses from the hits, and no key did, "would you save it" included. Seven posts are few: repeat the test with every ten films, and move the numbers only with real posts, never to let one film through.
 
 **Seven days after each post,** write beside its scores, against the account's own median:
 | Number | Judges |
