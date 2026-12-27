@@ -1,0 +1,12 @@
+{"title":"Make them look twice","format":"tall","fps":30,"bpm":120,"style":"daylight","key":2,
+"shots":[
+{"beat":"hook","tech":"delayedreveal","dur":2.75,"style":"noir","cam":"none","energy":0.35,"snd":["hit","whoosh@1.1"],"content":{"line":"Nobody owes you a *look*","a":"What is this?","subject":"eye"}},
+{"beat":"tension","tech":"caricature","dur":2.5,"style":"noir","cam":"none","energy":0.6,"snd":["snap"],"content":{"line":"So you post *more*","a":"this month"}},
+{"beat":"tension","tech":"isolation","dur":1.75,"style":"noir","cam":"none","snd":["silence"],"content":{"line":"Same silence","subject":"eye"}},
+{"beat":"reveal","tech":"matchcut","dur":3.25,"cam":"none","energy":0.75,"snd":["sub","hit@1.35"],"content":{"line":"See how it works","a":"Forget how it looks","b":"See how it works","subject":"eye"}},
+{"beat":"mechanism","tech":"continuation","dur":3.5,"cam":"push","in":"whip","energy":0.85,"snd":["whoosh","pop@0.5","pop@1.0","pop@1.5","pop@2.0"],"content":{"line":"One line of thought","items":["Goal","Gap","Idea","Film"],"subject":"eye"}},
+{"beat":"mechanism","tech":"converge","dur":3.5,"cam":"none","energy":1,"snd":["snap","tick@0.25","tick@0.5","chime@2.25"],"content":{"line":"One team","a":"Strategist","b":"Director","c":"Editor","subjects":["person","play","cursor"],"subject":"eye"}},
+{"beat":"proof","tech":"sizehier","dur":2.75,"cam":"punch","energy":1,"snd":["hit"],"content":{"line":"ways to earn a look","a":"48","b":"all drawn in code"}},
+{"beat":"cta","tech":"gaze","dur":2.5,"cam":"none","in":"wipe","energy":0.9,"snd":["whoosh","pop@0.75"],"content":{"line":"Make them look twice"}},
+{"beat":"cta","tech":"endcard","dur":2.25,"cam":"none","energy":0.3,"snd":["sub","chime"],"content":{"line":"","subject":"eye","brand":"cmo-studio","cta":"A marketing team inside Claude"}}
+]}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual machine</title>
+<meta name="claude:search" content="A storyboard tool that turns a marketing brief into a short film plan. Pick a goal, write the change you want in the viewer, and it proposes three routes (safe, bold, wild) that play live. Includes a map and a library of 48 animated visual techniques in 10 styles, sorted by how they work on a viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* Neutral grey on purpose: grading rooms are painted grey so the picture is judged, not the wall. */
+:root{color-scheme:light dark;--bg:light-dark(#cbcbc9,#232323);--lift:light-dark(#dcdcda,#2f2f2f);--ink:light-dark(#111,#f0f0ee);--soft:light-dark(#474745,#b4b4b1);--line:light-dark(#a6a6a3,#4c4c4a);--hot:light-dark(#d22a10,#ff6a4d);--hotfill:#d22a10;
+--differentiate:light-dark(#b3161f,#ff8d86);--group:light-dark(#1b47ad,#94b4ff);--sequence:light-dark(#6d5200,#e8c450);--infer:light-dark(#6a2489,#d9a0f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px;border-radius:6px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px clamp(16px,3vw,40px);border-bottom:1px solid var(--line)}
+h1{font-size:22px;letter-spacing:-.03em;margin:0 auto 0 0;font-weight:800}
+nav{display:flex}nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;font-weight:600}nav a[aria-current=page]{border-color:var(--hotfill)}
+main>section{padding:clamp(16px,2.4vw,32px) clamp(16px,3vw,40px) 72px;max-width:1500px;margin:auto}
+[hidden]{display:none!important}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.04;letter-spacing:-.045em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 8px;letter-spacing:-.02em}
+.lead{max-width:62ch;margin:0 0 20px;color:var(--soft)}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:24px;align-items:start}
+.screen{background:#0a0a0a;border-radius:4px;display:grid;place-items:center;overflow:hidden;min-height:200px}
+.screen canvas{display:block;max-width:100%;max-height:72vh}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.seg{display:flex;background:var(--lift);border-radius:8px;padding:3px}.seg button{min-height:40px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.go{background:var(--hotfill);color:#fff;font-weight:700}.plain{background:var(--lift);font-weight:600}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;flex:1 1 120px}.track i{display:block;height:100%;width:0;background:var(--hotfill)}
+form{display:grid;gap:10px;background:var(--lift);padding:18px;border-radius:8px}
+label{display:grid;gap:3px;font-size:14px;color:var(--soft);font-weight:600}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:16px;color:var(--ink);font-weight:400;width:100%;min-height:44px}
+textarea{resize:vertical;line-height:1.4}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details summary{cursor:pointer;font-weight:700;padding:10px 0}details[open] summary{margin-bottom:6px}details div{display:grid;gap:10px}
+.path{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);border-top:3px solid var(--ink)}
+.path li{padding:12px 14px 0 0;position:relative}.path li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.path b{display:block;font-size:14px;color:var(--soft);margin:6px 0 2px}.path span{font-size:15px;line-height:1.35;display:block;font-weight:600}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px;align-items:flex-start}
+.shot{flex:0 0 212px;scroll-snap-align:start;background:var(--lift);border-radius:6px;overflow:hidden}.shot.on{outline:3px solid var(--hotfill)}
+.shot button.pic{padding:0;width:100%;border-radius:0;display:grid;place-items:center;background:#0a0a0a;min-height:0}.shot canvas{display:block;max-width:100%;max-height:230px}
+.shot div{padding:10px 12px 12px}.shot p{margin:4px 0 8px;font-size:14px;line-height:1.4;color:var(--soft)}.shot select{font-size:15px;padding:6px}
+.issues{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:4px}.issues li{padding-left:22px;position:relative}.issues li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;border-radius:50%;background:#2f8f4e}.issues .warn::before{background:#c98b00}.issues .error::before{background:var(--hotfill)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px 14px}.wall.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.wall button{padding:0;text-align:left;border-radius:4px;display:flex;flex-direction:column;justify-content:flex-start;width:100%}.wall canvas{display:block;width:100%;border-radius:3px;background:#0a0a0a}.wall b{display:block;margin-top:7px;line-height:1.25}.wall small{font-size:14px;color:var(--soft);display:block;line-height:1.35}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0 0 24px}.ops button{padding:10px 0;text-align:left;border-radius:0;border-top:3px solid currentColor;display:block;height:100%}.ops button[aria-pressed=false]{opacity:.45}.ops strong{font-size:20px;letter-spacing:-.03em;display:flex;gap:9px;align-items:center}.ops span{color:var(--ink);font-size:15px;line-height:1.35;display:block}.ops svg{width:26px;height:26px;flex:none}
+#mapsvg{width:100%;display:block}#mapsvg text{fill:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif}#mapsvg .t{cursor:pointer}#mapsvg .o{font-weight:800;font-size:22px;letter-spacing:-.03em}#mapsvg .d{font-weight:700}#mapsvg path{fill:none;stroke-width:1.8;transition:opacity .15s}#mapsvg.dim path,#mapsvg.dim text{opacity:.12}#mapsvg.dim .hit{opacity:1}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1120px,100vw);max-width:100vw;max-height:96vh;border-radius:10px}dialog::backdrop{background:#000a}
+.card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding:20px}.card .close{position:absolute;right:10px;top:10px;background:var(--lift);z-index:2}
+dl{margin:0;display:grid;grid-template-columns:92px 1fr;gap:7px 12px;font-size:15px;line-height:1.4}dt{color:var(--soft);font-weight:600}dd{margin:0}
+.crumb{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:15px;font-weight:600;margin:0 50px 6px 0}.mech{font-size:18px;line-height:1.4;margin:6px 0 14px}
+.fit{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0;font-size:13px}.fit i{display:block;height:6px;margin-bottom:4px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--v),var(--line) var(--v))}
+.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{display:flex;align-items:center;gap:7px;font-size:14px;padding:0 10px;background:var(--lift)}.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.sw i{width:26px;height:16px;border-radius:3px;display:block}
+footer{padding:20px clamp(16px,3vw,40px) 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}footer p{max-width:80ch;margin:0}
+#json{height:180px;font:13px/1.5 "JetBrains Mono",monospace;margin-top:10px}
+@media(max-width:900px){.stage,.card{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--ink);margin-left:8px;gap:14px}.path li{padding:0 0 0 20px}.path li::before{top:2px;left:-9px}.ops{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Visual machine</h1><nav><a href="#film">Film</a><a href="#map">Map</a><a href="#library">Library</a></nav></header>
+<main>
+<section id="v-film">
+  <div class="stage"><div>
+    <div class="screen"><canvas id="screen" aria-label="Live storyboard"></canvas></div>
+    <div class="bar"><button class="go" id="play">Pause</button><button class="plain" id="sound">Play with sound</button><div class="track" aria-hidden="true"><i id="prog"></i></div><div class="seg" id="routes"></div></div>
+    <p class="lead" id="routewhy" style="margin:0"></p>
+  </div>
+  <form id="brief">
+    <h3>Brief</h3>
+    <label>What should this film achieve?<select id="goal"></select></label>
+    <label>What do they believe today?<input id="from"></label>
+    <label>What should they believe after?<input id="to"></label>
+    <div class="two"><label>Length<select id="seconds"><option value="12">12 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label><label>Format<select id="format"><option value="wide">Wide 16:9</option><option value="tall">Vertical 9:16</option><option value="square">Square</option></select></label></div>
+    <div class="two"><label>Tone<select id="tone"><option value="neutral">Neutral</option><option value="serious">Serious</option><option value="playful">Playful</option></select></label><label>Market<select id="fits"></select></label></div>
+    <details><summary>Words on screen</summary><div id="lines"></div></details>
+    <details><summary>Facts and objects</summary><div>
+      <div class="two"><label>Old way<input id="old"></label><label>New way<input id="new"></label></div>
+      <div class="two"><label>One true number<input id="number"></label><label>What it counts<input id="numberLabel"></label></div>
+      <label>Steps or parts, separated by commas<input id="items"></label>
+      <label>Main object<select id="subject"></select></label>
+      <label>Look your competitors already use<select id="avoid"></select></label></div></details>
+  </form></div>
+  <ol class="path" id="path"></ol>
+  <h3>Storyboard</h3><div class="shots" id="shots" tabindex="0"></div>
+  <ul class="issues" id="issues"></ul>
+  <details><summary>Storyboard file for the 4K render</summary><div><button class="plain" id="copy" type="button">Copy storyboard</button><textarea id="json" readonly aria-label="Storyboard JSON"></textarea></div></details>
+</section>
+<section id="v-map" hidden><h2>Sorted by what they do to a viewer</h2><p class="lead">Two pictures can look nothing alike and work the same way. Follow a line from the job, to the channel it uses, to the technique. Point at a name to see its relatives; open it to see it move.</p><svg id="mapsvg" role="img" aria-label="Map of operations, channels and techniques"></svg></section>
+<section id="v-library" hidden><h2>48 techniques, any of them in 10 styles</h2><p class="lead">The technique is the idea. The style is only its clothes, so choose it second.</p><div class="ops" id="ops"></div><div class="bar"><div class="sw" id="libstyle"></div><div class="seg" id="libfmt"><button data-f="wide" aria-pressed="true">Wide</button><button data-f="tall" aria-pressed="false">Vertical</button></div></div><div class="wall" id="wall"></div></section>
+</main>
+<footer><p>Sample brief and lines; change them in the form. Sorting visuals by how they work, rather than how they look, was prompted by a reel by Jason Murray (@jason_swet). The drawings, scoring, motion techniques and code here are original. Works named as references are named only, never reproduced.</p></footer>
+<dialog id="dlg" aria-label="Technique"></dialog>
+<script src="taxonomy.js"></script><script src="styles.js"></script><script src="draw.js"></script><script src="machine.js"></script><script src="sound.js"></script>
+<script>{
+const $=id=>document.getElementById(id),TX=VM_TAXONOMY,ST=VM_STYLES,M=VM_MACHINE,D=VM_DRAW,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const l=document.createElement('link');l.rel='stylesheet';l.href=ST.fontCss;l.onload=()=>Promise.allSettled(ST.styles.map(s=>document.fonts.load(`${s.dw} 40px ${s.display.split(',')[0]}`,'Aa'))).then(()=>{for(const p of painted)p()});document.head.append(l)}
+const painted=new Set();
+const GL={differentiate:'<circle cx="5" cy="13" r="2.4"/><circle cx="12" cy="13" r="2.4"/><circle cx="21" cy="13" r="4.6" fill="currentColor"/>',group:'<rect x="2" y="5" width="22" height="16" rx="8"/><circle cx="8.5" cy="13" r="2" fill="currentColor"/><circle cx="13" cy="13" r="2" fill="currentColor"/><circle cx="17.5" cy="13" r="2" fill="currentColor"/>',sequence:'<path d="M2 13h20M17 7l6 6-6 6"/>',infer:'<circle cx="13" cy="13" r="9" stroke-dasharray="9 5.1"/>'};
+const glyph=o=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">${GL[o]}</svg>`;
+
+// ---- brief
+const FIT={b2b:'B2B software',ai:'AI product',devtool:'Developer tool',finance:'Finance',security:'Security',health:'Health',education:'Education',consumer:'Consumer app',fashion:'Fashion',food:'Food',personal:'Personal brand',culture:'Culture and media',launch:'Launch, any market'};
+const BL={hook:'Hook',tension:'Tension',reveal:'Turn',mechanism:'How it works',proof:'Proof',resolution:'Life after',cta:'Last line'};
+const DEF={goal:'launch',from:'I need to post more',to:'I need one idea worth looking at',seconds:20,format:'wide',tone:'neutral',fits:'launch',old:'More posts',new:'One idea',number:'48',numberLabel:'each one drawn, animated and explained',items:'Goal, Gap, Idea, Look, Film',subject:'eye',avoid:'',L_hook:'Nobody owes you a *look*',L_tension:'More posts. Same *silence*.',L_reveal:'Start from the *idea*',L_mechanism:'One brief, one *line* of thought',L_proof:'ways to make people *look*',L_resolution:'They stop. They *stay*.',L_cta:'Make them look *twice*'};
+let s={...DEF,route:1,swap:{}};try{Object.assign(s,JSON.parse(localStorage.getItem('vm-brief')||'{}'))}catch{}
+const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+$('goal').innerHTML=Object.entries(M.goals).map(([k,g])=>opt(k,g.name)).join('');$('fits').innerHTML=Object.entries(FIT).map(([k,v])=>opt(k,v)).join('');$('subject').innerHTML=D.subjects.map(k=>opt(k,k[0].toUpperCase()+k.slice(1))).join('');$('avoid').innerHTML=opt('','None')+ST.styles.map(x=>opt(x.id,x.name)).join('');
+$('lines').innerHTML=Object.entries(BL).map(([k,v])=>`<label>${v}<input id="L_${k}"></label>`).join('');
+const FIELDS=Object.keys(DEF);
+const list=x=>String(x).split(',').map(y=>y.trim()).filter(Boolean);
+const brief=()=>({goal:s.goal,from:s.from,to:s.to,seconds:+s.seconds,tone:s.tone,fits:[s.fits],energy:s.tone==='serious'?1:s.goal==='spread'?3:2,subject:s.subject,items:list(s.items),pair:s.old&&s.new?[s.old,s.new]:null,number:s.number,numberLabel:s.numberLabel,category:{styles:s.avoid?[s.avoid]:[]},lines:Object.fromEntries(Object.keys(BL).map(k=>[k,s['L_'+k]]))});
+let P,SB,total;
+function build(){const b=brief();P=M.plan(b);const r=P.routes[s.route],sw=s.swap[s.route]||{};
+  SB={title:'Untitled film',format:s.format,fps:30,bpm:112,style:s.style||r.style,shots:r.shots.map((x,i)=>{const id=sw[i]||x.tech,t=TX.byId[id];return{beat:x.beat,tech:id,dur:x.dur,cam:t.op==='infer'?'push':['push','drift','pull','punch'][i%4],in:i===0?'cut':['cut','cut','whip','cut'][i%4],snd:i===0?['hit']:x.beat==='reveal'?['riser','sub','chime']:x.beat==='tension'?['whoosh']:x.beat==='proof'?['hit']:['snap'],content:M.fill(id,b,x.content.line)}})};
+  total=SB.shots.reduce((a,x)=>a+x.dur,0);stopSound();t0=performance.now();view()}
+function view(){
+  $('routes').innerHTML=P.routes.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===+s.route}">${r.label}</button>`).join('');
+  const S=ST.byId[SB.style],h=TX.byId[SB.shots[0].tech],turn=TX.byId[(SB.shots.find(x=>x.beat==='reveal')||SB.shots[1]).tech],g=M.goals[s.goal];
+  $('routewhy').textContent=['The clearest path. Least that can go wrong.','More surprise, same message. Usually the one to test first.','The one people argue about. Check that strangers understand it.'][s.route];
+  $('path').innerHTML=[['Goal',`${g.name}. Watch ${g.metric}.`],['Difference',`From “${s.from}” to “${s.to}”`],['Visual idea',`${turn.name}: ${TX.operations[turn.op].job.toLowerCase()}`],['Style',`${S.name}: ${S.mood}`],['Psychology',h.mech],['Structure',SB.shots.map(x=>BL[x.beat]).filter((x,i,a)=>x!==a[i-1]).join(', ')],['Film',`${SB.shots.length} shots in ${total.toFixed(1)} s`]].map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('');
+  $('shots').innerHTML=SB.shots.map((x,i)=>{const t=TX.byId[x.tech],rk=M.rank(x.beat,brief(),s.route+1).slice(0,9);if(!rk.some(r=>r.id===t.id))rk.unshift(t);return`<div class="shot" data-i="${i}"><button type="button" class="pic" data-go="${i}" aria-label="Play from shot ${i+1}"><canvas></canvas></button><div><b>${BL[x.beat]}</b> · ${x.dur.toFixed(1)} s<p>${esc(M.beats[x.beat].job)}${x.tech==='semcontrast'?'. Shows the old and new way instead of a line':''}</p><select id="sw-${i}" aria-label="Technique for shot ${i+1}">${rk.map(r=>`<option value="${r.id}"${r.id===t.id?' selected':''}>${esc(r.name)}</option>`).join('')}</select></div></div>`}).join('');
+  thumbs();const L=M.lint(SB);$('issues').innerHTML=L.issues.length?L.issues.map(x=>`<li class="${x.level}">${x.shot!=null?`Shot ${x.shot+1}: `:''}${esc(x.msg)}</li>`).join(''):'<li>Every line has time to be read, and the shots ask for different kinds of attention.</li>';
+  $('json').value=JSON.stringify(SB,null,1);fit()}
+const paint=(cv,o,w)=>{const[W,H]=D.dims(o.format),k=w/W;if(cv.width!==Math.round(w)||cv.height!==Math.round(H*k)){cv.width=Math.round(w);cv.height=Math.round(H*k)}const c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.width/W,0,0);D.shot(c,{W,H,...o})};
+const thumbs=()=>document.querySelectorAll('#shots .shot').forEach((e,i)=>{const x=SB.shots[i];paint(e.querySelector('canvas'),{t:x.dur*.85,dur:x.dur,tech:x.tech,style:SB.style,content:x.content,format:SB.format},SB.format==='tall'?260:424)});
+painted.add(()=>SB&&thumbs());
+// ---- player
+const cv=$('screen');let t0=performance.now(),playing=!calm,held=calm?1.4:0,cw=960,AC,src;
+function fit(){const[W,H]=D.dims(SB.format),box=cv.parentNode.clientWidth||900,h=Math.min(innerHeight*.72,box*H/W),w=h*W/H;cv.style.width=w+'px';cw=Math.min(1600,w*Math.min(2,devicePixelRatio||1))}
+const at=t=>{let a=0;for(let i=0;i<SB.shots.length;i++){const x=SB.shots[i];if(t<a+x.dur||i===SB.shots.length-1)return[i,t-a,a];a+=x.dur}};
+let last=-1;function tick(n){if(!$('v-film').hidden&&SB){let t=playing?(n-t0)/1000:held;if(t>=total){if(src)stopSound();t0=n;t=0}held=Math.max(0,t);const[i,l]=at(held),x=SB.shots[i];paint(cv,{t:l,dur:x.dur,tech:x.tech,style:SB.style,content:x.content,cam:x.cam,seed:i,format:SB.format},cw);$('prog').style.width=held/total*100+'%';if(i!==last){last=i;document.querySelectorAll('.shot').forEach((e,k)=>e.classList.toggle('on',k===i))}}
+  if(!$('v-library').hidden&&hover)hover(n);if($('dlg').open&&live)live(n);requestAnimationFrame(tick)}
+const setPlay=p=>{playing=p;if(p)t0=performance.now()-held*1000;$('play').textContent=p?'Pause':'Play'};
+function stopSound(){if(src){try{src.stop()}catch{}src=null}$('sound').textContent='Play with sound'}
+$('play').onclick=()=>{if(playing)stopSound();setPlay(!playing)};
+$('sound').onclick=async()=>{if(src){stopSound();return}$('sound').textContent='Composing…';try{AC=AC||new AudioContext();await AC.resume();const r=await VM_SOUND.build(SB);src=AC.createBufferSource();src.buffer=r.buffer;src.connect(AC.destination);held=0;setPlay(true);src.start();$('sound').textContent='Stop sound'}catch{src=null;$('sound').textContent='Sound is not available here'}};
+$('routes').onclick=e=>{const b=e.target.closest('[data-r]');if(b){s.route=+b.dataset.r;save();build()}};
+$('shots').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const i=+b.dataset.go;stopSound();held=SB.shots.slice(0,i).reduce((a,x)=>a+x.dur,0);setPlay(true)};
+$('shots').onchange=e=>{const i=+e.target.id.slice(3);(s.swap[s.route]??={})[i]=e.target.value;save();build();$('sw-'+i)?.focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('json').value);$('copy').textContent='Copied'}catch{$('json').select();$('copy').textContent='Select and copy the text below'}setTimeout(()=>$('copy').textContent='Copy storyboard',2200)};
+$('brief').onsubmit=e=>e.preventDefault();let tm;$('brief').oninput=e=>{s[e.target.id]=e.target.value;if(!e.target.id.startsWith('L_'))s.swap={};clearTimeout(tm);tm=setTimeout(()=>{save();build()},250)};
+const save=()=>{try{localStorage.setItem('vm-brief',JSON.stringify(s))}catch{}};
+// ---- demo content for a single technique
+const demo=id=>{const q={silhouette:'walker',chiaroscuro:'bottle',rimlight:'phone',semcontrast:'bolt',compound:'doc',closure:'heart',formsub:'heart',textureflat:'cup',occlusion:'key',crop:'key',metaphor:'lock',delayedreveal:'eye',visualquote:'phone',facture:'house',genre:'key',matchcut:'bolt',isolation:'key',symmetry:'lock',center:'bolt',complementary:'cup'},A={sizehier:'48',simultaneous:'On black',semcontrast:'Loud',matchcut:'Hours',compound:'Paper',temporal:'Monday',converge:'Team',proximity:'Sales',figureground:'Two faces',occlusion:'Not yet',warmcool:'Before',caricature:'This week',delayedreveal:'What is this?'},B={simultaneous:'On white',semcontrast:'Clear',matchcut:'Seconds',compound:'Phone',temporal:'Friday',converge:'Work',proximity:'Support',figureground:'One goal',warmcool:'After',sizehier:'techniques in this library'},C={converge:'Home',proximity:'Product'};return{line:'Make them look *twice*',subject:q[id]||'orb',subjectB:{semcontrast:'eye',compound:'phone'}[id]||'cube',a:A[id],b:B[id],c:C[id]}};
+// ---- library
+const lib={op:null,style:'',fmt:'wide'};let hover=null,built=false;
+const styleOf=(id,i)=>lib.style||ST.styles[i%ST.styles.length].id;
+const swatch=(x,on)=>`<button type="button" data-s="${x.id}" aria-pressed="${on}"><i style="background:linear-gradient(90deg,${x.p.bg} 50%,${x.p.a} 50% 78%,${x.p.b} 78%)"></i>${x.name}</button>`;
+function library(){built=true;$('ops').innerHTML=Object.entries(TX.operations).map(([k,o])=>`<button type="button" data-o="${k}" aria-pressed="${!lib.op||lib.op===k}" style="color:var(--${k})"><strong>${glyph(k)}${o.name}</strong><span>${o.job}. Use it when: ${o.use[0].toLowerCase()+o.use.slice(1)}.</span></button>`).join('');
+  $('libstyle').innerHTML=`<button type="button" data-s="" aria-pressed="${!lib.style}">Mixed styles</button>`+ST.styles.map(x=>swatch(x,lib.style===x.id)).join('');
+  const T=TX.techniques.map((t,i)=>[t,i]).filter(([t])=>!lib.op||t.op===lib.op);$('wall').className='wall '+lib.fmt;$('wall').innerHTML=T.map(([t,i])=>`<button type="button" data-t="${t.id}" data-n="${i}"><canvas></canvas><b>${t.name}</b><small>${esc(t.when)}</small></button>`).join('');wall()}
+let job=0;function wall(){const my=++job,b=[...$('wall').children];let i=0;(function step(){if(my!==job)return;for(let k=0;k<3&&i<b.length;k++,i++){const e=b[i];paint(e.firstChild,{t:2.9,dur:3,tech:e.dataset.t,style:styleOf(e.dataset.t,+e.dataset.n),content:demo(e.dataset.t),format:lib.fmt},lib.fmt==='tall'?320:520)}if(i<b.length)requestAnimationFrame(step)})()}
+painted.add(()=>built&&wall());
+let hot=null;const enter=e=>{const b=e.target.closest('#wall [data-t]');if(b===hot)return;hot=b;if(!b||calm){hover=null;return}const st=performance.now();hover=n=>{const t=((n-st)/1000)%3.6;paint(b.firstChild,{t,dur:3.2,tech:b.dataset.t,style:styleOf(b.dataset.t,+b.dataset.n),content:demo(b.dataset.t),format:lib.fmt},lib.fmt==='tall'?320:520)}};
+$('wall').onpointerover=enter;$('wall').addEventListener('focusin',enter);$('wall').onclick=e=>{const b=e.target.closest('[data-t]');if(b)open(b.dataset.t,styleOf(b.dataset.t,+b.dataset.n))};
+$('ops').onclick=e=>{const b=e.target.closest('[data-o]');if(b){lib.op=lib.op===b.dataset.o?null:b.dataset.o;library()}};$('libstyle').onclick=e=>{const b=e.target.closest('[data-s]');if(b){lib.style=b.dataset.s;library()}};
+$('libfmt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;lib.fmt=b.dataset.f;for(const x of $('libfmt').children)x.setAttribute('aria-pressed',x===b);library()};
+// ---- technique card
+let live=null;const EV={strong:'Strong: tested in perception research',moderate:'Moderate: some studies, results vary',craft:'Craft: what good makers do, little formal testing'},RK=['','Safe','Bold','Wild'];
+function open(id,style){const t=TX.byId[id],o=TX.operations[t.op],d=$('dlg');let S=style||'swiss',st=performance.now();
+  d.innerHTML=`<button class="close" type="button" aria-label="Close">Close</button><div class="card"><div><div class="screen"><canvas></canvas></div><div class="sw" style="margin-top:12px">${ST.styles.map(x=>swatch(x,x.id===S)).join('')}</div></div><div><div class="crumb"><span style="color:var(--${t.op})">${o.name}</span><span>›</span><span>${esc(t.domain[0].toUpperCase()+t.domain.slice(1))}</span></div><h2>${esc(t.name)}</h2><p class="mech">${esc(t.mech)}</p><dl><dt>Use it for</dt><dd>${esc(t.when)}</dd><dt>Controls</dt><dd>${esc(t.params)}</dd><dt>Camera</dt><dd>${esc(t.cam)}</dd><dt>Sound</dt><dd>${esc(t.snd)}</dd><dt>Avoid</dt><dd>${esc(t.avoid)}</dd><dt>See</dt><dd>${esc(t.ref)}</dd><dt>Evidence</dt><dd>${EV[t.ev]}</dd><dt>Risk</dt><dd>${RK[t.risk]}</dd></dl><div class="fit">${[['stop','Stops'],['get','Explains'],['want','Desire'],['trust','Trust'],['keep','Memory'],['share','Shared']].map(([k,n])=>`<span><i style="--v:${t.fit[k]/3*100}%"></i>${n}</span>`).join('')}</div><h3>Cuts well with</h3><div class="sw">${t.also.map(a=>`<button type="button" data-t="${a}">${esc(TX.byId[a].name)}</button>`).join('')}</div></div></div>`;
+  const c=d.querySelector('canvas');live=n=>{const u=calm?2.9:((n-st)/1000)%4.2;paint(c,{t:u,dur:3.4,tech:id,style:S,content:demo(id),format:'wide'},1100)};
+  d.onclick=e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-t]');if(e.target===d||e.target.closest('.close'))d.close();else if(a){S=a.dataset.s;st=performance.now();d.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===a))}else if(b)open(b.dataset.t,S)};if(!d.open)d.showModal()}
+// ---- map
+function map(){const v=$('mapsvg'),W=v.clientWidth||900,small=W<620,row=small?26:22,T=[...TX.techniques].sort((a,b)=>0),ops=Object.keys(TX.operations),dom=Object.keys(TX.domains);const rows=[];let y=20;const O={},DM={};
+  for(const o of ops){const y0=y;for(const d of dom){const g=T.filter(t=>t.op===o&&t.domain===d);if(!g.length)continue;const s0=y;for(const t of g){rows.push({t,y});y+=row}DM[o+d]=(s0+y-row)/2;y+=8}O[o]=(y0+y-row-8)/2;y+=22}
+  const x1=small?0:W*.02,x2=small?W*.02:W*.4,x3=small?W*.42:W*.76,ow=small?0:170,dw=small?80:92;v.setAttribute('viewBox',`0 0 ${W} ${y}`);v.style.height=y+'px';const cur=(a,b,c,d)=>`M${a} ${b}C${(a+c)/2} ${b} ${(a+c)/2} ${d} ${c} ${d}`;let h='';
+  for(const o of ops)for(const d of dom)if(DM[o+d]!=null&&!small)h+=`<path data-k="${o} ${o+d}" stroke="var(--${o})" stroke-width="3" d="${cur(x1+ow,O[o],x2-8,DM[o+d])}"/>`;
+  for(const r of rows)h+=`<path data-k="${r.t.op} ${r.t.op+r.t.domain} ${r.t.id}" stroke="var(--${r.t.op})" d="${cur(x2+dw,DM[r.t.op+r.t.domain],x3-10,r.y)}"/>`;
+  if(!small)for(const o of ops)h+=`<text class="o" data-k="${o}" x="${x1+34}" y="${O[o]+7}" style="fill:var(--${o})">${TX.operations[o].name}</text><g transform="translate(${x1},${O[o]-13})" style="color:var(--${o})" fill="none" stroke="currentColor" stroke-width="2.4">${GL[o]}</g>`;
+  for(const o of ops)for(const d of dom)if(DM[o+d]!=null)h+=`<text class="d" data-k="${o} ${o+d}" x="${x2}" y="${DM[o+d]+5}"${small?` style="fill:var(--${o})"`:''}>${d[0].toUpperCase()+d.slice(1)}</text>`;
+  for(const r of rows)h+=`<text class="t" tabindex="0" role="button" data-t="${r.t.id}" data-k="${r.t.op} ${r.t.op+r.t.domain} ${r.t.id}" x="${x3}" y="${r.y+5}">${esc(r.t.name)}</text>`;
+  h+='<g id="rel"></g>';v.innerHTML=h;
+  const show=e=>{const x=e.target.closest('[data-k]');v.classList.toggle('dim',!!x);v.querySelectorAll('.hit').forEach(q=>q.classList.remove('hit'));$('rel').innerHTML='';if(!x)return;const id=x.dataset.t,key=x.dataset.k.split(' ').pop();if(id){const t=TX.byId[id],me=rows.find(r=>r.t.id===id);x.dataset.k.split(' ').forEach(k=>v.querySelectorAll('[data-k]').forEach(q=>{if(q.dataset.k.split(' ').pop()===k)q.classList.add('hit')}));for(const a of t.also){const r=rows.find(z=>z.t.id===a);v.querySelector(`[data-t="${a}"]`).classList.add('hit');const X=x3-14;if(r)$('rel').innerHTML+=`<path class="hit" stroke="var(--ink)" stroke-dasharray="4 5" d="M${X} ${me.y}C${X-60} ${me.y} ${X-60} ${r.y} ${X} ${r.y}"/>`}}else v.querySelectorAll('[data-k]').forEach(q=>q.dataset.k.split(' ').includes(key)&&q.classList.add('hit'))};
+  v.onpointerover=show;v.onfocusin=show;v.addEventListener('focusin',show);v.onpointerleave=()=>v.classList.remove('dim');const go=e=>{const x=e.target.closest('[data-t]');if(x)open(x.dataset.t)};v.onclick=go;v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}}}
+// ---- views
+function route(){const h=['film','map','library'].includes(location.hash.slice(1))?location.hash.slice(1):'film';for(const k of['film','map','library'])$('v-'+k).hidden=k!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h==='map')map();if(h==='library'&&!built)library();if(h!=='film')stopSound();else if(SB)fit()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(SB)fit();if(!$('v-map').hidden)map()},120)});
+function start(d){if(d&&d.goal)Object.assign(s,d);for(const k of FIELDS)$(k).value=s[k];$('play').textContent=playing?'Pause':'Play';build();route();requestAnimationFrame(tick)}
+window.claude?.hot?.snapshot?.(()=>s);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>

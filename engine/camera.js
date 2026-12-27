@@ -1,0 +1,48 @@
+// The camera room's plan, camera.json: is there a decision for every clip and for every two seconds, and does the film really do it?
+import { TECHNIQUES as K, DISTANCE, NEAR } from '../l/camera.js';
+
+const STEP = 2.05, fam = (id, f) => K[id] && K[id].family === f, val = (v, t, u) => { if (typeof v === 'function') { try { v = v(t, u); } catch (e) { return null; } } if (Array.isArray(v)) { if (!v.length || !Array.isArray(v[0])) return null; let a = v[0]; for (const k of v) { if (k[0] <= t + 1e-6) a = k; else { const n = (t - a[0]) / Math.max(1e-6, k[0] - a[0]); return typeof a[1] === 'number' && t > a[0] ? a[1] + (k[1] - a[1]) * n : a[1]; } } v = a[1]; } return typeof v === 'number' ? v : null; };
+const IN = ['slow-zoom-in', 'crash-zoom', 'dolly-in', 'zoom-into-eye'], OUT = ['slow-zoom-out', 'dolly-out', 'aerial-pullback'], SIDE = ['pan', 'whip-pan', 'truck-shot', 'slider-shot', 'parallax-shot'], UP = ['tilt', 'whip-tilt', 'pedestal', 'crane-up', 'crane-down', 'jib-shot'];
+
+/** What the film itself adds to a flat clip between two moments of the shot: size, sideways and vertical travel in screen units */
+function travel(s, a, b) {
+  let z = 1, x = 0, y = 0; const add = (o, kx, kz) => { if (!o) return; const at = (k, t, d) => { const v = val(o[k], t, t / Math.max(.001, s.end - s.start)); return v == null ? d : v; }; z *= at(kz, b, 1) / (at(kz, a, 1) || 1); x += at('x', b, 0) - at('x', a, 0); y += at('y', b, 0) - at('y', a, 0); };
+  let c = s.camera; if (typeof c === 'function') { const f = c, D = s.end - s.start; c = {}; for (const k of ['x', 'y', 'zoom']) c[k] = t => { const o = f(t, t / D) || {}; return typeof o[k] === 'number' ? o[k] : null; }; } add(c, 'x', 'zoom');
+  for (const L of s.layers || []) if (L && (L.kind === 'clip' || L.kind === 'image')) { add(L, 'x', 's'); if (Array.isArray(L.pan) && L.pan.length > 1) { const p = i => { const q = L.pan[i][1]; return Array.isArray(q) ? q : [0, 0, 1]; }, m = p(0), n = p(L.pan.length - 1); z *= (n[2] || 1) / (m[2] || 1); x += (n[0] - m[0]) * 1000; y += (n[1] - m[1]) * 1000; } break; }
+  return { z, x, y };
+}
+export const planOf = (P, id) => ((P && P.shots) || []).find(r => r.shot === id) || null;
+/** Every decision of a shot in order: the first one, then the beats inside it */
+export const beatsOf = (r, dur) => r ? [{ at: 0, do: r.move, why: r.why }, ...(r.beats || []).filter(b => b.at > .01 && b.at < dur - .01)].sort((a, b) => a.at - b.at) : [];
+
+/** bad(rule, message) stops the film, soft(message) informs. list comes from shotList, seen gives what the blind viewer wrote */
+export function checkCamera({ film, list, plan, seen, bad, soft, ledger }) {
+  const shots = list.filter(s => s.dur >= .25); if (!plan || !Array.isArray(plan.shots)) return bad('camera', 'camera.json is missing: nobody has decided how each clip is filmed (agents/camera-room.md)');
+  const none = shots.filter(s => !planOf(plan, s.id)); if (none.length) bad('camera', `no camera decision for: ${none.map(s => s.id).join(', ')}`);
+  if (!plan.rule) bad('camera', 'camera.json has no rule: one sentence on how this film is filmed'); const whys = {}, moves = {}; let before = null;
+  for (const s of shots) {
+    const r = planOf(plan, s.id); if (!r) { before = null; continue; } const E = [], raw = film.shots.find(q => q.id === s.id && !q.overlay) || s, B = beatsOf(r, s.dur), long = s.dur >= 1;
+    const want = [['move', 'camera-movement'], ['size', 'shot-size'], ['angle', 'camera-angles'], ['cut', 'editing']]; if (s.type) want.splice(1, 2); for (const [k, f] of want) if (!fam(r[k], f)) E.push(r[k] ? `"${r[k]}" is not in ${f}` : `no ${k}`); for (const [k, f] of [['lens', 'lenses'], ['compose', 'composition'], ['light', 'lighting'], ['time', 'time-motion'], ['optic', 'optical-effects']]) if (r[k] && !fam(r[k], f)) E.push(`${k}: "${r[k]}" is not in ${f}`);
+    if (!r.why || r.why.length < 12) E.push('no reason'); else (whys[r.why.trim().toLowerCase()] = whys[r.why.trim().toLowerCase()] || []).push(s.id); if (r.move !== 'static-shot' && !['clip', 'film', 'phone', 'made'].includes(r.by)) E.push('by: who makes the movement, clip, film, phone or made?'); if (long && !s.type && !(r.talk && r.talk.story && r.talk.camera && r.talk.edit)) E.push('the three directors have not spoken (talk.story, talk.camera, talk.edit)');
+    for (let i = 0; i < B.length; i++) { const end = i + 1 < B.length ? B[i + 1].at : s.dur; if (end - B[i].at > STEP) E.push(`${(end - B[i].at).toFixed(1)} s without a decision, from ${B[i].at.toFixed(1)} s`); if (i && !(K[B[i].do])) E.push(`"${B[i].do}" at ${B[i].at} is not a technique`); if (i && !B[i].why) E.push(`no reason at ${B[i].at} s`); }
+    const m = K[r.move], flat = s.src.length > 0; if (m && m.family === 'camera-movement') { moves[r.move] = (moves[r.move] || 0) + 1; const need = m.min * (r.running ? .5 : 1); if (s.dur < need - .02) E.push(`${r.move} needs ${need} s to be read, the shot lasts ${s.dur}`); if (r.by === 'film' && flat && m.by !== 'e' && !r.depth) E.push(`${r.move} cannot be made from a flat clip: find one filmed that way, or choose slow-zoom-in, pan, tilt`); }
+    if (flat && r.move === 'handheld' && r.by === 'film' && typeof raw.camera !== 'function' && !(raw.camera && raw.camera.shake)) E.push('handheld was decided, but nothing in film.js shakes (camera.shake)');
+    if (flat && m) { const t = travel(raw, 0, s.dur), mv = { in: t.z > 1.012, out: t.z < .988, side: Math.abs(t.x) > 18, up: Math.abs(t.y) > 18 }, k = IN.includes(r.move) ? 'in' : OUT.includes(r.move) ? 'out' : SIDE.includes(r.move) ? 'side' : UP.includes(r.move) ? 'up' : ''; const later = B.slice(1).some(b => fam(b.do, 'camera-movement') && b.do !== 'static-shot'); if (r.move === 'static-shot' && !later && (Math.abs(t.z - 1) > .03 || mv.side || mv.up)) E.push(`decided still, but the film moves it (size x${t.z.toFixed(2)}, ${Math.round(t.x)}, ${Math.round(t.y)})`); if (r.by === 'film' && k && !mv[k] && r.move !== 'zoom-into-eye') E.push(`${r.move} was decided, but nothing in film.js does it`); }
+    if (before && !s.type && r.size === before.size && r.angle === before.angle && r.move === before.move && !r.same) E.push('same size, angle and movement as the shot before: change one, or say why in "same"');
+    const w = seen(s); if (w && w.size && r.size && DISTANCE[r.size] != null) { const d = NEAR.indexOf(w.size); if (d >= 0 && Math.abs(d - DISTANCE[r.size]) > 1) E.push(`planned as ${r.size}, a stranger saw it as "${w.size}"`); }
+    if (E.length) bad('camera:' + s.id, `${s.id}: ${E.join('; ')}`); before = s.type ? null : r;
+  }
+  for (const w in whys) if (whys[w].length > 2) bad('camera-why', `the same reason for ${whys[w].join(', ')}: a reason that fits every shot is not a reason`);
+  const n = shots.length, top = Object.entries(moves).sort((a, b) => b[1] - a[1]); for (const [id, c] of top) if (n > 7 && id !== 'static-shot' && c / n > .4) bad('camera-habit', `${id} in ${c} of ${n} shots: a habit, not a decision`); for (const id of ['dolly-zoom', 'crash-zoom']) if (moves[id] > 1) bad('camera-once', `${id} ${moves[id]} times: it works once`);
+  const sizes = new Set(shots.map(s => planOf(plan, s.id)).filter(Boolean).map(r => DISTANCE[r.size]).filter(x => x != null)); if (n > 7 && sizes.size < 3) bad('camera-sizes', 'fewer than three distances in the whole film: the scene does not breathe');
+  const sign = top.slice(0, 3).map(q => q[0]).join('+'), last = (ledger || []).slice(-1)[0]; if (last && last.camera && last.camera === sign && n > 7) soft(`the camera moves as in "${last.slug}" (${sign})`); return { sign, moves };
+}
+
+/** The decisions as a picture: one tile for each, with its frame, its technique and its reason */
+export async function shotlist({ S, film, list, plan, io, log, png }) {
+  if (!plan) throw Error('camera.json is missing'); const T = list.flatMap((s, i) => { const r = planOf(plan, s.id), B = beatsOf(r, s.dur); return (B.length ? B : [{ at: 0, do: 'NO DECISION', why: '' }]).map((b, k) => ({ s, r, b, n: i + 1, k, end: k + 1 < B.length ? B[k + 1].at : s.dur })); });
+  const cols = S.format === 'wide' ? 5 : 8, cw = Math.floor(2400 / cols), ch = Math.round((cw - 14) * S.H / S.W), th = 128, o = new OffscreenCanvas(cw * cols, Math.ceil(T.length / cols) * (ch + th)), x = o.getContext('2d'); x.fillStyle = '#17171a'; x.fillRect(0, 0, o.width, o.height); x.imageSmoothingQuality = 'high';
+  const wrap = (t, X, Y, w, lh, max) => { let l = '', n = 0; for (const q of String(t || '').split(/\s+/)) { if (x.measureText(l + q).width > w && l) { if (++n >= max) { x.fillText(l.trim().replace(/[,;:]?$/, '\u2026'), X, Y); return; } x.fillText(l.trim(), X, Y); Y += lh; l = ''; } l += q + ' '; } x.fillText(l.trim(), X, Y); };
+  for (const [i, t] of T.entries()) { const X = (i % cols) * cw + 7, Y = Math.floor(i / cols) * (ch + th) + 5; await S.frame(t.s.start + t.b.at + Math.min(.45, (t.end - t.b.at) / 2), film.fps, 1); x.drawImage(S.cv, X, Y, cw - 14, ch); x.fillStyle = '#ffe14d'; x.font = '600 18px sans-serif'; x.fillText(`${t.n}${t.k ? '.' + (t.k + 1) : ''}   ${(t.s.start + t.b.at).toFixed(1)}\u2013${(t.s.start + t.end).toFixed(1)} s   ${t.b.do}`, X, Y + ch + 22); x.fillStyle = '#b9b9c2'; x.font = '16px sans-serif'; x.fillText(t.k ? 'inside the same shot' : [t.r && t.r.size, t.r && t.r.angle, t.r && t.r.cut].filter(Boolean).join(', '), X, Y + ch + 44); x.fillStyle = '#f2f2f4'; wrap(t.b.why, X, Y + ch + 66, cw - 20, 20, 3); }
+  await io.save('shotlist.jpg', await png(o)); await log(`saved out/shotlist.jpg: ${T.length} decisions for ${list.length} shots, one every ${(list.reduce((a, s) => a + s.dur, 0) / T.length).toFixed(1)} s`);
+}

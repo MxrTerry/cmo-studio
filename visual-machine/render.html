@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>render</title><link id="fonts" rel="stylesheet"></head><body>
+<script src="taxonomy.js"></script><script src="styles.js"></script><script src="draw.js"></script><script src="machine.js"></script><script src="sound.js"></script>
+<script type="module">
+import { mux } from '../engine/mp4.js';
+// Driven by machine.ps1. Modes: sheet (contact sheet), atlas (all techniques), film (4K mp4), plan, lint, audience.
+const q = new URLSearchParams(location.search), base = location.pathname.replace(/\/k\/.*/, ''), P = f => `${base}/p/${f}`;
+const post = (path, body) => fetch(`${base}/${path}`, { method: 'POST', body });
+const log = s => post('log', String(s));
+const D = VM_DRAW, M = VM_MACHINE, S = VM_STYLES;
+const canvas = (w, h) => new OffscreenCanvas(w, h);
+const save = async (name, blob) => { await post('save/' + encodeURIComponent(name), blob); };
+const json = async f => { const r = await fetch(P(f)); if (!r.ok) throw new Error('cannot read ' + f); return r.json(); };
+
+async function fonts() {
+  const l = document.getElementById('fonts'); await new Promise(r => { l.onload = l.onerror = r; l.href = S.fontCss; setTimeout(r, 9000); });
+  const want = []; for (const s of S.styles) for (const f of [s.display, s.text, s.mono]) want.push([f.split(',')[0].replace(/"/g, ''), s.dw]);
+  await Promise.allSettled(want.map(([f, w]) => Promise.race([document.fonts.load(`${w} 80px "${f}"`, 'AaÈé0'), new Promise(r => setTimeout(r, 7000))]))); await document.fonts.ready;
+  const loaded = new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, ''))); const miss = [...new Set(want.map(w => w[0]))].filter(f => !loaded.has(f)); if (miss.length) log('FONTS MISSING (fallback used): ' + miss.join(', '));
+}
+async function images(sb) { for (const s of sb.shots) if (s.content?.image) { try { const r = await fetch(/^https:/.test(s.content.image) ? s.content.image : P(s.content.image)); s.content.img = await createImageBitmap(await r.blob()); } catch { log('IMAGE MISSING: ' + s.content.image); } } }
+const locate = (sb, t) => { let a = 0; for (let i = 0; i < sb.shots.length; i++) { const s = sb.shots[i]; if (t < a + s.dur - 1e-7 || i === sb.shots.length - 1) return { i, s, t: t - a }; a += s.dur; } };
+
+// one film frame. Transitions live here because they belong to the cut, not to a shot.
+function frame(ctx, sb, t, W, H, logTxt) {
+  const { i, s, t: lt } = locate(sb, t), prev = sb.shots[i - 1], T = s.in || 'cut', d = { whip: .3, zoom: .34, wipe: .36, fade: .4 }[T] || 0;
+  const draw = (sh, time) => D.shot(ctx, { W, H, t: time, dur: sh.dur, tech: sh.tech, style: sh.style || sb.style, content: sh.content, cam: sh.cam, seed: sb.shots.indexOf(sh), surface: false, log: logTxt });
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  if (prev && lt < d) { const u = io(lt / d); ctx.save();
+    if (T === 'whip') { const dir = s.dir || 1; ctx.save(); ctx.translate(-u * W * dir, 0); draw(prev, prev.dur + lt); ctx.restore(); ctx.save(); ctx.translate((1 - u) * W * dir, 0); draw(s, lt); ctx.restore(); }
+    else if (T === 'zoom') { if (u < .5) { const z = 1 + u * 5; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); draw(prev, prev.dur + lt); } else { const z = .55 + .45 * (u - .5) * 2; draw(s, lt); ctx.translate(W / 2, H / 2); ctx.scale(z + .45 * (1 - (u - .5) * 2) * 2, z + .45 * (1 - (u - .5) * 2) * 2); ctx.translate(-W / 2, -H / 2); draw(s, lt); } }
+    else if (T === 'wipe') { draw(prev, prev.dur + lt); ctx.beginPath(); ctx.rect(0, H * (1 - u), W, H); ctx.clip(); draw(s, lt); }
+    else { draw(prev, prev.dur + lt); const o = canvas(ctx.canvas.width, ctx.canvas.height), c = o.getContext('2d'); c.setTransform(ctx.getTransform()); D.shot(c, { W, H, t: lt, dur: s.dur, tech: s.tech, style: s.style || sb.style, content: s.content, cam: s.cam, surface: false }); ctx.resetTransform(); ctx.globalAlpha = u; ctx.drawImage(o, 0, 0); }
+    ctx.restore();
+  } else draw(s, lt);
+  return { moving: prev && lt < d, style: S.byId[s.style || sb.style], lt };
+}
+function full(ctx, tmp, sb, t, W, H, k, fps, blur) { // blurred cuts: average of sub-frames, like a 180 degree shutter
+  const reset = c => c.setTransform(k, 0, 0, k, 0, 0); reset(ctx); const r = frame(ctx, sb, t, W, H);
+  if (blur && (r.moving || r.lt < .25)) { const n = r.moving ? 16 : 6; for (let i = 1; i < n; i++) { reset(tmp); frame(tmp, sb, t + i / n * .5 / fps * (r.moving ? 1.6 : 1), W, H); ctx.resetTransform(); ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(tmp.canvas, 0, 0); ctx.globalAlpha = 1; } reset(ctx); }
+  D.surface(ctx, { W, H, t, style: r.style });
+}
+
+async function sheet() {
+  const sb = await json(q.get('file')); await images(sb); const [W, H] = D.dims(sb.format), per = +(q.get('per') || 3), total = sb.shots.reduce((a, s) => a + s.dur, 0), cells = [];
+  let a = 0; sb.shots.forEach((s, i) => { for (let k = 0; k < per; k++) cells.push([a + s.dur * [[.7], [.3, .92], [.12, .5, .94], [.08, .35, .65, .95]][per - 1][k], i]); a += s.dur; });
+  const cols = H > W ? 9 : 6, cw = H > W ? 210 : 320, ch = cw * H / W, rows = Math.ceil(cells.length / cols), o = canvas(cols * (cw + 6), rows * (ch + 26)), c = o.getContext('2d'); c.fillStyle = '#222'; c.fillRect(0, 0, o.width, o.height);
+  const f = canvas(cw * 2, ch * 2), x = f.getContext('2d'), k = cw * 2 / W; const bad = [];
+  for (let i = 0; i < cells.length; i++) { const L = []; x.setTransform(k, 0, 0, k, 0, 0); const r = frame(x, sb, cells[i][0], W, H, L); D.surface(x, { W, H, t: cells[i][0], style: r.style }); const X = (i % cols) * (cw + 6), Y = Math.floor(i / cols) * (ch + 26); c.drawImage(f, X, Y + 20, cw, ch); c.fillStyle = '#fff'; c.font = '13px sans-serif'; c.fillText(`${cells[i][1] + 1} ${sb.shots[cells[i][1]].tech} ${cells[i][0].toFixed(2)}s`, X + 4, Y + 14);
+    if (r.lt / sb.shots[cells[i][1]].dur > .6) for (const e of L) if (e.al > .5) { const x0 = e.x0 / k, x1 = e.x1 / k, y0 = e.y0 / k, y1 = e.y1 / k, n = cells[i][1] + 1; if (x0 < W * .03 || x1 > W * .97) bad.push(`shot ${n}: "${e.s}" touches the side edge`); if (H > W && (y0 < H * .1 || y1 > H * .82)) bad.push(`shot ${n}: "${e.s}" sits under platform buttons`); if (e.size / k < (H > W ? 30 : 24)) bad.push(`shot ${n}: "${e.s}" is ${Math.round(e.size / k)} px, too small for a phone`); } }
+  await save(q.get('out') || 'sheet.png', await o.convertToBlob({ type: 'image/png' })); return { total, shots: sb.shots.length, layout: [...new Set(bad)], lint: M.lint(sb) };
+}
+async function atlas() {
+  const ids = (q.get('ids') || VM_TAXONOMY.techniques.map(t => t.id).join(',')).split(','), fmt = q.get('format') || 'wide', [W, H] = D.dims(fmt), at = (q.get('at') || '.5,.95').split(',').map(Number), cw = fmt === 'tall' ? 200 : 310, ch = cw * H / W, cols = Math.floor(1900 / (cw + 6)), cells = ids.flatMap(id => at.map(u => [id, u])); const rows = Math.ceil(cells.length / cols), o = canvas(cols * (cw + 6), rows * (ch + 24)), c = o.getContext('2d'); c.fillStyle = '#222'; c.fillRect(0, 0, o.width, o.height); const f = canvas(cw * 2, ch * 2), x = f.getContext('2d'), k = cw * 2 / W, sty = q.get('style'); const err = [];
+  for (let i = 0; i < cells.length; i++) { const [id, u] = cells[i]; x.setTransform(k, 0, 0, k, 0, 0); try { D.shot(x, { W, H, t: u * 3.2, dur: 3.2, tech: id, style: sty || S.styles[ids.indexOf(id) % S.styles.length].id, content: { ...VM_DEMO(id) } }); } catch (e) { err.push(id + ': ' + e.message); } const X = (i % cols) * (cw + 6), Y = Math.floor(i / cols) * (ch + 24); c.drawImage(f, X, Y + 18, cw, ch); c.fillStyle = '#fff'; c.font = '12px sans-serif'; c.fillText(id, X + 4, Y + 13); }
+  await save(q.get('out') || 'atlas.png', await o.convertToBlob({ type: 'image/png' })); return { drawn: cells.length, errors: err, missing: VM_TAXONOMY.techniques.filter(t => !D.has(t.id)).map(t => t.id) };
+}
+async function film() {
+  const sb = await json(q.get('file')); const chk = M.lint(sb); if (!chk.ok && q.get('force') !== '1') return { stopped: 'storyboard has errors, nothing rendered', lint: chk }; await images(sb);
+  const [W, H] = D.dims(sb.format), k = { draft: .5, hd: 1, '4k': 2 }[q.get('quality') || '4k'], fps = sb.fps || 30, total = sb.shots.reduce((a, s) => a + s.dur, 0), n = Math.round(total * fps), w = W * k, h = H * k;
+  const dec = new AudioContext({ sampleRate: 48000 }), load = async f => dec.decodeAudioData(await (await fetch(P(f))).arrayBuffer()); const assets = { voice: [] }; if (sb.music) assets.music = await load(sb.music); for (const v of sb.voice || []) assets.voice.push({ ...v, buffer: await load(v.src) });
+  const snd = await VM_SOUND.build(sb, assets); await log(`sound ready: ${snd.lufs} LUFS, peak ${snd.peakDb} dB`);
+  const o = canvas(w, h), ctx = o.getContext('2d', { alpha: false }), tmp = canvas(w, h).getContext('2d', { alpha: false }), blur = q.get('quality') !== 'draft';
+  const chunks = []; let cfg, err; const enc = new VideoEncoder({ output: (c, m) => { if (m?.decoderConfig) cfg = m.decoderConfig; const d = new Uint8Array(c.byteLength); c.copyTo(d); chunks.push({ data: d, key: c.type === 'key', ts: c.timestamp, dur: c.duration || 1e6 / fps }); }, error: e => { err = e; } });
+  const rate = Math.round(w * h * fps * (k > 1 ? .19 : .24)); let conf; for (const codec of [k > 1 ? 'avc1.640033' : 'avc1.640028', 'avc1.640034', 'avc1.4d0033', 'avc1.42e033']) for (const hw of ['no-preference', 'prefer-software']) { if (conf) break; const c = { codec, width: w, height: h, framerate: fps, bitrate: rate, hardwareAcceleration: hw, avc: { format: 'avc' }, latencyMode: 'quality' }; try { if ((await VideoEncoder.isConfigSupported(c)).supported) conf = c; } catch { /* try next */ } }
+  if (!conf) throw new Error('this browser cannot encode H.264 at ' + w + 'x' + h); enc.configure(conf); const t0 = performance.now();
+  for (let i = 0; i < n; i++) { if (err) throw err; full(ctx, tmp, sb, i / fps, W, H, k, fps, blur); const v = new VideoFrame(o, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(v, { keyFrame: i % (fps * 2) === 0 }); v.close(); while (enc.encodeQueueSize > 3) await new Promise(r => setTimeout(r, 4)); if (i % 60 === 0) await log(`frame ${i}/${n}, ${((performance.now() - t0) / 1000).toFixed(0)} s`); }
+  await enc.flush(); if (err) throw err;
+  let audio = null; { const cs = []; let ac; const ok = async c => { try { return (await AudioEncoder.isConfigSupported(c)).supported; } catch { return false; } }; const aac = { codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 }, opus = { codec: 'opus', sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 }; const use = await ok(aac) ? aac : opus; const ae = new AudioEncoder({ output: (c, m) => { if (m?.decoderConfig?.description) ac = m.decoderConfig.description; const d = new Uint8Array(c.byteLength); c.copyTo(d); cs.push({ data: d, samples: Math.round((c.duration || 21333) * 48 / 1000) }); }, error: e => { err = e; } }); ae.configure(use); const b = snd.buffer, L = b.length; for (let i = 0; i < L; i += 4800) { const m = Math.min(4800, L - i), d = new Float32Array(m * 2); d.set(b.getChannelData(0).subarray(i, i + m)); d.set(b.getChannelData(1).subarray(i, i + m), m); ae.encode(new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: m, numberOfChannels: 2, timestamp: Math.round(i / .048), data: d })); } await ae.flush(); const u = x => new Uint8Array(ArrayBuffer.isView(x) ? x.buffer.slice(x.byteOffset, x.byteOffset + x.byteLength) : x); audio = { codec: use === aac ? 'aac' : 'opus', sampleRate: 48000, channels: 2, description: use === aac ? (ac ? u(ac) : new Uint8Array([0x11, 0x90])) : null, chunks: cs }; if (use === aac) cs.forEach(c => c.samples = 1024); }
+  const de = cfg.description, blob = mux({ width: w, height: h, codec: cfg.codec, description: new Uint8Array(ArrayBuffer.isView(de) ? de.buffer.slice(de.byteOffset, de.byteOffset + de.byteLength) : de), colorSpace: cfg.colorSpace, chunks }, audio, { title: sb.title });
+  const name = q.get('out') || 'film.mp4'; await save(name, blob);
+  // play it back: the file must open, last to the end, and not be black
+  const v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(blob); const okv = await new Promise(r => { v.onloadeddata = () => r(true); v.onerror = () => r(false); setTimeout(() => r(false), 20000); }); let light = 0; if (okv) { v.currentTime = total * .6; await new Promise(r => { v.onseeked = r; setTimeout(r, 8000); }); const s = canvas(32, 32).getContext('2d'); s.drawImage(v, 0, 0, 32, 32); light = s.getImageData(0, 0, 32, 32).data.reduce((a, b, i) => i % 4 < 3 ? a + b : a, 0) / 3072; }
+  return { file: name, size: `${v.videoWidth}x${v.videoHeight}`, seconds: +v.duration.toFixed(2), expected: +total.toFixed(2), fps, MB: +(blob.size / 1e6).toFixed(1), lufs: snd.lufs, peakDb: snd.peakDb, audio: audio.codec, plays: okv && Math.abs(v.duration - total) < .15 && v.videoWidth === w, meanLight: Math.round(light), renderSeconds: Math.round((performance.now() - t0) / 1000), lint: chk };
+}
+window.VM_DEMO = id => ({ line: 'Make them *look* twice', a: { sizehier: '48', simultaneous: 'With context', semcontrast: 'Loud', isolation: '', delayedreveal: 'What is this?', matchcut: 'Hours', compound: 'Paper', temporal: 'Monday', converge: 'Team', proximity: 'Sales', figureground: 'Two faces', occlusion: 'Not yet', warmcool: 'Before', caricature: 'This week' }[id], b: { simultaneous: 'Same grey', semcontrast: 'Clear', matchcut: 'Seconds', compound: 'Phone', temporal: 'Friday', converge: 'Work', proximity: 'Support', figureground: 'One goal', warmcool: 'After', sizehier: 'techniques in this library' }[id], c: { converge: 'Home', proximity: 'Product' }[id], subject: { silhouette: 'walker', chiaroscuro: 'bottle', rimlight: 'phone', semcontrast: 'bolt', compound: 'doc', closure: 'heart', figureground: 'orb', formsub: 'heart', textureflat: 'cup', scale: 'orb', occlusion: 'key', crop: 'key', metaphor: 'lock', delayedreveal: 'eye', visualquote: 'phone', facture: 'house', genre: 'key', matchcut: 'bolt', isolation: 'key', symmetry: 'lock', temporal: 'orb', center: 'bolt', complementary: 'cup' }[id] || 'orb', subjectB: { semcontrast: 'eye', compound: 'phone' }[id] || 'cube' });
+(async () => { let r; try { const m = q.get('mode'); if (['sheet', 'atlas', 'film'].includes(m)) await fonts(); r = m === 'sheet' ? await sheet() : m === 'atlas' ? await atlas() : m === 'film' ? await film() : m === 'plan' ? M.plan(await json(q.get('file'))) : m === 'lint' ? M.lint(await json(q.get('file'))) : m === 'audience' ? M.audience(await json(q.get('file'))) : { error: 'unknown mode' }; } catch (e) { r = { error: e.message, stack: String(e.stack).slice(0, 700) }; } await post('done', JSON.stringify(r, null, 1)); })();
+</script></body></html>

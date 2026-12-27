@@ -1,0 +1,34 @@
+// The sieve: every shot answers every question before it may stay in the film. An answer is a decision with its reason, or "none: what was tried and why it was worse".
+// id|column|seat|where the answer lives|question|lazy answer|real answer. quick: asked also in a quick film
+const Q0 = `
+change|change|story director|sieve.before + sieve.after|What does the viewer know or feel at the end that they did not at the start?|shows the product|before: it is only a bag; after: somebody spent a week on it|quick
+lead|lead|story director|sieve.lead|Which ONE thing carries this shot: subject, camera, words, light, effect, sound? Everything else serves it or steps back|all together|subject|quick
+camera|camera|cinematographer|camera.json|How is it filmed, from how near, from where, and why?|dynamic movement|slow-zoom-in, close-up: we stay until he smiles|quick
+depth|depth|cinematographer|camera.json compose, or sieve.depth|What is in front, what is behind, what is the empty part for?|rule of thirds|a shoulder in front, stock behind, the left wall waits for the sentence|
+light|light|gaffer|camera.json light, or sieve.light|Where does the light come from, and does everything we added obey it?|soft light|window on the left; the label drops its shadow to the right|
+event|event|picture editor|sieve.event|What happens in it, at which second, and which gesture is complete?|nice part of the clip|3.2 she reaches, 4.1 it touches, 5.0 the hand leaves|quick
+eye|eye|cutting director|sieve.eye|Where is the eye on the last frame, where on the first of the next, what crosses the cut?|hard cut|on the needle, right; the pen starts there|
+words|words|title designer|sieve.words|Does it need words, and what do they say that the ear does not get?|reinforces the message|hook: the voice says much, the screen says 38%|quick
+colour|colour|colourist|colour.json|Which look, how strong, what does it tell?|cinematic look|desaturated: he has not been paid yet|quick
+mask|light and shadow|gaffer|masks.json|From one second up: who is lit first, what steals the eye, and which soft masks take light from one and give it to the other?|vignette|the man first: the bright door goes down 1.2, the wall behind him .6 and cooler, his face keeps its light|quick
+true|true colour|colourist|sieve.true|Which colour must stay true: skin, product, logo? Is it still true after the grade?|skin is fine|coat #7a1f2b, checked beside the product photo|
+effect|effect|motion and effects|effects.json|Blur, light, signal, matter, time: which one, and what would be lost without it?|it looks flat|blur-cinema: they read the wrong row; the blur puts the other nine away|quick
+cut-sound|cut sound|sound designer|sound.json cut|How is the way in heard?|whoosh|silence: the needle has just stopped|quick
+contacts|contacts|sound designer|sound.json events or quiet|What touches, falls, opens, moves, and what does it sound like?|ambience|.4 the ring closes: latch, metal, small|quick
+place|place heard|sound designer|sound.json room, or sieve.place|With eyes shut, where are we? Is the clip's own sound used?|ambience|small shop, fridge hum; its own track is only wind|
+music|music|composer|sieve.music|Does the music enter, hold, thin, stop or hit here, and for which reason in the picture?|continues|thin: the bass leaves, we wait with her|
+motion|motion|motion and effects|sieve.motion|What moves, what does it weigh, what made it move?|smooth ease|the drawer: heavy, starts slowly, pushed by the click|
+length|length|rhythm editor|sieve.length|Longer, shorter or equal to the shot before, and what pays for it?|keeps the pace|twice as long: it is the first face|
+loop|question|hook editor|sieve.loop|If somebody leaves here, which open question would have kept them?|curiosity|who gets the other 90 euro? it closes at 24 s|quick
+own|only ours|art director|sieve.own|What in this frame could a competitor not have?|our style|the client's chalk mark on the cloth|
+tall|other format|editor|sieve.tall|In the other format, what falls out, and is it the thing we came for?|cropped|the buyer goes; the tall version starts on the till|
+mute|without sound|title designer|sieve.mute|What does a person who hears nothing miss?|captions are on|the bell: the word is drawn on the counter, and it is in the .srt|`;
+export const QUESTIONS = Q0.trim().split('\n').map(l => { const [id, col, seat, home, ask, lazy, real, quick] = l.split('|'); return { id, col, seat, home, ask, lazy, real, quick: quick === 'quick' }; });
+export const LEADS = ['subject', 'camera', 'words', 'light', 'effect', 'sound'];
+/** One more question for the whole film, by kind. sieve.json: kind, kindAnswer */
+export const KINDS = {
+  'talking-head': 'Which sentence earns the closest size, and why only that one?', podcast: 'Does a stranger know who speaks, and about what, in the first line?', testimonial: 'Did the person say this sentence as it stands after the cuts?', vlog: 'What was happening before the camera went on: do we enter late enough?', documentary: 'What is evidence, what illustration, what reconstruction, and can the viewer tell?', event: 'Which moment could only have happened there?',
+  demo: 'Which state is the screen in at every shot, and which action brought it there?', tutorial: 'What is on the learner\u2019s own screen now: could they stop here and be right?', 'motion-graphics': 'What is each shape made of, and does it keep that material to the end?', '3d': 'What touches what, and where is its contact shadow?', animation: 'What is the key pose, and is the feeling clear as a black shape?', data: 'Compared with what, on which scale, from which zero?', ad: 'At which second is the product the cause of the change?', montage: 'Which cuts are on a hit, which against it on purpose?', 'real-estate': 'Could a viewer draw the plan? Where was the last door?', food: 'What is it doing: steaming, breaking, dripping?', fashion: 'How does the cloth move, and is the colour the one that arrives?', 'before-after': 'Same place, lens, height, light and distance on both sides?', launch: 'Which frame would somebody send to a friend?', course: 'What can the learner do at the end that they could not at the start?', recruiting: 'What would a person who already works there recognise?', investor: 'Which claim has its proof on screen in the same shot?',
+};
+/** Words that fill a box and decide nothing, English and Italian */
+export const EMPTY = 'dynamic cinematic engaging premium impact impactful beautiful nice modern professional energy energetic smooth elegant emotional powerful aesthetic clean cool viral dinamico cinematografico coinvolgente impatto bello moderno professionale energia elegante emozionale potente estetico pulito fluido accattivante suggestivo the a an and or to of is it for with more very il la lo le un una e o di per con da che piu molto effetto effect style stile look mood feeling'.split(' ');

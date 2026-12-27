@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: teaser
+expected_outcome: |
+  A finished vertical MP4 of about ten seconds, checked with a contact sheet and lint, with a calm look and no claims beyond the prompt.

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The mixing room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* The room wears the mix: paper, ink, accent and letters below are replaced by the look on screen. */
+:root{--paper:#e9e6df;--ink:#17181b;--accent:#e4572e;--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--lift:color-mix(in srgb,var(--ink) 7%,var(--paper));--soft:color-mix(in srgb,var(--ink) 74%,var(--paper));--head:system-ui;--body:"Segoe UI",system-ui,sans-serif;--weight:600;--track:-.02em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);transition:background .45s,color .45s}
+main{max-width:1720px;margin:0 auto;padding:clamp(16px,2vw,34px)}
+h1,h2,h3{font-family:var(--head);font-weight:var(--weight);letter-spacing:var(--track);line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover{background:var(--lift)}button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.go{background:var(--ink);color:var(--paper);border-color:var(--ink)}.go:hover{background:var(--soft)}
+/* the brief is a sentence with holes */
+#brief{font-size:clamp(19px,1.75vw,27px);line-height:1.75;max-width:none;margin:0 0 22px}
+#brief input,#brief select{background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:0 4px;min-height:36px;max-width:100%}
+#brief select option{color:#111;background:#fff}
+#brief input[type=color]{width:44px;height:28px;padding:0;border:1px solid var(--ink);vertical-align:-5px;cursor:pointer}
+#brief input:not([type=color]),#brief select{field-sizing:content;min-width:4ch}#says{width:18ch}#name{width:8ch}@supports(field-sizing:content){#says,#name{width:auto}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.bar .push{margin-left:auto}
+#desk{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(340px,1fr);gap:clamp(18px,2vw,34px);align-items:start}
+#screen{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden}
+#screen canvas{display:block;width:100%;height:100%}
+#state{position:absolute;left:14px;bottom:12px;background:#000c;color:#fff;padding:4px 10px;font-size:14px}#state:empty{display:none}
+#time{width:100%;accent-color:var(--accent);margin:10px 0 0}
+#cuts{display:flex;gap:3px;height:16px;margin:8px 0 4px}#cuts i{background:var(--ink)}#cuts i:nth-child(even){background:var(--accent)}
+.note{color:var(--soft);font-size:15px;margin:4px 0 0;max-width:75ch}
+#idea{margin:16px 0 6px;font-size:clamp(28px,3vw,46px)}
+#swatches{display:flex;height:54px;margin:14px 0 6px}#swatches span{flex:1}
+/* channels */
+.ch{border-top:1px solid var(--line);padding:11px 0 12px}.ch:last-child{border-bottom:1px solid var(--line)}
+.ch .top{display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center}
+.ch .k{color:var(--soft);font-size:15px}.ch .n{font-size:18px;line-height:1.25;font-weight:600;text-align:left;border:0;padding:4px 0;min-height:0;background:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.ch .n:hover{text-decoration-color:currentColor}
+.ch .b{display:flex;gap:4px}.ch .b button{padding:4px 10px;min-height:36px;font-size:15px}
+.ch p{margin:6px 0 0 84px;font-size:15px;color:var(--soft)}
+/* library */
+#lib{margin-top:clamp(40px,5vw,80px)}#lib h2{font-size:clamp(28px,3vw,46px);margin-bottom:16px}
+#q{border:0;border-bottom:2px solid var(--ink);background:none;min-height:40px;width:min(100%,340px);padding:0 4px}
+details{border-top:1px solid var(--line)}summary{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) 3fr;gap:18px;padding:12px 0;cursor:pointer;list-style:none;align-items:baseline}summary::-webkit-details-marker{display:none}summary:hover{background:var(--lift)}
+summary b{font-weight:600;font-size:17px}summary span{color:var(--soft);font-size:15px}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 34px;padding:2px 0 20px}.in p{margin:6px 0;font-size:15px}.in b{display:block;font-weight:600}.in .w{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.in a{color:inherit;overflow-wrap:anywhere}
+.pal{display:inline-flex}.pal i{width:26px;height:18px}
+@media(max-width:1000px){#desk{grid-template-columns:1fr}.ch p{margin-left:0}}
+@media(max-width:640px){summary{grid-template-columns:1fr;gap:2px}.ch .top{grid-template-columns:1fr auto}.ch .k{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body><main>
+<h1 style="font-size:clamp(22px,2vw,30px);margin-bottom:14px">The mixing room</h1>
+<form id="brief" onsubmit="return false">
+  <label for="need">A</label> <select id="need"></select> <label for="name">video for</label> <input id="name" value="Lumen" autocomplete="off"> <label for="aud">made for</label> <select id="aud"><option value="b2b">companies</option><option value="b2c">people at home</option></select> <label for="says">that says</label> <input id="says" value="The archive wakes up" maxlength="40" autocomplete="off"> <label for="f1">and leaves</label> <select id="f1"></select> <label for="f2">with</label> <select id="f2"></select> <label for="accent">in the colour</label> <input type="color" id="accent" value="#e4572e">
+</form>
+<div class="bar" role="group" aria-label="Routes"><span id="routes" class="bar" style="margin:0"></span><button id="deal" class="push go">Deal three new routes</button></div>
+<div id="desk">
+  <section aria-label="Picture">
+    <div id="screen"><div id="state" role="status">Opening the room</div></div>
+    <input type="range" id="time" min="0" max="8.9" step="0.05" value="1.4" aria-label="Move through the scene">
+    <div class="bar" style="margin-top:8px"><button id="play">Play</button><button id="still">Save this picture</button><button id="copy" class="go">Copy the mix for Claude</button><span id="said" role="status" class="note"></span></div>
+    <h2 id="idea"></h2><p class="note" id="why"></p>
+    <div id="swatches" aria-hidden="true"></div><p class="note" id="colour"></p>
+    <div id="cuts" aria-hidden="true"></div><p class="note" id="rhythm"></p>
+  </section>
+  <section id="channels" aria-label="Sources of the mix"></section>
+</div>
+<section id="lib"><h2>The library</h2><div class="bar"><span id="kinds" class="bar" style="margin:0"></span><input id="q" type="search" placeholder="Search: palace, neon, 1968, dread" aria-label="Search the library"></div><p class="note" id="count"></p><div id="rows"></div></section>
+</main>
+<script src="directors.js"></script><script src="styles.js"></script><script src="grades.js"></script><script src="trends.js"></script><script src="marketers.js"></script><script src="mix.js"></script><script src="engine.bundle.js"></script>
+<script>
+const C = CMO, $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(x => x != null)); return e; };
+const CH = [['form', 'Place', () => C.styles.filter(s => s.world && s.world.build)], ['type', 'Letters', () => C.styles], ['lead', 'Camera', () => C.directors], ['light', 'Light', () => C.directors.filter(d => d.world && d.world.sky)], ['cut', 'Cut', () => C.directors], ['grade', 'Colour', () => C.grades], ['turn', 'Turn', () => C.grades]];
+const SAY = { form: e => e.steal, type: e => `${e.fonts.head}. ${e.rules[0]}`, lead: e => e.steal, light: e => e.light, cut: e => `${e.cut.asl.join(' to ')} s, ${e.cut.style}`, grade: e => e.psychology, turn: e => e.scene };
+const T = { need: { launch: 'launch', demo: 'demo', story: 'story', manifesto: 'manifesto', documentary: 'documentary', teaser: 'teaser', proof: 'proof', culture: 'culture', brand: 'brand' } };
+C.VOCAB.need.forEach(n => $('need').append(el('option', { value: n, textContent: T.need[n] }))); $('need').value = 'documentary'; for (const f of ['f1', 'f2']) C.VOCAB.feel.forEach(n => $(f).append(el('option', { value: n, textContent: n }))); $('f1').value = 'awe'; $('f2').value = 'clarity';
+let seed = 4, routes = [], cur = 1, held = {}, mix = {}, look = null, S = null, busy = 0, playing = 0, cache = {};
+const brief = () => ({ name: $('name').value, says: $('says').value || 'Say one thing', need: $('need').value, feel: [...new Set([$('f1').value, $('f2').value])], audience: $('aud').value, brand: { accent: $('accent').value }, axes: {}, length: 30, seed, history: [], avoid: ['corporate-flat'], want: [] });
+const need = f => { const id = 'gf-' + f.replace(/\W/g, ''); if ($(id)) return cache[id]; const l = el('link', { id, rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + '&display=swap' }); return cache[id] = new Promise(r => { l.onload = () => r(1); l.onerror = () => r(0); document.head.append(l); setTimeout(() => r(0), 4000); }); };
+async function fonts(L) { for (const f of C.fontsOf(L)) if (!await need(f)) await need(f.split(':')[0]); await Promise.all(C.fontsOf(L).map(f => { const [n, w] = f.split(':wght@'); return document.fonts.load(`${w} 60px "${n}"`).catch(() => 0); })); }
+
+function deal() { routes = C.boards(brief()).boards; const keep = held; routes.forEach(r => { r.mix = { ...r.entries }; for (const k in keep) r.mix[k] = keep[k]; }); choose(cur); }
+function choose(i) { cur = i; mix = routes[i].mix; $('routes').replaceChildren(...routes.map((r, j) => { const b = el('button', { textContent: r.name, onclick: () => choose(j) }); b.setAttribute('aria-pressed', j === i); return b; })); refresh(); }
+function swap(k, e) { mix[k] = e; refresh(); }
+function step(k, d) { const l = C.rank(CH.find(c => c[0] === k)[2](), brief()), i = l.findIndex(e => e.id === mix[k].id); swap(k, l[(i + d + l.length) % l.length]); }
+
+async function refresh() {
+  const b = brief(); look = C.look(mix, { ...b, axes: { energy: 3, order: 3, warmth: 3, real: 3, rich: 3 } }); const L = look.brand, r = document.documentElement.style; r.setProperty('--paper', L.paper); r.setProperty('--ink', L.ink); r.setProperty('--accent', L.accent); r.setProperty('--head', `"${L.head}", system-ui`); r.setProperty('--body', `"${L.text}", "Segoe UI", system-ui, sans-serif`); r.setProperty('--weight', L.weight); r.setProperty('--track', L.tracking + 'em');
+  $('idea').textContent = `${mix.form.name} speaks ${mix.type.name}`; $('why').textContent = routes[cur].idea; const sh = look.brandShift; $('swatches').replaceChildren(...[L.ink, L.paper, ...mix.form.palette.slice(1, 4), ...mix.grade.palette, L.accent, sh ? sh.shown : L.accent].map(c => el('span', { style: `background:${c}` }))); $('colour').textContent = `Last two: your brand colour, and what this grade does to it. ${sh && sh.grade > 14 ? 'That is a visible shift: keep the logo on a neutral shot.' : 'It survives.'}`;
+  $('cuts').replaceChildren(...look.cut.lengths.map(v => el('i', { style: `flex:${v}` }))); $('rhythm').textContent = `Shot lengths to start from: ${look.cut.lengths.map(v => v.toFixed(1)).join(', ')} s`;
+  $('channels').replaceChildren(...CH.map(([k, n]) => { const e = mix[k], h = el('button', { textContent: held[k] ? 'Held' : 'Hold', onclick: () => { if (held[k]) delete held[k]; else held[k] = mix[k]; refresh(); } }); h.setAttribute('aria-pressed', !!held[k]); h.setAttribute('aria-label', `Hold ${n}`); return el('div', { className: 'ch' }, el('div', { className: 'top' }, el('span', { className: 'k', textContent: n }), el('button', { className: 'n', textContent: e.name, title: 'Open in the library', onclick: () => open_(k, e) }), el('span', { className: 'b' }, el('button', { textContent: 'Back', onclick: () => step(k, -1) }), el('button', { textContent: 'Next', onclick: () => step(k, 1) }), h)), el('p', { textContent: SAY[k](e) })); }));
+  draw();
+}
+async function draw() {
+  const me = ++busy; $('state').textContent = 'Building the place'; await fonts(look); await new Promise(r => setTimeout(r, 30)); if (me !== busy) return;
+  try { const E = CMO_ENGINE; if (!S) { const cv = document.createElement('canvas'); S = new E.core.Stage(cv, { width: 960, height: 540, subframes: 1 }); $('screen').prepend(S.cv || cv); const g = C.allGrades(); for (const n in g) if (!E.core.GRADES[n]) E.core.GRADES[n] = g[n]; Object.assign(S, { clamp: E.core.clamp, lerp: E.core.lerp, rng: E.core.rng, noise: E.core.noise, ease: E.core.ease, k: E.core.k, map: E.core.map, hex: E.core.hex }); S.vo = {}; }
+    const lib = E.scenes.default(S, E.kit.default(S)), L = look, mv = look.camera.moves.find(m => !['locked', 'rack', 'whip'].includes(m)) || 'push'; lib.brand(L.brand); const w = L.world, g2 = L.turn || L.brand.grade, sky2 = w.sky === 'night' ? 'dawn' : ['dusk', 'dawn', 'haze', 'noon'].includes(w.sky) ? 'night' : 'dusk';
+    S.setFilm({ grade: L.brand.grade, fps: 30, shots: [...lib.place({ at: 0, dur: 3.5, world: w, move: mv, text: $('says').value || 'Say one thing', grade: L.brand.grade }), ...lib.statement({ at: 3.5, dur: 1.9, text: $('says').value || 'Say one thing', grade: L.brand.grade }), ...lib.place({ at: 5.4, dur: 3.5, world: { ...w, sky: sky2 }, move: 'orbit', text: $('name').value, place: 'upper', depth: true, grade: g2 })] }); S.film.shots.forEach(s => (s.layers || []).forEach(l => { if (l && l.world) l.world.aa = 1; })); paint(+$('time').value); $('state').textContent = '';
+  } catch (e) { $('state').textContent = 'This browser cannot draw the place (' + e.message.split('\n')[0] + '). The library and the mix still work.'; console.error(e); }
+}
+function paint(t, fast) { S.film.shots.forEach(s => (s.layers || []).forEach(l => { if (l && l.world) l.world.res = fast ? .5 : 1; })); S.render(t, 30, 1); }
+$('time').oninput = e => { stop(); S && paint(+e.target.value, true); }; $('time').onchange = e => S && paint(+e.target.value);
+function stop() { playing = 0; $('play').textContent = 'Play'; } $('play').onclick = () => { if (playing) { stop(); return paint(+$('time').value); } if (!S) return; playing = performance.now() - (+$('time').value >= 8.8 ? 0 : +$('time').value * 1000); $('play').textContent = 'Stop'; const run = () => { if (!playing) return; const t = (performance.now() - playing) / 1000; if (t > 8.85) { stop(); $('time').value = 8.8; return paint(8.8); } $('time').value = t; paint(t, true); requestAnimationFrame(run); }; run(); };
+$('still').onclick = () => { if (!S) return; paint(+$('time').value); S.cv.toBlob(b => { const a = el('a', { href: URL.createObjectURL(b), download: 'mix.png' }); a.click(); }); };
+$('copy').onclick = async () => { const src = Object.fromEntries(CH.map(([k]) => [k, mix[k].id])), txt = `Use CMO Studio with this mix (look.json). Sources: ${JSON.stringify(src)}\n${JSON.stringify(look, null, 1)}`; try { await navigator.clipboard.writeText(txt); $('said').textContent = 'Copied. Paste it to Claude with your brief.'; } catch { const a = el('textarea', { value: txt }); document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); $('said').textContent = 'Copied.'; } setTimeout(() => $('said').textContent = '', 5000); };
+
+const KIND = { directors: ['Directors and crew', e => e.signature, e => `${e.years}, ${e.place}`, [['lead', 'camera'], ['light', 'light'], ['cut', 'cut']]], styles: ['Styles', e => e.idea, e => `${e.years}, ${e.place}`, [['form', 'place'], ['type', 'letters']]], grades: ['Colour', e => e.psychology, e => e.seen, [['grade', 'colour'], ['turn', 'turn']]], trends: ['Viral now', e => e.what, e => e.window, []], marketers: ['Marketers', e => e.principle, e => e.field, []] };
+let kind = 'styles', opened = '';
+const HIDE = new Set(['id', 'name', 'years', 'place', 'grade', 'params', 'axes', 'palette', 'camera', 'world', 'fonts', 'pairs', 'clash', 'evidence', 'sources', 'feel', 'need', 'field', 'use', 'stage', 'group', 'family', 'examples', 'cut']);
+function rows() { const q = $('q').value.toLowerCase().split(/[\s,]+/).filter(Boolean), [_, one, two, put] = KIND[kind], l = C[kind].filter(e => { const s = JSON.stringify(e).toLowerCase(); return q.every(w => s.includes(w)); }); $('count').textContent = `${l.length} of ${C[kind].length}`; $('kinds').replaceChildren(...Object.entries(KIND).map(([k, v]) => { const b = el('button', { textContent: v[0], onclick: () => { kind = k; opened = ''; rows(); } }); b.setAttribute('aria-pressed', k === kind); return b; }));
+  $('rows').replaceChildren(...l.map(e => { const d = el('details', { open: e.id === opened }, el('summary', {}, el('b', { textContent: e.name }), el('span', { textContent: two(e) || '' }), el('span', { textContent: one(e) }))); const fill = () => { if (d.children.length > 1) return; const box = el('div', { className: 'in' }); for (const [k, v] of Object.entries(e)) if (!HIDE.has(k) && v && v !== one(e)) box.append(el('p', {}, el('b', { textContent: k[0].toUpperCase() + k.slice(1) }), Array.isArray(v) ? v.join('; ') : String(v))); const w = el('div', { className: 'w' }); if (e.palette) w.append(el('span', { className: 'pal' }, ...e.palette.map(c => el('i', { style: `background:${c}` })))); for (const [k, n] of put) w.append(el('button', { textContent: `Use its ${n}`, onclick: () => { swap(k, e); $('desk').scrollIntoView({ behavior: 'smooth' }); } })); w.append(el('span', { className: 'note', textContent: e.evidence === 'V' ? 'Backed by a source:' : 'General knowledge, not checked.' })); (e.sources || []).slice(0, 3).forEach(u => { try { w.append(el('a', { href: u, target: '_blank', rel: 'noopener', textContent: new URL(u).hostname })); } catch {} }); box.append(w); d.append(box); }; d.ontoggle = fill; if (d.open) fill(); return d; })); }
+function open_(k, e) { kind = ['form', 'type'].includes(k) ? 'styles' : ['grade', 'turn'].includes(k) ? 'grades' : 'directors'; $('q').value = ''; opened = e.id; rows(); const d = [...$('rows').children].find(x => x.open); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+$('q').oninput = rows; $('deal').onclick = () => { seed++; deal(); }; for (const i of ['need', 'aud', 'f1', 'f2']) $(i).onchange = deal; $('accent').onchange = refresh; let tm; for (const i of ['says', 'name']) $(i).oninput = () => { clearTimeout(tm); tm = setTimeout(refresh, 500); };
+rows(); deal();
+</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footage archive</title>
+<style>
+  :root { --ground: #23262b; --screen: #15171a; --line: #3a3f47; --text: #e9e6df; --dim: #a3a6a4; --lamp: #e8b04b; }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif }
+  header { position: sticky; top: 0; z-index: 2; background: var(--ground); border-bottom: 1px solid var(--line); padding: 18px 24px 14px; display: grid; gap: 12px }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+  input, select, button { font: inherit; color: inherit; background: var(--screen); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; min-height: 40px }
+  input[type=search] { flex: 1 1 260px }
+  label { display: inline-flex; gap: 8px; align-items: center; color: var(--dim) }
+  :focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px }
+  #count { color: var(--dim); margin: 0 }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px 16px; padding: 22px 24px 60px }
+  article { display: grid; align-content: start; gap: 6px }
+  .pic { aspect-ratio: 16/10; background: var(--screen) center/cover no-repeat; display: grid; place-items: center; padding: 14px; text-align: center; color: var(--dim); font-size: 14px }
+  h2 { font-size: 15px; font-weight: 600; margin: 4px 0 0; line-height: 1.3 }
+  p { margin: 0; color: var(--dim); font-size: 13.5px }
+  .free { color: var(--lamp) }
+  article .row { gap: 8px; margin-top: 2px }
+  article button, article a { min-height: 34px; padding: 5px 10px; font-size: 13px; border-radius: 4px; border: 1px solid var(--line); background: none; color: var(--text); text-decoration: none; cursor: pointer }
+  article button:hover, article a:hover { border-color: var(--lamp) }
+  #more { margin: 0 24px 60px; cursor: pointer }
+</style>
+<header>
+  <h1>Footage archive</h1>
+  <div class="row">
+    <input type="search" id="q" placeholder="Search a thing, a director, a feeling" aria-label="Search">
+    <select id="sector" aria-label="Sector"><option value="">Every sector</option></select>
+    <select id="era" aria-label="Era"><option value="">Every era</option></select>
+    <label><input type="checkbox" id="free" checked> Only what can be used in Europe and the US</label>
+  </div>
+  <p id="count" aria-live="polite"></p>
+</header>
+<main id="list"></main>
+<button id="more" hidden>Show more</button>
+<script src="archive.js"></script>
+<script>
+  const A = globalThis.ARCHIVE, $ = id => document.getElementById(id), N = 48; let shown = N;
+  const decade = e => e.kind === 'film' && e.year ? Math.floor(e.year / 10) * 10 + 's' : 'today', ok = e => e.kind !== 'film' || (e.us === 'PD' && e.eu === 'PD' && !/study/.test(e.licence)), ia = e => (/archive\.org\/details\/([^/?#]+)/.exec(e.page || '') || [])[1];
+  const fill = (id, L) => L.forEach(v => $(id).add(new Option(v[0].toUpperCase() + v.slice(1), v)));
+  fill('sector', [...new Set(A.flatMap(e => e.sectors || []))].sort()); fill('era', [...new Set(A.map(decade))].sort());
+  const text = e => [e.title, e.director, e.year, e.look, ...(e.use || []), ...(e.mood || []), ...(e.sectors || []), ...(e.styles || [])].join(' ').toLowerCase();
+  const el = (tag, cls, s) => { const n = document.createElement(tag); if (cls) n.className = cls; if (s != null) n.textContent = s; return n; };
+  function draw() {
+    const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), L = A.filter(e => (!$('free').checked || ok(e)) && (!$('sector').value || (e.sectors || []).includes($('sector').value)) && (!$('era').value || decade(e) === $('era').value) && words.every(w => text(e).includes(w)));
+    $('count').textContent = L.length ? `${L.length} of ${A.length}. Copy a name and paste it in the chat to have it in your film.` : 'Nothing matches. Remove a filter or use one word only.';
+    $('list').replaceChildren(...L.slice(0, shown).map(e => {
+      const a = el('article'), pic = el('div', 'pic'), src = e.still ? e.still.replace('library/', '') : e.thumb || (ia(e) ? 'https://archive.org/services/img/' + ia(e) : /commons\.wikimedia\.org\/wiki\/File:/.test(e.page || '') ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + e.page.split('File:')[1] + '?width=400' : ''); if (src) { pic.style.backgroundImage = `url("${src}${/pexels/.test(src) ? '?auto=compress&w=460' : ''}")`; pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', e.title); } else pic.textContent = e.look || e.title;
+      const r = el('div', 'row'), b = el('button', '', 'Copy name'), k = el('a', '', 'Open source'); b.onclick = async () => { try { await navigator.clipboard.writeText(e.id); b.textContent = 'Copied'; } catch { b.textContent = e.id; } setTimeout(() => b.textContent = 'Copy name', 1600); }; k.href = e.page; k.target = '_blank'; k.rel = 'noreferrer'; r.append(b, k);
+      a.append(pic, el('h2', '', e.title), el('p', '', [e.director, e.year, e.w ? `${e.w} by ${e.h}` : '', e.dur ? (e.dur > 90 ? Math.round(e.dur / 60) + ' min' : Math.round(e.dur) + ' s') : ''].filter(Boolean).join(', ')), el('p', ok(e) ? 'free' : '', e.licence.split(':')[0]), r); return a;
+    })); $('more').hidden = L.length <= shown;
+  }
+  for (const id of ['q', 'sector', 'era', 'free']) $(id).addEventListener('input', () => { shown = N; draw(); }); $('more').onclick = () => { shown += N; draw(); }; draw();
+</script>
+</html>

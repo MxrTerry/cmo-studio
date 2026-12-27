@@ -1,0 +1,26 @@
+// Reverse-engineer an edit: cuts, shot lengths, light, colour, stillness, tempo, plus a contact sheet.
+// 1) On your own files: studio `measure` command.
+// 2) On a web page that shows a <video>: paste this whole file into the browser's JavaScript tool, then run
+//      const r = await watchVideo(document.querySelector('video'), { from: 0, to: 40 }); r.stats
+//    and show r.sheet (a canvas) on the page to take a screenshot of it. Keep each call under about 40 s of video.
+// It stores measurements and small thumbnails for study. It does not download the video.
+globalThis.watchVideo = async (v, { from = 0, to, fps = 8, cols = 8, thumbs = 40 } = {}) => {
+  if (!v) throw Error('No <video> on this page'); v.muted = true; v.pause(); to = Math.min(to || v.duration, v.duration); const w = 96, h = Math.max(24, Math.round(96 * v.videoHeight / v.videoWidth)), c = new OffscreenCanvas(w, h), x = c.getContext('2d', { willReadFrequently: true }), T = [], D = [], cuts = [], shots = [], pal = {}; let prev = null, lum = 0, sat = 0, black = 0, still = 0, n = 0;
+  const seek = t => new Promise(r => { let done = 0; const f = () => { if (!done++) r(); }; v.addEventListener('seeked', f, { once: true }); v.currentTime = t; setTimeout(f, 8000); });
+  for (let t = from; t < to - .02; t += 1 / fps) {
+    await seek(t); x.drawImage(v, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, H = new Float32Array(48); let L = 0, s = 0, df = 0, bl = 0; const N = w * h;
+    for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2], M = Math.max(r, g, b), m = Math.min(r, g, b), l = .2126 * r + .7152 * g + .0722 * b; L += l; s += M ? (M - m) / M : 0; if (l < 26) bl++; H[r >> 4]++; H[16 + (g >> 4)]++; H[32 + (b >> 4)]++; if (prev) df += Math.abs(l - prev.g[i >> 2]); if (i % 64 === 0) { const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5); pal[k] = (pal[k] || 0) + 1; } }
+    const g = new Float32Array(N); for (let i = 0; i < N; i++) g[i] = .2126 * d[i * 4] + .7152 * d[i * 4 + 1] + .0722 * d[i * 4 + 2]; let hd = 0; if (prev) for (let i = 0; i < 48; i++) hd += Math.abs(H[i] - prev.H[i]); T.push(t); D.push(prev ? Math.max(hd / N / 6, 0) + df / N / 255 : 0); if (prev && df / N < .6) still++; lum += L / N / 255; sat += s / N; black += bl / N; n++; prev = { g, H };
+  }
+  // a cut stands out from its neighbours; a steady move does not
+  let last = -9; for (let i = 1; i < D.length; i++) { const near = D.slice(Math.max(0, i - 4), i + 5).filter((_, j) => j !== Math.min(4, i)).sort((a, b) => a - b), med = near[near.length >> 1] || 0; if (D[i] > .16 && D[i] > med * 2.2 + .05 && T[i] - last > 1.5 / fps) { cuts.push(+T[i].toFixed(2)); last = T[i]; } }
+  const E = [from, ...cuts, to], len = E.slice(1).map((b, i) => b - E[i]), sorted = [...len].sort((a, b) => a - b); const pick = E.slice(0, -1).map((a, i) => a + Math.min(len[i] * .5, .6)).filter((_, i, a) => i % Math.ceil(a.length / thumbs) === 0);
+  const tw = Math.floor(1920 / cols), th = Math.round(tw * v.videoHeight / v.videoWidth), sheet = document.createElement('canvas'); sheet.width = tw * cols; sheet.height = Math.ceil(pick.length / cols) * (th + 18); const y = sheet.getContext('2d'); y.fillStyle = '#18181a'; y.fillRect(0, 0, sheet.width, sheet.height); y.font = '13px sans-serif'; for (let i = 0; i < pick.length; i++) { await seek(pick[i]); await new Promise(r => setTimeout(r, 150)); const X = i % cols * tw, Y = Math.floor(i / cols) * (th + 18); y.drawImage(v, X + 1, Y + 17, tw - 2, th); y.fillStyle = '#ffe14d'; y.fillText(pick[i].toFixed(1) + 's', X + 4, Y + 13); }
+  const hex = k => '#' + k.split(',').map(q => Math.min(255, q * 32 + 16).toString(16).padStart(2, '0')).join('');
+  return { sheet, stats: { size: `${v.videoWidth}x${v.videoHeight}`, seconds: +(to - from).toFixed(1), shots: len.length, averageShot: +(len.reduce((a, b) => a + b, 0) / len.length).toFixed(2), medianShot: +(sorted[sorted.length >> 1]).toFixed(2), longestShot: +sorted[sorted.length - 1].toFixed(2), luminance: +(lum / n).toFixed(2), saturation: +(sat / n).toFixed(2), blackShare: +(black / n).toFixed(2), stillShare: +(still / n).toFixed(2), palette: Object.entries(pal).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, q]) => `${hex(k)} ${Math.round(q / Object.values(pal).reduce((a, b) => a + b, 0) * 100)}%`), cuts } };
+};
+/** Tempo and dynamics of a decoded AudioBuffer */
+globalThis.listenAudio = buf => {
+  const a = buf.getChannelData(0), sr = buf.sampleRate, hop = Math.round(sr / 100), N = Math.floor(a.length / hop), e = new Float32Array(N), on = new Float32Array(N); for (let i = 0; i < N; i++) { let s = 0; for (let j = i * hop; j < (i + 1) * hop; j++) s += a[j] * a[j]; e[i] = Math.log(s / hop + 1e-7); if (i) on[i] = Math.max(0, e[i] - e[i - 1]); } let best = 0, bpm = 0; for (let b = 70; b <= 180; b += .5) { const lag = 6000 / b; let s = 0; for (let i = 0; i + lag * 2 < N; i++) { const q = i + lag, f = Math.floor(q), z = q - f; s += on[i] * (on[f] * (1 - z) + on[f + 1] * z); } s *= Math.exp(-.5 * (Math.log2(b / 118) / .7) ** 2); if (s > best) { best = s; bpm = b; } }
+  const sec = []; for (let i = 0; i < N; i += 100) { let s = 0, m = 0; for (let j = i; j < Math.min(N, i + 100); j++) { s += Math.exp(e[j]); m++; } sec.push(Math.round(10 * Math.log10(s / m + 1e-7))); } return { bpm, levelPerSecond: sec };
+};

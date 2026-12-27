@@ -1,0 +1,10 @@
+{
+  "language": "it",
+  "model_id": "eleven_v4",
+  "cast": { "narrator": { "voice_id": "", "gender": "", "why": "" } },
+  "lines": [
+    { "id": "l1", "who": "narrator", "at": 0.4, "max": 4, "intent": "", "emotion": "", "text": "", "perform": "", "gaps": [], "after": 0.5, "stability": 0.45 }
+  ],
+  "sfx": [],
+  "music": { "style": "", "bpm": 100, "key": "D", "energy": [], "hits": [], "silence": [] }
+}

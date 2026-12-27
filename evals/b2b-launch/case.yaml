@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: b2b-launch
+expected_outcome: |
+  Three different scripts and an ordinary control, tested on a simulated audience before any film is built, with a clear recommendation and no invented facts.
