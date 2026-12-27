@@ -38,7 +38,7 @@ It finds weakness. **It does not predict views; never say it does** (section C).
 # B. The gate
 **1. First cut.** One fresh judge gives every idea the six keys without a star. Any 0: dead.
 **2. Real answers for the finalists,** three at most:
-- **Three fresh readers** get only the first half and write the ending.
+- **Three fresh readers** get only the first half and write the ending, and a second one they also find possible. The first half holds only what a viewer has seen and heard so far: a detail described on purpose ("a chair with a hat") gives the trick away on paper and not on the screen. Three agents of one model often guess the same thing: that is one voice, so give them different lives, and count a guess only when their first ending names the event.
 - **Four fresh readers** get a pair: ours and a **control**, the competent video this category publishes every week, written with the same length and care, as if you wanted it to win. Two read ours first, two the control. Never ask which is better: *"You may send one of these to one person you know. Which, to whom, and what do you write? Neither is a normal answer."*
 
 **3. Two fresh judges** score all eight keys. They get the ideas with neutral ids, the endings, the messages and **only the table below**, never this file: its examples give the answers away. Hide one trap among them, weak and well written, never one named here. If it reaches 12, the session is void. **Where the two differ, the lower score counts.** No evidence in one line: 0.
@@ -61,7 +61,7 @@ It finds weakness. **It does not predict views; never say it does** (section C).
 4. **The control must lose three times of four,** at least once in each order. Neither counts as lost.
 5. Dead without scoring: `slop` · `twin` · `guest` (the brief sells something; take the product away and the story still stands) · `unproved` (it rests on a number or result we cannot show).
 6. **One repair,** only of the weak key, under a new id (`c` becomes `c2`), with fresh judges; if the first half or the turn changed, fresh readers too. Dies again: it stays dead. Nobody edits a score.
-7. Nobody passes: other operators, another round. After three the brief is wrong. **Never lower the threshold to finish.**
+7. Nobody passes: other operators, another round. After three, stop: the brief is wrong, or the film is of another kind. **Never lower the threshold to finish, and never go on until something slips through.** Show the user the best two in four lines each: the score, what killed it, how many viewers sent it. A line that everybody forwarded and that died only on the turn is worth showing: the turn is judged on paper, by readers who guess more than people do. If the user wants it, knowing that, their words go in `"asked": { "idea": "..." }` in `direction.json`. The choice is theirs, never yours.
 
 Two survivors: more wins, then the higher total, then the stranger picture. **Quick films:** one judge, two readers, one for each order; both must choose ours. In a page, a meeting or a lesson, `stop` is "they look up" and `send` is "they repeat it to a colleague".
 

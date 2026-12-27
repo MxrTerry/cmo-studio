@@ -100,7 +100,8 @@ Find each in the way named, then change the frame. S = still, H = sheet, C = sea
 | An object jumps at the cut | C: compare its position | within 15% of the width for the eye; within 3% if it is meant to be the same object |
 | The same object is smaller after a cut, on the same ground | C: put the last and the first frame side by side | the camera has moved: pull back in 8 to 12 frames from the old size, **with the ground**, and let the new objects slide in from outside |
 | The subject walks out of a vertical crop in the last frames | H: the last quarter second of every clip, not only its middle | `focus` with keys that follow the face; end the shot while it is whole |
-| Two noses, two hearts: slow motion of a fast gesture | C: two frames in a row | use a calmer second of the clip, or `speed` above .6; below .4 only for what barely moves |
+| Two noses, two hearts: slow motion of a fast gesture | C: two frames in a row | play it at `speed` 1 and choose the second and the crop that follow the face: a true gesture beats a slowed one. Under .75 two frames are melted together: only for what barely moves |
+| A fast word leaves copies that can be counted | C: one large still in the middle of the move | HD draws eighteen exposures for fast frames: if copies remain, the move is too long for its frames |
 | Shake with no reason | C | `shake:0`. Keep it for Documentary and for impact |
 
 ### Product

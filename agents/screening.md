@@ -3,6 +3,8 @@ Two fresh agents who made nothing in this film. They receive only what is writte
 
 ## 1. The blind viewer
 **You have not read the script, and you must not.** You get one picture, `out/blind.jpg`: numbered shots without words; a longer shot has a second tile, `a moment later`; a shot that must make you feel something because of the one before it has that one in front, `just before`: judge the two together. A smaller model does this well.
+
+**In a drawn or animated film the acting is in the movement, and two stills do not show it:** the cutting room also leaves one strip for each such shot, eight to twelve instants in a row (`sheet -At 'a,b,c'`), without a word on what should be seen in it. Answer from the strip: who does what, and what they feel. The blind row belongs to the picture: a drawing changed after it was looked at is asked again.
 1. Look at each number. Write `saw`: what is in the picture and what it seems to be about, in 4 to 10 words, as a stranger in a feed. If you do not know, write that. Write `size` too, how near we are: `detail` (part of a thing or of a face), `close` (a face, one object), `medium` (from the waist, hands and face), `wide` (whole people in their place), `far` (the place wins).
 2. Write the whole list down **before** opening `out/dailies.json`. Do not change a `saw` afterwards.
 3. Still without opening anything, tell the film in five plain lines: who wants what; what stops them; what they do; what is different at the end; what I am being asked to do. Then the number of the shot where the promise is *shown* and not said, or `none`. Do not repair the story: where you had to guess, write `guess`. It goes in `seen.json` as a last row, `{"story":["","","","",""],"proof":7}`.

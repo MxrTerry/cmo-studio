@@ -115,7 +115,7 @@ const p = S.along('M0 0 C200 -300 600 -300 800 0', { at: .3, dur: 1.1, ease: 'gl
 const body = [[0, -400], [.5, 0, S.spring(.2)]];  S.rect({ id: 'plate', y: body });  S.text('9 am', { y: S.lag(body, .07) })               // what is attached follows, late
 ```
 - Curves: every name of `crafts/motion.md` 2, plus `glide settle launch slam`, `S.spring(bounce)`, `S.windup(amount, part, then)`, or any `t => 0..1`.
-- Give an `id` to every layer that moves and is not a written line: `motion.json` names it. A drawing that contains words needs `says: 'the words'` or the hook law cannot read it.
+- Give an `id` to every layer that moves and is not a written line: `motion.json` names it. A drawing that contains words needs `says: 'the words'` or the hook law cannot read it. **A word printed on an object is part of the object: draw it** (the name on a window, a label): the blind viewer's sheet hides every `S.text`, and a stranger must be able to read what is printed on things.
 - `laws` compares the frame of the start (`at`) and of the landing (`at + dur + stagger x (n - 1)`) with `motion.json`.
 
 ## 7. Camera
