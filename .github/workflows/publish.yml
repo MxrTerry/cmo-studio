@@ -1,0 +1,44 @@
+name: Publish
+
+# Upload packages to dist/: this unpacks them at the root and publishes cmo-studio.skill as a release
+on:
+  push:
+    branches: [main]
+    paths: ['dist/ready.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          set -e
+          V=$(tr -d '\r\n ' < dist/ready.txt)
+          case "$V" in v[0-9]*) ;; *) echo "ready.txt must hold a version such as v1.0"; exit 1;; esac
+          echo "V=$V" >> "$GITHUB_ENV"
+          for z in dist/*.zip; do unzip -o -q "$z" -d .; done
+          git rm -r -q dist
+          rm -rf dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CMO Studio $V"
+          git push
+      - name: Build the skill file
+        run: |
+          set -e
+          mkdir -p /tmp/b/cmo-studio
+          git archive HEAD | tar -x -C /tmp/b/cmo-studio
+          cd /tmp/b
+          rm -rf cmo-studio/.github cmo-studio/docs cmo-studio/evals cmo-studio/README.md
+          echo "files: $(find cmo-studio -type f | wc -l)"
+          test "$(find cmo-studio -type f | wc -l)" -le 200
+          zip -q -r cmo-studio.skill cmo-studio
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$V" /tmp/b/cmo-studio.skill --title "CMO Studio $V" --notes "Download cmo-studio.skill and upload it where you manage your skills in Claude."
