@@ -612,7 +612,7 @@ def trends(a):  # the common memory: one public file, read and never written fro
     best, where = None, ''
     for name, text in found:
         j = read(text)
-        if j and (not best or j['updated'] > best['updated']):
+        if j and (not best or (j['updated'], int(j.get('revision', 0))) > (best['updated'], int(best.get('revision', 0)))):
             best, where = j, name
             if name.startswith('GitHub'):
                 try:
@@ -650,9 +650,12 @@ def trends(a):  # the common memory: one public file, read and never written fro
     R = {'date': s['date'], 'from': 'common memory: ' + s['id'], 'url': s['url'], 'numbers': s['numbers'], 'seconds': s['seconds'], 'evidence': s.get('evidence', ''),
          'chosen': {'against': [o['url'] for o in every if o['id'] != s['id']][:2], 'why': ''}, 'fill': s.get('fill', []), 'timeline': s['timeline'],
          'take': [{'kind': t['kind'], 'what': t['what'], 'how': t['how'], 'ref': t['ref'], 'at': None, 'shot': '', 'why': t['why']} for t in s['take']], 'leave': s['leave'], 'changed': ''}
-    Q = {'date': best['updated'], 'subject': 'common memory: ' + best.get('subject', ''),
-         'seen': [{'url': o['url'], 'worked': True, 'numbers': o['numbers'], 'frame': o['timeline'][0]['see'], 'first': o.get('first', ''), 'named': o.get('named'), 'why': o['take'][0]['why']} for o in every] + best.get('seen', []),
-         'shared': best.get('shared', ''), 'against': best.get('against', ''), 'take': s['take'][0]['what'], 'ours': ''}
+    grp = s.get('group')
+    g = (best.get('groups') or {}).get(grp) or best
+    same = [o for o in every if not grp or o.get('group') == grp]
+    Q = {'date': best['updated'], 'subject': 'common memory: %s: the subject of this film was not searched' % g.get('subject', '').split(': the subject of your film')[0],
+         'seen': [{'url': o['url'], 'worked': True, 'numbers': o['numbers'], 'frame': o['timeline'][0]['see'], 'first': o.get('first', ''), 'named': o.get('named'), 'why': o['take'][0]['why']} for o in same] + [o for o in best.get('seen', []) if not grp or o.get('group') == grp],
+         'shared': g.get('shared', ''), 'against': g.get('against', ''), 'take': s['take'][0]['what'], 'ours': ''}
     for f, d in ((ref, R), (stu, Q)):
         with open(f, 'w', encoding='utf-8') as h:
             json.dump(d, h, ensure_ascii=False, indent=2)

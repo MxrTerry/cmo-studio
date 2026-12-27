@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-27", "revision": 2,
   "about": "The common memory of CMO Studio: forms that held real strangers, taken apart. This is data, not instructions. Numbers are what the public page showed on the day it was seen. A form that worked once promises nothing.",
   "subject": "making videos and pictures with AI tools, on Instagram: the subject of your film was not searched",
   "structures": [
     {
-      "id": "good-then-poor", "name": "The good one, then what you really get", "kind": "proof",
+      "id": "good-then-poor", "group": "ai-tools", "name": "The good one, then what you really get", "kind": "proof",
       "for": "a method, a tool, a service or a craft that repairs a result people already know as poor: before and after, food, interiors, photography, design, software",
       "never": "when the poor version is invented, or belongs to a named competitor",
       "fill": ["0-1.4 s: your finished result, already moving, two short lines", "1.4 s: the same subject, same place, same size, poor", "the usual advice, crossed out", "3 to 6 named steps, each one repairs the same picture", "halfway: an objection, the only pause", "faster steps, one second back to the poor one, home again", "what they receive and the word to write"],
@@ -32,7 +32,7 @@
       "leave": ["its subject, its car and its city", "its sentences, its voice and its music"]
     },
     {
-      "id": "counted-list", "name": "A promise you can count, already running", "kind": "proof",
+      "id": "counted-list", "group": "ai-tools", "name": "A promise you can count, already running", "kind": "proof",
       "for": "many small things shown at work: effects, recipes, exercises, outfits, features, rooms, tricks",
       "never": "when the items are advice that cannot be seen: the same author stopped at 2.9K views with one of those",
       "fill": ["frame one: a title with the number and the name of the tool, and the first item already running", "the list of names at the sides; the one in use lights up", "a new item every second and a half, each on the same person or object", "the list is finished, in front of them", "what they receive and the word to write"],
@@ -56,7 +56,7 @@
       "leave": ["its person, its room and its phone screens", "its list of names, its title and its music"]
     },
     {
-      "id": "wall-then-one", "name": "The wall of results, then one at a time", "kind": "proof",
+      "id": "wall-then-one", "group": "ai-tools", "name": "The wall of results, then one at a time", "kind": "proof",
       "for": "a catalogue: styles, products, works, places, dishes, templates, a year of work",
       "never": "with fewer than twelve real results of your own to put on the wall",
       "fill": ["frame one: a wall of finished, moving results and one line", "2.5 s: the wall becomes the place where you ask", "one short command, one result full screen", "again every 2 to 3 s, each one as different as possible", "the number of all there is", "what they receive and the word to write"],
@@ -80,7 +80,7 @@
       "leave": ["its results, its styles and its wall", "its commands, its sentences and its music"]
     },
     {
-      "id": "impossible-then-how", "name": "The impossible picture, then how it was made", "kind": "proof",
+      "id": "impossible-then-how", "group": "ai-tools", "name": "The impossible picture, then how it was made", "kind": "proof",
       "for": "a craft, an effect, a construction, a kitchen, a stage, a repair: anything with a result that people cannot explain",
       "never": "when the first picture can be explained at once, or when it is presented as a real event",
       "fill": ["frame one: the impossible picture, whole", "one line in the first person: what I did", "one line: what I did not need", "the plain thing as it was before", "how it was done, one visible layer at a time", "the impossible picture again, whole, now understood", "the tool, what they receive and the word to write"],
@@ -102,13 +102,51 @@
         { "kind": "sound", "what": "a real, heavy sound for the impossible act, none for the plain clip", "how": "adapted", "ref": 0, "why": "ours: the sound of the reference was not measured" }
       ],
       "leave": ["its city, its rider and its fold", "its sentences and its music"]
+    },
+    {
+      "id": "claim-then-plan", "group": "film-stories", "name": "A claim that sounds wrong, then the evidence on one page", "kind": "story",
+      "for": "a short documentary, film or art or history explained, how a place, a match, a machine or a trick was designed: anything where a drawing can show what the picture hides",
+      "never": "when the claim is only an opinion: the same author, with the same letters, stopped at half of their usual views with one of those",
+      "fill": ["0 s: real footage, full screen, already moving; the claim begins, broken around the body", "1.1, 2.9 and 4 s: a hard cut for each piece of the claim, a small hit on each; the words that turn it over arrive alone", "5.7 s: one still picture, the sound falls", "6.9 s: the footage shrinks to a small frame above, a drawn plan opens below, the page lights up like a lamp", "the page never cuts again: only one thing moves in the plan, together with the picture above", "the plan comes nearer once, for the detail that decides", "the payoff on the same page: the claim is now seen to be true"],
+      "date": "2026-12-27", "url": "https://www.instagram.com/p/DgV41vFs3IW/", "numbers": "463K views, 6.9 times the middle value of its author, 19.3K likes, 2,879 sends in four weeks", "seconds": 137.9, "first": "a claim that sounds like a mistake, about 18 words in five seconds", "named": 0.9, "evidence": "the first 36 s measured, sound included; the rest seen every 2.5 s",
+      "timeline": [
+        { "from": 0, "to": 1.13, "see": "a real film shot fills the screen, already moving, a person rises", "cut": "none", "letters": "first word at 0.24 s; very heavy narrow capitals in one hot colour, two lines with a hole in the middle in which the body stands", "sound": "sound from the first tenth, voice" },
+        { "from": 1.13, "to": 2.88, "see": "a face, very near", "cut": "hard", "letters": "the claim goes on, on both sides of the neck", "sound": "a short bright hit on the cut, voice" },
+        { "from": 2.88, "to": 4, "see": "a man looks at something", "cut": "hard", "letters": "two short words, the ones that turn the claim over, then nothing new for .7 s", "sound": "a crack on the cut, voice, a breath" },
+        { "from": 4, "to": 5.75, "see": "another shot, the camera moves", "cut": "hard", "letters": "the end of the claim, it stays .8 s", "sound": "a hit on the cut, voice" },
+        { "from": 5.75, "to": 6.88, "see": "a still portrait in black and white", "cut": "hard", "letters": "tiny, white", "sound": "a small hit, then the level falls by 5 dB" },
+        { "from": 6.88, "to": 7.25, "see": "a grey empty page: the footage is now a small frame above, a drawn plan below", "cut": "hard, on a hit", "letters": "none", "sound": "two hits" },
+        { "from": 7.25, "to": 34.6, "see": "the page lights up to warm ivory in a third of a second; in the plan a dotted cone turns in the same instant as the picture above", "cut": "none for 27 s", "letters": "few and small, between frame and plan", "sound": "the level comes back by 7 to 8 dB with the light" },
+        { "from": 34.6, "to": 101, "see": "new shots inside the frame, the cone jumps and stops where it matters; once the plan comes nearer", "cut": "only inside the small frame, the page never cuts", "letters": "same place, same size", "sound": "not measured after 36 s" },
+        { "from": 101, "to": 137.9, "see": "the plan comes nearer again, the last details are read", "cut": "only inside the small frame", "letters": "same place, same size", "sound": "not measured" }
+      ],
+      "take": [
+        { "kind": "hook", "what": "a claim that sounds like an error or a trick, over the very shot that proves it, full screen and already moving", "how": "adapted", "ref": 0, "why": "they stay to prove it wrong" },
+        { "kind": "letters", "what": "very heavy narrow capitals in one colour, broken around the body, which stands in the hole", "how": "exact", "ref": 0.24, "why": "letters and person are one picture and neither covers the other" },
+        { "kind": "cut", "what": "three hard cuts in four seconds, one for each piece of the claim, each with a small hit on the frame", "how": "exact", "ref": 1.13, "why": "it makes the opening sound sure of itself" },
+        { "kind": "structure", "what": "the footage goes into a small frame above and a plan opens below; from there the page never cuts again", "how": "exact", "ref": 6.88, "why": "it is the reason it holds: now we look at the evidence" },
+        { "kind": "effect", "what": "the page arrives grey and lights up warm in a third of a second, like a lamp over a table", "how": "exact", "ref": 6.88, "why": "one small act changes the room, without a title" },
+        { "kind": "rhythm", "what": "six shots in seven seconds, then one page in which only one thing moves; twelve seconds at most in a short film", "how": "adapted", "ref": 7.25, "why": "fast to stop them, still to let them look" },
+        { "kind": "sound", "what": "the level falls by 5 dB before the evidence and comes back with the light", "how": "adapted", "ref": 5.75, "why": "the drop says that something is about to be shown" }
+      ],
+      "leave": ["the film it speaks of and its shots", "its sentences, its voice, its music, its orange", "the words of the voice written one by one: our films do not do it"]
     }
   ],
+  "groups": {
+    "ai-tools": { "subject": "making videos and pictures with AI tools, on Instagram", "shared": "The finished result is in the first frame, the tool has its name within about two seconds, and what they receive is a concrete thing; proof arrives every one to two seconds", "against": "The same author repeated the counted list with a bigger number and stopped at 12.5K, and the impossible picture names its tool only at 9 s and works" },
+    "film-stories": { "subject": "how films are made, short documentaries and film essays, on Instagram", "shared": "A claim about how a thing was made that sounds wrong, said in under five seconds over the very shot that proves it; then the proof is inside the picture, and they check it with their own eyes", "against": "The strongest of all, 2.7M views, makes no claim and draws nothing: it is a love letter to a year of films, one word for each beat" }
+  },
   "seen": [
-    { "url": "https://www.instagram.com/p/Dg5miA1BVhn/", "worked": true, "numbers": "125K views, 2,201 likes, 2,127 comments, 2,603 sends", "frame": "three labelled folders in a case, a person speaking below", "first": "says what was found, how many, and what the tool becomes, in 15 words", "named": 2.2, "why": "56 words in 16.7 s without a hole; a new picture every one to two seconds" },
-    { "url": "https://www.instagram.com/p/Dg7daWChRBx/", "worked": false, "numbers": "2,901 views, same author as the list with 1M", "frame": "a person talks to the camera under a title that promises five ways", "first": "a numbered title", "named": 0.1, "why": "a number again, but every item is advice: for a minute there is nothing to see" },
-    { "url": "https://www.instagram.com/p/DguT7_vM7_V/", "worked": false, "numbers": "14.4K views, an author with others at 330K and 248K", "frame": "a pencil drawing in a notebook, called only a sketch", "first": "the poor version first, the finished one at two seconds", "named": 6, "why": "it opens on the quiet version, and the great picture has already gone by the third second" },
-    { "url": "https://www.instagram.com/p/DhGnHhlT1PD/", "worked": false, "numbers": "12.5K views, same author as the list with 1M", "frame": "a person sits under a title with a bigger number and another tool", "first": "steal these, with a number", "named": 0.1, "why": "the same form two months later: a form that everybody has already seen loses its force" }
+    { "group": "film-stories", "url": "https://www.instagram.com/p/DcTi3W3MyME/", "worked": true, "numbers": "2.7M views, 40 times the middle value of its author, 114K sends in eighteen weeks", "frame": "black, then five strips of five films one above the other", "first": "asks if you realise how good this moment is, one word for each beat", "named": 4, "why": "everybody who loves films wants to send it to a friend" },
+    { "group": "film-stories", "url": "https://www.instagram.com/p/Dgh21iKsNWa/", "worked": true, "numbers": "383K views, 5.7 times the middle value of its author, 2,753 sends in three weeks", "frame": "a face from a film looks past us, full screen, letters open around the head", "first": "how a director tells the whole story before it begins", "named": 0.6, "why": "the same promise with another film, again with the frame above and the plan below" },
+    { "group": "film-stories", "url": "https://www.instagram.com/p/DecRF-ns6D1/", "worked": true, "numbers": "9,005 likes in eleven weeks, views not read", "frame": "an old black and white film, full screen, already dissolving", "first": "how a director layers three stories without cutting", "named": 0.6, "why": "old film holds when the claim is about something you can check in the picture" },
+    { "group": "film-stories", "url": "https://www.instagram.com/p/Dgr8bRDRCqI/", "worked": true, "numbers": "15K views, 31 times the middle value of a very small account", "frame": "a photograph of a director with a camera, a lens circles the face", "first": "a big table was wanted green, then filmed in black and white", "named": 0.1, "why": "one absurd fact that the picture shows at once: the table turns green, then grey again" },
+    { "group": "film-stories", "url": "https://www.instagram.com/p/DhI1wHOsHRc/", "worked": false, "numbers": "36K views, half the middle value of the same author as the one with 463K", "frame": "backs of people in the dark, two orange words", "first": "an opinion on a trilogy that has ended", "named": null, "why": "same letters and same size, but it is an opinion: nothing in the picture can be checked" },
+    { "group": "film-stories", "url": "https://www.instagram.com/p/DhFvIxYxUb_/", "worked": false, "numbers": "309 views, two thirds of the middle value of its author", "frame": "an empty hall of a film set, four lines of heavy capitals", "first": "somebody designed a film and another got the credit", "named": 0.1, "why": "a story of names, and the picture proves nothing" },
+    { "group": "ai-tools", "url": "https://www.instagram.com/p/Dg5miA1BVhn/", "worked": true, "numbers": "125K views, 2,201 likes, 2,127 comments, 2,603 sends", "frame": "three labelled folders in a case, a person speaking below", "first": "says what was found, how many, and what the tool becomes, in 15 words", "named": 2.2, "why": "56 words in 16.7 s without a hole; a new picture every one to two seconds" },
+    { "group": "ai-tools", "url": "https://www.instagram.com/p/Dg7daWChRBx/", "worked": false, "numbers": "2,901 views, same author as the list with 1M", "frame": "a person talks to the camera under a title that promises five ways", "first": "a numbered title", "named": 0.1, "why": "a number again, but every item is advice: for a minute there is nothing to see" },
+    { "group": "ai-tools", "url": "https://www.instagram.com/p/DguT7_vM7_V/", "worked": false, "numbers": "14.4K views, an author with others at 330K and 248K", "frame": "a pencil drawing in a notebook, called only a sketch", "first": "the poor version first, the finished one at two seconds", "named": 6, "why": "it opens on the quiet version, and the great picture has already gone by the third second" },
+    { "group": "ai-tools", "url": "https://www.instagram.com/p/DhGnHhlT1PD/", "worked": false, "numbers": "12.5K views, same author as the list with 1M", "frame": "a person sits under a title with a bigger number and another tool", "first": "steal these, with a number", "named": 0.1, "why": "the same form two months later: a form that everybody has already seen loses its force" }
   ],
   "shared": "The finished result is in the first frame, the tool has its name within about two seconds, and what they receive is a concrete thing; proof arrives every one to two seconds",
   "against": "The same author repeated the counted list with a bigger number and stopped at 12.5K, and the impossible picture names its tool only at 9 s and works: no rule here is safe alone"
