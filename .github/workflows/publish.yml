@@ -20,6 +20,8 @@ jobs:
           V=$(tr -d '\r\n ' < dist/ready.txt)
           case "$V" in v[0-9]*) ;; *) echo "ready.txt must hold a version such as v1.0"; exit 1;; esac
           echo "V=$V" >> "$GITHUB_ENV"
+          # dist/full.txt: the packages hold the whole skill, so what is no longer in them leaves the repository
+          if [ -f dist/full.txt ]; then find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name dist ! -name docs -exec rm -rf {} +; fi
           for z in dist/*.zip; do unzip -o -q "$z" -d .; done
           git rm -r -q dist
           rm -rf dist
