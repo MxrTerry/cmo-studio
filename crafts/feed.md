@@ -5,7 +5,7 @@ For every tall film that strangers meet while scrolling. A documentary for peopl
 
 ## 1. Look before you write: `study.json`
 **Every time, before the words; the scout does it (`agents/scout-room.md`), for wide films too.** Formulas get old in weeks, so none is copied from here: it is found again in what works now.
-1. Search the subject of the film where it will be published (search page; no browser: `trends` fills this file from the common memory, and says that the subject was not searched). Only look: never download, never copy a picture, a sentence or a sound.
+1. `vm show` on the niche (`agents/scout-room.md` D.1): what holds and what is crowded. Then search the subject of the film where it will be published (search page; no browser: `trends` fills this file from the common memory, and says that the subject was not searched). Only look: never download, never copy a picture, a sentence or a sound.
 2. Take **five or more recent posts that worked** and **two that did not, from the same authors**. The second half is what teaches: the audience is the same, so the difference is in the film. An author's hit against their own miss says more than ten hits.
 3. For each: link, date, numbers, what the **first frame** shows, the first words, the second in which the subject is named, words in the first ten seconds, what it gives away.
 4. Write what the hits share **and the misses lack**, then the counter-example that spoils your rule. No counter-example means you did not look.

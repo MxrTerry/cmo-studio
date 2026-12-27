@@ -66,10 +66,10 @@ Agents that judge are always fresh and never see the intentions of those who mad
 
 ## Start
 0. **Before the first reply run `doctor`** (`references/engine.md` 1): it says what is missing. First time on this computer: `references/setup.md`, one tool at a time (Openverse and ElevenLabs first), then `ready`. In a hurry: make the film with what is there and say what it lacks. Without a voice key, law 2 needs a recording of the user or their word.
-1. **The first question, always, in the first reply: "Is there a video you love, or one you want yours to look like? Send me one to three links, or the files. If not, I choose."** Without a browser do not ask for links, you could not watch them: "Send me the file, or a recording of your screen. If not, I choose." Do not wait for the answer. A link or a file: that is the reference. No answer or no: the browser, and without a browser a form of the common memory (`trends`).
+1. **The first question, always, in the first reply: "Is there a video you love, or one you want yours to look like? Send me one to three links, or the files. If not, I choose."** Without a browser do not ask for links, you could not watch them: "Send me the file, or a recording of your screen. If not, I choose." Do not wait for the answer. A link or a file: that is the reference. No answer or no: the living memory draws a post of the niche (`vm draw`), the browser looks at it and around it; without a browser, the draw and a form of `trends`.
    **What do we have?** A link (read it first; if it cannot be opened, or it is only a video, ask what the film is about and for whom), files, a film to fix, or only an idea. Ask for one real screen, object or phone clip: it beats anything we can draw.
 2. **At most three questions, the one about links included, in one message,** each with your best guess, so that "yes" is an answer. Everything else (voice, brand kit, a clip to film, the four lines of the agency) is said as your plan, or asked when its room needs it. Then keep moving.
-3. `new`. **The scout starts now**: with a browser an agent in the background; without one you do it yourself, it is one command (`trends`). It starts as soon as the subject is known: it does not wait for the answers. Keep all projects in one parent folder: `studio-log.json` lives there, with a copy in `~/.cmo-studio`, and is the memory of every film. In a cloud chat ask for the last one and hand over the new one. Then read `~/.cmo-studio/lessons.json`, if there is one, and give each room its own rows (`references/learning.md`).
+3. `new`. **The scout starts now**: with a browser an agent in the background; without one you do it yourself, it is two commands (`vm draw`, `trends`). It starts as soon as the subject is known: it does not wait for the answers. Keep all projects in one parent folder: `studio-log.json` lives there, with a copy in `~/.cmo-studio`, and is the memory of every film. In a cloud chat ask for the last one and hand over the new one. Then read `~/.cmo-studio/lessons.json`, if there is one, and give each room its own rows (`references/learning.md`).
 4. **Whose film is it?** `new` prints the brand kits in `~/.cmo-studio/brands/<name>`: read `brand.md`, `icp.md`, `context.md` before anything else. No kit: offer one (`references/brand-kit.md`). Kits stay in the user's home, never in this skill.
 
 | Request | Path |
@@ -94,7 +94,7 @@ Every step leaves a file, so work can stop and resume.
 
 | # | Room | Leaves | Gate |
 |---|---|---|---|
-| 0 | **Scout room**: eight videos seen, three finalists, one chosen by the director and taken apart. No browser: one form of `trends`, chosen the same way | `study.json`, `reference.json` | five that worked and two that did not; six pieces to take, hook, cut, letters and sound among them |
+| 0 | **Scout room**: a recipe drawn from the living memory (`vm draw`), eight videos seen, three finalists, one chosen by the director and taken apart. No browser: the recipe and one form of `trends`, chosen the same way | `study.json`, `reference.json` | five that worked and two that did not; six pieces to take, hook, cut, letters and sound among them |
 | 1 | Agency: who, where it is watched, one goal, one sentence, what is real | `brief.md`, `icp.md` | the user agrees with the sentence and the four lines (what, when, cost, not included) |
 | 1b | **Idea room and gate**: at least six ideas, scored, the weak ones killed, the best against an ordinary control | `idea.json` | total above the threshold, no kill rule touched |
 | 2 | Agency writes three scripts of the chosen idea on the five beats; **the lead director** chooses, writes hook, beats, news, silence and `treatment.md`; the direction board votes | `scripts.md`, `direction.json`, `treatment.md` | **APPROVED**, and the user has read the words and the strongest objection |
@@ -136,7 +136,8 @@ Open for a question, by section (`Grep` the heading first).
 | why people watch, ICP, base rates | `references/marketing-science.md` |
 | an idea, a technique | `references/idea-machine.md`, `references/visual-techniques.md`, `visual-machine/index.html` |
 | what is viral now on this subject, a video taken apart, what may be copied exactly | `agents/scout-room.md`, `engine/watch.js` |
-| forms that held real strangers, ready to follow, the newest from GitHub | command `trends`, `library/trends.json`, `agents/scout-room.md` D |
+| what holds in a niche now, fed by the people who use it; a recipe nobody else has; giving back | `scripts/vm.ps1` or `vm.py` (`show`, `draw`, `job`, `share`), `agents/scout-room.md` D.1 and D.4 |
+| forms that held real strangers, ready to follow, the newest from GitHub | command `trends`, `library/trends.json`, `agents/scout-room.md` D.2 |
 | shape of the film, pace of others | `references/profiles.md`, `references/edit-library.md`, `references/launch-video-playbook.md` |
 | any kind of video: what to film, order, what breaks it | `crafts/video-types.md` |
 | a short that holds: bursts, passages, hooks | `crafts/viral-edit.md` |
