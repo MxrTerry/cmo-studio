@@ -37,9 +37,12 @@ jobs:
           git archive HEAD | tar -x -C /tmp/b/cmo-studio
           cd /tmp/b
           rm -rf cmo-studio/.github cmo-studio/docs cmo-studio/evals cmo-studio/README.md
+          # Claude takes 200 files at most: the 46 small pictures travel in one text file, and the engine opens it on its first run
+          ( cd cmo-studio/library && for f in stills/*.jpg; do printf '%s %s\n' "$(basename "$f")" "$(base64 -w0 "$f")"; done > stills.pack.txt && rm -rf stills )
           echo "files: $(find cmo-studio -type f | wc -l)"
-          test "$(find cmo-studio -type f | wc -l)" -le 200
-          zip -q -r cmo-studio.skill cmo-studio
+          test "$(find cmo-studio -type f | wc -l)" -le 190
+          zip -q -r -D cmo-studio.skill cmo-studio
+          test "$(unzip -Z1 cmo-studio.skill | wc -l)" -le 190
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
