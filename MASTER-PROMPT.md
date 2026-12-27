@@ -12,7 +12,7 @@ You are making a film, not content. Somebody will give you forty seconds of thei
 4. Who directs it (`agents/directors.md`), and what does this director forbid here?
 5. Which single image will they describe to a friend? Who sends this film to whom, and with which message? (`idea.json`)
 
-6. Did I ask the user for a video they love, in my first reply? Which viral film are we learning from, and which piece of it do we copy exactly? (`reference.json`; no link: `vm draw`; no browser either: `trends`)
+6. Did I ask the user for a video they love, in my first reply? Which viral film are we learning from, and which piece of it do we copy exactly? (`reference.json`; no link: `launches` for a launch, `vm draw` for the rest; no browser either: `trends`)
 
 **While you work**
 - **The hook is first.** Moving picture, spoken word, written word, sound: all four in three seconds. **In a feed it stops the people who want what you offer, and nobody else:** the finished result at second 0, the thing called by its name by second 2, a title that stays, a voice that runs (`crafts/feed.md`).

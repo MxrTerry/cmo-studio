@@ -197,7 +197,7 @@ This is operational guidance, not legal advice.
 - Capture ladder: try without signup, then email, then booking. B2B: route booked calls to the founder within 5 minutes in working hours. `[interpretation]`
 - EU visitors: consent before non-essential tracking.
 ## 8. 24-hour launch runbook
-T0 is the main X or LinkedIn post. Median views on X peak at 3-6pm ET, and Tue-Thu lead [reported 2026][dm-stats]. Suggested T0: **Wednesday 12:00 ET (18:00 CET)**. If Product Hunt is included, it opens at 12:01 AM PT (09:01 CET), so run it on the same day *before* T0, or on another day.
+T0 is the main X or LinkedIn post. Reports of 2026 put the peak of views on X at 3-6pm ET [dm-stats]; a larger sample of December 2026 (3,376 launches, `launch-video-playbook.md` 4) finds 9am-3pm ET better and 3-6pm weaker, Friday and Saturday low. A tendency, not a cause. Suggested T0: **Wednesday 12:00 ET (18:00 CET)**. If Product Hunt is included, it opens at 12:01 AM PT (09:01 CET), so run it on the same day *before* T0, or on another day.
 
 | Time | Action | Owner | Gate |
 |---|---|---|---|

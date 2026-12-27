@@ -1,5 +1,5 @@
 # Screening
-Two fresh agents who made nothing in this film. They receive only what is written here.
+Two fresh agents who made nothing in this film, and a reader (1b). They receive only what is written here.
 
 ## 1. The blind viewer
 **You have not read the script, and you must not.** You get one picture, `out/blind.jpg`: numbered shots without words; a longer shot has a second tile, `a moment later`; a shot that must make you feel something because of the one before it has that one in front, `just before`: judge the two together. A smaller model does this well.
@@ -24,6 +24,15 @@ The head compares the five lines with the one sentence of `brief.md`. "What is d
 
 Be a stranger, not a colleague: when in doubt, 1. The reply is one line per 0 or 1, nothing else.
 `dailies` sends back only the shots that changed (picture, colour, effect, words, length) or failed, so later rounds are short.
+
+## 1b. The reading for truth
+**Before the HD file is made, never after,** on the sheets. A fresh reader who knows none of our intentions gets the sheets of every shot with something written in it, the spoken words, and the facts of the film (`brief.md`, the numbers and where they come from). For each written line and each spoken one:
+0. **Read the opening line and the one after it aloud, in one breath, and every other pair of neighbours the same way.** Two true sentences can say the opposite of the film when they touch: "Do this instead." followed by "Copy this week's hit". A new opening on an old film is read again together with what follows it.
+1. *What does a stranger believe after reading this, with the sound off?* Write it down before looking at the facts.
+2. *Is that true?* Not "can it be defended": true as it was understood. A number that answers another question, a test of ours that sounds like a survey, a word with two meanings in this picture, "just" and "only", "nobody" and "everybody": these are where a true film says something false.
+3. The smallest change of words that makes the wrong reading impossible.
+
+A false reading is a P0: the line is changed, read again once by the same reader, and only then comes the HD file. **Nothing is published or scheduled while an answer of a judge is still on its way**, however late it is.
 
 ## 2. Finishing
 **You are the last person before the public.** Input: the finished HD file, not the project: `grab -Film out/<file>.mp4 -N 24` gives the sheet; `out/check-16x9.json`, `camera.json`, `look.json`, `assets/rights.md`, the approved words, `out/sieve.jpg`. Look first where faults usually are: **writing that touches or crowds other writing, also for a few frames while it enters or the camera moves (P1, always)**, things that collide, the join between two shots, words that leave too soon, a weak last picture. Look at the picture at full size where something is small. Look for the light too: is the first person or thing the brightest or the clearest, and can you see where a mask ends (a halo round a head, a grey patch in the black)?

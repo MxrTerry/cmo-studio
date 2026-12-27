@@ -16,6 +16,12 @@ Read: `brand-voice.md` if it exists and `crafts/writing.md` sections 4 to 7; `re
 10. Compliance: AI labels, disclosures, music rights, claims.
 
 11. **Delivery folder,** with one page that lists it: masters, a clean version without words, covers, SRT, `assets/rights.md` with the day each right ends, the project. In six months somebody must be able to change a price.
-12. **After 48 hours and after 30 days** ask for the numbers. Early loss on the curve: the opening. A cliff: one moment, look at it. A slow slide: pace. One row in the brand's `lessons.json`, `from: numbers` (`references/learning.md`).
+12. **Tests: what starts, what does not.** Short films shown to strangers first (Trial Reels on Instagram) are read three times: after about an hour, the same evening, at 24 hours. Always against the user's other films *at the same age*, never against the internet.
+   - **Hardly shown to anybody:** the platform has not tried it yet, so nobody has refused it. Read it again in the evening. Still far below the others: drop the subject, make no second opening of it, spend nothing more on it.
+   - **Shown, and they leave in the first two or three seconds:** the opening failed, not the subject. New first three seconds on the same film, once.
+   - **Shown and watched well beyond the user's usual time:** this is where the work goes: two or three new openings, the next film on the same shape.
+   - **Watched but nobody follows or comments:** the film works, the ending does not ask for anything clear.
+   Never publish a weaker film to reach a number of posts: a spare that breaks the fifteen laws stays in the drawer, and a published film is judged by them too. Tell the user which film falls in which row and what you do next; say how many people that rests on, because ten viewers are not a verdict. One row in `lessons.json` for each.
+13. **After 48 hours and after 30 days** ask for the numbers. Early loss on the curve: the opening. A cliff: one moment, look at it. A slow slide: pace. One row in the brand's `lessons.json`, `from: numbers` (`references/learning.md`).
 
 You prepare; the user publishes. Never post, message, buy or schedule without their explicit yes for that action. Never promise views.

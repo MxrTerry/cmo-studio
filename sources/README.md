@@ -78,3 +78,6 @@ Studied for the idea gate in December 2026, nothing copied (`crafts/idea-gate.md
 - yenfu-rustychen/the-work-works-skill: its text is CC BY-NC 4.0 and cannot be in a skill that is sold. Method compared, nothing of its text, cases or scale is here.
 - dasongli1/SnapUGC_Engagement, bradford-marais/video-breakdown-skill, aaaronmiller/create-viral-content: no licence file found. Read only.
 - 123angmish/ai-virality-predictor (MIT): refused; its "virality score" is trained on data the program invents.
+
+Read at every launch, never copied into this skill (`agents/scout-room.md` E):
+- Best Launch Videos, https://bestlaunchvideos.com, by FirstHour Media: a free library with open data, read from its own public file. Its guide for assistants says no account, free to use, please link back. The films belong to their makers: only technique, timing and order are studied.

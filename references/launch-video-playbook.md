@@ -1,11 +1,11 @@
 # Launch Video Playbook
-Checked 2026-12-25. Read this before choosing an archetype, writing a script or building a timeline.
+Checked 2026-12-25, section 4 measured again 2026-12-27. Read this before choosing an archetype, writing a script or building a timeline.
 
-**Tags.** `[official]` = the platform, company or organiser says it. `[reported]` = press, trade, vendor or community source. `[interpretation]` = our own synthesis or craft rule; test it, do not quote it as fact. Tags link to their source; URLs are listed in section 9.
+**Tags.** `[official]` = the platform, company or organiser says it. `[reported]` = press, trade, vendor or community source. `[interpretation]` = our own synthesis or craft rule; test it, do not quote it as fact. `[measured]` = our own count on open data, see section 4. Tags link to their source; URLs are listed in section 9.
 
 **What this file is not.** The films below were *not* viewed while writing. Descriptions come from published coverage. Where no breakdown was found, the file says so.
 
-**Vendor warning.** Nearly all launch-video datasets come from companies that sell launch videos or distribution (Doomers AI, FORKOFF, Flowjam, Content Cabinet, Infinite). They are the best data available, not neutral data. X view counts include repeat and promoted views.
+**Vendor warning.** Nearly all launch-video datasets come from companies that sell launch videos or distribution (Doomers AI, FORKOFF, Flowjam, Content Cabinet, Infinite, and FirstHour Media, which makes Best Launch Videos). They are the best data available, not neutral data. X view counts include repeat and promoted views.
 ## Contents
 1. Decisions in 60 seconds
 2. Apple: film by film
@@ -22,12 +22,12 @@ Checked 2026-12-25. Read this before choosing an archetype, writing a script or 
 |---|---|---|
 | What matters most? | The opening line, then length, then concept; polish last | 1,075-video study ranks them in that order [reported 2026][fk-viral] |
 | Hook type | "The old way is over" plus proof | Median 1.80 views per follower vs 0.23 for "we're excited to launch" [reported 2026][fk-viral] |
-| Length for X, account under 100K | 60-120 s; up to 180 s if the demo earns it | Median 306K views at 61-120 s, 542K at 2-3 min, 157K at 31-60 s [reported 2026][dm-stats] |
+| Length for X, account under 100K | 60-120 s; up to 180 s if the demo earns it | Above similar accounts in both samples (4.2); the 2-3 min lead shrinks when launches with few likes are left out [measured 2026-12-27][blv] |
 | Length on a free X account | 140 s maximum | Help-centre limit as quoted by third parties [reported 2026-12][dm-specs] |
-| Master orientation for X | 16:9 | 95% of launch videos are horizontal [reported 2026-12][dm-specs] |
-| Is 4K worth it? | Yes as master and quality floor; do not promise reach | Under 10K followers: 268K (4K) vs 165K (1080p). At 10-100K the order flips: 414K vs 481K [reported 2026-12][dm-cost] |
+| Master orientation for X | 16:9 | 94% of the winners are landscape; vertical gets 0.4 of similar accounts, landscape 1.2 (4.2) [measured 2026-12-27][blv] |
+| Is 4K worth it? | Yes as master and quality floor; do not promise reach | 4K launches do better than 1080p at every size under 1M followers: probably a sign of care, not a cause (4.4) [measured 2026-12-27][blv] |
 | Who posts? | The founder, if the founder's account is small | Under 10K followers: founder accounts 247K median vs 170K for company accounts [reported 2026][dm-stats] |
-| When? | Tue-Thu, noon-6pm US Eastern | Medians: Wed 513K, Thu 516K; 3-6pm 593K, 5-9am 272K [reported 2026][dm-stats] |
+| When? | Mon-Thu, 9am-3pm US Eastern (15:00-21:00 in Italy) | 1.3 times similar accounts, against 0.8 at 3-6pm (4.4) [measured 2026-12-27][blv]. An earlier source had 3-6pm first [dm-stats] |
 | Founder on camera? | Only if the founder is the proof or the joke | Evidence conflicts, see 4.3 |
 | Can we fake the demo? | Never | Humane, Apple's Siri ad and Cluely's revenue claim all came back, see 2.9 and 5 |
 
@@ -159,7 +159,30 @@ Render in BT.709: YouTube asks for it for SDR [official][yt-enc].
 | 36.0-42.0 | 73-84 | The human result | melody returns |
 | 42.0-45.0 | 85-90 | Name, line, URL | final hit, 1 s tail |
 ## 4. Startup launch videos 2024-2026: the evidence
+**For the director: read this block, look up the rest.** X only, measured 2026-12-27 on 4,684 launches. "Times" means against accounts of the same size, 1 is normal.
+1. **Reference:** choose it by its likes against similar accounts, never by its views. Of the 283 launches over a million views, 53% have less than 1 like per 1,000 views; the middle launch has 8.9 (4.5).
+2. **Length:** 60 to 120 seconds, 1.3 to 2.8 times. Under 30 s: 0.6 to 0.9. Over 3 minutes: no gain. Accounts over 100K followers: length changes nothing (4.2).
+3. **Shape:** landscape, 1.2 times. Vertical gets 0.4 (4.2).
+4. **When:** Monday to Thursday, 9am to 3pm US Eastern, 1.3 times; 0.8 from 3 to 6pm (4.4).
+5. **What to tell the user:** a real launch by an account under 10K followers has a middle value of 27K views; one in three passes 100K (4.1).
+6. **The limit:** these things are found together. Nothing here says what *makes* a launch succeed: somebody chose what goes into the library.
+
+**Where the numbers come from.** `[measured]` = our own count on the 12,322 launches of the open library Best Launch Videos [blv], made by a studio that sells launch videos.
+- *It is two libraries in one.* Until October 2026 it holds almost only winners: 2,432 launches, 4% under 10K views. From 9 November small ones are there too. **First sample:** 9 November to 10 December, 4,684 launches by 2,053 accounts, all more than two weeks old. **Second look:** the ten days after, 3,115 launches, few of them under 2K views.
+- *Years cannot be compared:* only 85 launches are from before 2026, all chosen.
+- *Against similar accounts* = the launch divided by the middle value of the 200 launches whose accounts are nearest in followers.
 ### 4.1 Base rates: which median is true?
+What accounts of each size got, first sample `[measured 2026-12-27][blv]`. "Real launches" are posts worded as one (Introducing, Meet, Today we, launching, the first...); the rest are mostly clips and updates.
+
+| Followers | All posts: count, middle views, views per follower | Real launches: count, middle views, middle half | Real launches over 100K views |
+|---|---|---|---|
+| Under 10K | 2,374; 6.0K; 3.4 | 579; 27K; 7.6K to 221K | 32% |
+| 10K to 100K | 1,558; 13K; 0.5 | 346; 56K; 11K to 262K | 41% |
+| 100K to 1M | 620; 36K; 0.16 | 120; 124K; 31K to 537K | 55% |
+| Over 1M | 132; 230K; 0.05 | 19: too few | |
+
+The larger the account, the fewer views per follower: never compare raw views. The earlier sources:
+
 | Dataset | Sample | Median views | Read it as |
 |---|---|---|---|
 | Doomers AI directory | 3,335 AI/tech launches, 2026 | 436K per video [reported 2026-12][dm-launches] | Curated winners |
@@ -167,27 +190,51 @@ Render in BT.709: YouTube asks for it for SDR [official][yt-enc].
 | Flowjam index | 1,173 launches, 12 months | 28,258; 30.6% over 100K; 7.9% over 1M [reported 2026][fj-state] | Mid-range |
 | FORKOFF audit | 134 launches | under 10,000; fewer than 2% over 1M organically [reported 2026][fk-scam] | Closest to a random launch |
 
-**Tell the user** [interpretation]: plan for 10K-40K organic. 100K is a good result. 1M needs a network, budget or luck. Never promise views.
-### 4.2 Length on X (accounts under 100K followers)
-| Length | Launches | Median views | x following |
-|---|---|---|---|
-| 0-30 s | 343 | 201K | 25x |
-| 31-60 s | 762 | 157K | 28x |
-| 61-120 s | 1,029 | 306K | 73x |
-| 2-3 min | 295 | 542K | 119x |
-| Over 3 min | 136 | 331K | 47x |
+*Confirmed:* the low medians (10K to 40K) are the true ones, the 436K is a list of winners. The library shows the same: until October its middle value for accounts under 10K is 169K (1,011 launches), after it 6.0K.
 
-[reported 2026][dm-stats]. FORKOFF agrees on direction: 60-120 s earned 0.68 views per follower vs 0.17 under 15 s [reported 2026][fk-viral]. Correlation only: longer films may simply have more to show.
+**Tell the user** [interpretation]: plan for 10K-40K organic. 100K is a good result. 1M needs a network, budget or luck. Never promise views.
+### 4.2 Length and shape on X
+Accounts under 100K followers. First sample / second look, against similar accounts `[measured 2026-12-27][blv]`:
+
+| Length | Launches | Views | Likes | Under 2 likes per 1,000 views | Earlier table, median views [reported 2026][dm-stats] |
+|---|---|---|---|---|---|
+| 0-15 s | 557 / 416 | 0.6 / 0.6 | 0.7 / 0.8 | 7% | 201K (0-30 s) |
+| 16-30 s | 944 / 587 | 0.7 / 0.9 | 0.7 / 1.0 | 12% | |
+| 31-60 s | 1,263 / 797 | 1.0 / 1.2 | 1.0 / 1.1 | 15% | 157K |
+| **61-120 s** | 828 / 436 | **2.8 / 1.3** | **1.9 / 1.1** | 22% | 306K |
+| 2-3 min | 189 / 107 | 2.5 / 1.9 | 1.9 / 1.2 | 29% | 542K |
+| Over 3 min | 151 / 111 | 0.8 / 1.0 | 0.9 / 0.9 | 11% | 331K |
+
+- *Confirmed:* over a minute beats under 30 s, over 3 minutes gains nothing. How much 61-120 s gains over 31-60 s is unsure: a lot in the first sample, little in the second.
+- *Contradicted:* "2-3 minutes earns the most". Among the winners until October its middle value falls from 480K (170 launches) to 121K (78) without those under 2 likes per 1,000 views; for 31-60 s from 172K (514) to 86K (317). A lead of 2.8 times becomes 1.4. Go over two minutes only if the demo needs them.
+- *New:* from 100K followers up, length shows no effect (752 launches).
+- *Shape, confirmed:* landscape 1.2 (3,774), square 0.8 (308), vertical 0.4 (602) against similar accounts; second look, under 100K followers, 1.1 and 0.6 for landscape and vertical. Of the winners 94% are landscape. This is X, not Reels or TikTok.
+- Correlation only: longer films may simply have more to show.
 ### 4.3 Founder on camera: conflicting evidence
 - **For**: Flowjam finds founder-led narrative in 48% of launches and about 80% of its top decile [reported 2026][fj-state].
 - **Against**: FORKOFF finds 0.17 views per follower with a founder or team member on screen vs 0.31 with nobody; founder-to-camera as a concept 0.15 vs live demo 0.52 [reported 2026][fk-viral].
 - **Resolution** [interpretation]: *post* from the founder, *open* on the product, and use the founder's voice or 5-10 s of face as proof. Full founder-to-camera only for a credible story, a raise or a joke.
-### 4.4 What else correlates
+- The library does not say who is on screen: it cannot settle this.
+### 4.4 What else goes together
+First sample, against similar accounts `[measured 2026-12-27][blv]`:
+- **Hour**, US Eastern: 9am-3pm 1.3 (2,687 launches), 3-6pm 0.8 (689), before 9am 0.6 (850). The second look, under 100K followers, agrees on the first two: 1.1 to 1.3, then 0.8. *Contradicts* the 3-6pm peak of [dm-stats].
+- **Day**: Friday 0.8 (479) and Saturday 0.5 (172) are low in both samples. From Monday to Thursday no difference holds; Sunday is unsure.
+- **4K**, landscape, under 10K followers: 3.1 (308) against 1.2 at 1080p (1,306), but in likes only 1.7 against 1.1. At 10-100K it is still ahead, 1.4 (228) against 1.1 (842): the order does not flip, as [dm-cost] had found. Probably makers who take more care, not pixels.
+- **First words of the post** (not of the film), under 100K followers: "Introducing" or "Meet" 5.3 (490), "excited to" or "proud to" 2.0 (59, unsure: 0.9 to 3.8). It fits [fk-viral]. The words mark a real launch, they do not cause the views.
+- **Subject**, under 100K followers: health 3.7 (40), infrastructure 3.0 (53) and hardware 1.5 (314) are above similar accounts; productivity 0.7 (278), design 0.6 (358) and fintech 0.6 (164) below. In those three a form everybody uses is a bigger risk `[interpretation]`.
+
+From the earlier sources:
 - Production value: 0.31 (high) vs 0.27 (low) views per follower, but 38% vs 21% clear 100K. Polish raises the floor, not the ceiling [reported 2026][fk-viral].
 - Openings that show the product working beat talking faces and logo cards across 3,154 videos [reported 2026][dm-strategy].
 - Funding news travels furthest relative to following (71x) but feature updates have the highest median views (567K) [reported 2026][dm-stats].
 - Bookmark rate: median 0.36% of views; Flowjam links 0.6% or more to meaningful signups without showing the data [reported 2026][fj-state].
 - Bought views: purchased impressions produce almost no replies, quotes or signups [reported 2026][fk-scam].
+### 4.5 A million views is not proof
+`[measured 2026-12-27][blv]`
+- The middle launch of the first sample has 8.9 likes per 1,000 views. Of its 283 launches over 1M views, 53% have less than 1.
+- In the whole library, over 1M views: 62% of the accounts under 10K followers (352 launches) have less than 1 like per 1,000, against 22% of the accounts over 1M followers (220). Only 148 launches of 1,264 have 5 or more.
+- Two things do this and nobody outside can tell them apart: views can be bought, and the share of likes falls by itself as a post reaches strangers. **Never write that a launch was advertised.**
+- **Rule for the scout** [interpretation]: a launch may be the reference when its likes are at least 5 times those of similar accounts *and* it has 5 or more per 1,000 views. If the one the user loves has fewer, take its craft and say that its numbers do not show that people cared.
 ## 5. Named examples and what each proves
 Views are from the linked source at its own date and may differ elsewhere.
 
@@ -347,7 +394,7 @@ Avoid 128 and 140 BPM in frame-locked renders unless you compute cut times from 
 ## 9. Sources
 [fk-viral]: https://forkoff.xyz/blog/viral-launch/what-makes-a-launch-video-go-viral-2026
 [fk-scam]: https://forkoff.xyz/blog/founder-growth/are-twitter-launches-a-scam-2026
-[dm-stats]: https://doomers.ai/guides/ai-launch-statistics
+[blv]: https://bestlaunchvideos.com/
 [dm-specs]: https://doomers.ai/guides/x-video-specs
 [dm-cost]: https://doomers.ai/guides/launch-video-cost
 [dm-launches]: https://doomers.ai/launch-videos
@@ -428,5 +475,5 @@ The URLs above are markdown reference definitions, so some viewers hide them. Op
 - Structure or pacing of the iPhone 16, iPhone 18 and Liquid Glass films: no breakdown found.
 - Views for Icon, Granola, Linear, Notion and Figma films, and production costs for Cluely, Friend, Icon and Rork.
 - Studio credits for most startup films.
-- Any independent, non-vendor dataset on launch-video performance.
+- Any independent, non-vendor dataset on launch-video performance. Best Launch Videos opens its data, but a studio chooses what goes in, and how it chooses is not published.
 - The seven X videos linked in the original brief: not opened for this file.

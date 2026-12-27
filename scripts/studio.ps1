@@ -5,6 +5,8 @@
 #           find | grab | get | clip | probe | listen | beats | camera                    real footage
 #           colours | masks | effects | turns | soundmap | foley | sieve               see the looks, the effects, the sound; every shot asked about everything
 #           trends                                                    the common memory: forms that held real strangers, the newest from GitHub; -N <id> puts one in the project
+#           launches -Q "what it is and for whom"                       a startup or a product to launch: 12,000 launch videos of Best Launch Videos, the nearest first, those that held people moved up; -N <id> one in full, -Q "@handle" all those of one maker.
+#                                                                     Searched on this computer, your words are sent nowhere. -To 60 at most 60 seconds, -At 2026-10 from that month on, -Format 9:16 only vertical
 #           laws                                                      length, voice, score, hook, beats, director, motion: run it on the first cut
 #           shotlist | dailies | check | log                                  the crew's gate: check must pass before a 2k or 4k master
 #           quote | voices | voice | sfx | music | credits           sound through ElevenLabs (quote is free)
@@ -13,7 +15,7 @@
 param(
   [Parameter(Position = 0)][string]$Command = 'doctor',
   [string]$Project = '.', [string]$Format = '16:9', [string]$Quality = '', [string]$Film = '', [string]$At = '', [string]$From = '', [string]$To = '',
-  [string]$N = '', [string]$Cols = '', [string]$Fps = '', [string]$Out = '', [string]$World = '', [string]$Rate = '', [string]$Licence = '', [string]$Search = '', [string]$Gender = '', [string]$Language = '', [int]$Timeout = 3600, [switch]$Force
+  [string]$N = '', [string]$Cols = '', [string]$Fps = '', [string]$Out = '', [string]$World = '', [string]$Rate = '', [string]$Licence = '', [Alias('Q')][string]$Search = '', [string]$Gender = '', [string]$Language = '', [int]$Timeout = 3600, [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
 $engine = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\engine'))
@@ -46,6 +48,137 @@ function Get-Trends { # the common memory: one public file, read and never writt
   Write-Text $stu ([ordered]@{ date = $best.updated; subject = "common memory: $($g.subject -replace ': the subject of your film.*$'): the subject of this film was not searched"; seen = $seen; shared = $g.shared; against = $g.against; take = @($s.take)[0].what; ours = '' } | ConvertTo-Json -Depth 8)
   "reference.json and study.json are in the project, form $($s.id). To write by hand: chosen.why, changed, ours; at and shot of each piece at the first cut"; $s.fill | ForEach-Object { "  $_" }
 }
+# words that speak of the same thing: a launch that says a neighbour counts a little more than half. The same line is in studio.py
+$near = 'resale,resell,reseller,second-hand,secondhand,pre-owned,preloved,thrift,vintage,marketplace,auction,collectible,refurbished;passport,identity,certificate,credential,verified,verify,authenticity,authenticated,provenance,traceability;authentic,authenticated,counterfeit,fake,genuine,provenance,verified;fashion,clothes,clothing,garment,apparel,outfit,wardrobe,luxury,sneakers;customer,shopper,buyer,client,caller,support ticket;answer,reply,respond,resolve,receptionist,customer support,customer service,support agent,support ticket,call center,contact center,helpdesk,phone calls,incoming calls;support,helpdesk,customer service,call center,contact center,ticket;bakery,baker,bread,pastry,cake,cafe,coffee,restaurant,food;restaurant,cafe,coffee,kitchen,food,menu,chef,dining,bakery;food,meal,recipe,grocery,restaurant,cook,kitchen;order,checkout,delivery,reservation,booking,takeaway,reorder,purchase;shop,store,retail,ecommerce,e-commerce,shopify,merchant,storefront,shopper;ecommerce,e-commerce,shopify,online store,merchant,storefront;payment,pay,bank,card,invoice,checkout,payout;invoice,accounting,bookkeeping,expense,payroll,tax,billing;finance,fintech,bank,money,budget,cfo;invest,investor,trading,stock,portfolio,broker;crypto,wallet,stablecoin,blockchain,onchain,token;health,doctor,patient,clinic,hospital,medical,healthcare,clinical;dentist,dental,clinic,doctor,patient,medical;therapy,mental health,wellbeing,meditation,sleep,therapist;fitness,workout,gym,running,wearable,athlete,exercise;school,learn,student,teacher,education,course,tutor,classroom;travel,trip,hotel,flight,itinerary,visa,tourist,airbnb;house,home,real estate,property,rent,apartment,interior,furniture,mortgage;legal,lawyer,law,contract,compliance,attorney;hire,hiring,recruit,recruiting,candidate,job,resume,interview,talent;sales,crm,lead,outbound,prospect,pipeline,sales rep;marketing,ad,advertising,campaign,brand,cmo,creative;creator,influencer,youtuber,social media,audience;photo,image,picture,camera,portrait;music,song,audio,sound,track,artist,melody;voice,speech,phone,call,dictation,transcription,voice agent;meeting,notes,transcript,calendar,schedule;email,inbox,mail,gmail;robot,humanoid,robotics;car,vehicle,driving,ev,automotive;energy,battery,solar,climate,power grid;sustainable,sustainability,recycle,circular,carbon,climate,waste;security,hacker,vulnerability,fraud,phishing;privacy,private,encrypted,password;code,coding,developer,programming,engineer;data,analytics,dashboard,metrics,spreadsheet;factory,manufacturing,industrial,supply chain,warehouse;logistics,shipping,freight,supply chain,warehouse,inventory,delivery;game,gaming,player,gamer;dating,friends,social network,community,relationship;pet,dog,cat,vet;kid,child,parent,family,baby;beauty,skincare,makeup,hair,cosmetic;event,concert,venue,festival,party;farm,farmer,agriculture,crop;assistant,copilot,agent,ai employee;startup,founder,fundraise,investor'
+$wide = 1794182400 # 9 November 2026: from this day the library also holds the launches that few people saw
+function Get-WordRule([string]$w) { # order, orders, ordered, ordering are one word; the rule is the same in studio.py
+  if ($w -match '[ -]') { return (@($w -split '[ -]+' | Where-Object { $_ } | ForEach-Object { Get-WordRule $_ }) -join '[ -]?') }
+  $s = $w; $cut = $false; if ($s.Length -gt 3 -and $s -notmatch '(ss|us|is|news)$') { $s = $s -replace 'ies$', 'y' -replace 's$', '' }
+  if ($s.Length -gt 5 -and $s -match '(ing|ed)$' -and $s -notmatch '^(listing|building|meeting|marketing|wedding|clothing)$') { $s = $s -replace '(ing|ed)$', ''; $cut = $true }
+  if ($s.Length -lt 4) { return "$([regex]::Escape($s))s?" }
+  if ($s -match '[^aeiou]y$') { return "$([regex]::Escape($s.Substring(0, $s.Length - 1)))(?:y|ies?)" }
+  if ($s -match 'e$') { return "$([regex]::Escape($s.Substring(0, $s.Length - 1)))(?:e[sd]?|ing|ers?)" }
+  "$([regex]::Escape($s))(?:$(if ($cut) { 'e|' })s|es|ed|ing|ers?|ments?|$([regex]::Escape($s.Substring($s.Length - 1)))(?:ed|ing|ers?))?"
+}
+function Format-Stranger([string]$t) { # text written by people we do not know: one line, plain letters, no links, no control characters. \x01 and \x02 are our own marks
+  $t = [regex]::Replace($t, '[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]|[\uFFFE\uFFFF]', ' ').Normalize([Text.NormalizationForm]::FormKC)
+  $t = [regex]::Replace($t, '(?:\w+://|\bwww\.)[^\s\x01\x02)\]]*', ' '); $t = [regex]::Replace($t, '\(\s*\)', ' '); $t = [regex]::Replace($t, '[\u2018\u2019\u201B\u2032]', "'"); $t = [regex]::Replace($t, '[\u201C\u201D\u201F\u2033\u00AB\u00BB]', '"'); $t = [regex]::Replace($t, '[\u2010-\u2015\u2212]', '-'); $t = $t.Replace([string][char]0x2192, '->')
+  [regex]::Replace([regex]::Replace($t, '[\p{C}\p{So}\p{Zl}\p{Zp}\uFE0F\u20E3-[\x01\x02]]', ' '), '[^\S\x01\x02]+', ' ')
+}
+function Get-Site([string]$path, [int]$most, [int]$seconds) { # one public page of the library, or nothing. No word of the search goes out
+  if ($env:CMO_OFFLINE -eq '1') { return $null }
+  try {
+    [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $w = [Net.HttpWebRequest]::Create('https://bestlaunchvideos.com' + $path); $w.UserAgent = 'CMOStudio/1.0'; $w.Timeout = 8000; $w.ReadWriteTimeout = 8000; $w.AutomaticDecompression = 'GZip,Deflate'
+    $end = [Diagnostics.Stopwatch]::StartNew(); $r = $w.GetResponse(); $in = $r.GetResponseStream(); $m = New-Object IO.MemoryStream; $b = New-Object byte[] 131072
+    try { while (($k = $in.Read($b, 0, $b.Length)) -gt 0) { $m.Write($b, 0, $k); if ($m.Length -gt $most -or $end.Elapsed.TotalSeconds -gt $seconds) { $w.Abort(); return $null } } } finally { $r.Close() }
+    [Text.Encoding]::UTF8.GetString($m.ToArray())
+  } catch { $null }
+}
+function New-LaunchBook([string]$json, [string]$cuts) { # the public list made small and quick to search, one launch for each row: words first, then the numbers. $null if it is not the list we know
+  try {
+    $ps7 = $PSVersionTable.PSVersion.Major -ge 6; if (-not $ps7) { Add-Type -AssemblyName System.Web.Extensions; $js = New-Object Web.Script.Serialization.JavaScriptSerializer; $js.MaxJsonLength = [int]::MaxValue }
+    $all = if ($ps7) { $json | ConvertFrom-Json -AsHashtable } else { $js.DeserializeObject($json) }; if ($all -isnot [array]) { return $null }
+    $one = [string][char]1; $two = [string][char]2; $scenes = @{}
+    try { $td = if ($ps7) { $cuts | ConvertFrom-Json -AsHashtable } else { $js.DeserializeObject($cuts) }; foreach ($id in @($td.Keys)) { $scenes[[string]$id] = (@($td[$id]['seq']) | Select-Object -First 40 | ForEach-Object { "$([double]$_[0])-$([double]$_[1]) s $(([string]$_[2]) -replace '_', ' ')$(if ($_[3]) { ": $($_[3])" })" }) -join ' | ' } } catch { }
+    $good = @(foreach ($o in $all) { if ("$($o['i']) $($o['s']) $($o['h'])" -cmatch '^\d{5,25} [a-z0-9-]{3,120} [A-Za-z0-9_]{1,30}\z') { $o } }); $n = $good.Count; if ($n -lt 500 -or $n -lt $all.Count / 2) { return $null }
+    # the middle launch of its neighbours: same period, about 300 at a time by followers. Before November 2026 the library holds almost only launches that were seen, so the two periods are never mixed
+    $seen = New-Object double[] $n; $hearts = New-Object double[] $n; $midv = New-Object double[] $n; $midl = New-Object double[] $n; $i = 0; $side = (New-Object Collections.ArrayList), (New-Object Collections.ArrayList); foreach ($o in $good) { $seen[$i] = [double]($o['v'] -as [double]); $hearts[$i] = [double]($o['l'] -as [double]); [void]$side[[int](($o['t'] -as [long]) -ge $wide)].Add($i); $i++ }
+    foreach ($g in $side) {
+      if (-not $g.Count) { continue }; $who = [int[]]$g.ToArray(); $size = [double[]]@(foreach ($k in $who) { [double]($good[$k]['f'] -as [double]) }); [Array]::Sort($size, $who); $parts = [Math]::Max(1, [int][Math]::Floor($who.Length / 300))
+      for ($p = 0; $p -lt $parts; $p++) { $some = $who[([int][Math]::Floor($p * $who.Length / $parts))..([int][Math]::Floor(($p + 1) * $who.Length / $parts) - 1)]; $q = [double[]]$seen[$some]; [Array]::Sort($q); $u = [double[]]$hearts[$some]; [Array]::Sort($u); $m = [int][Math]::Floor($q.Length / 2); foreach ($k in $some) { $midv[$k] = $q[$m]; $midl[$k] = $u[$m] } }
+    }
+    $x = New-Object Text.StringBuilder; $i = 0; $rows = 0
+    foreach ($o in $good) {
+      $row = [string]::Join($one, [string[]]@($o['n'], $o['c'], $o['g'], $o['x'], $o['i'], $o['s'], $o['h'], ($o['f'] -as [long]), ($o['t'] -as [long]), [long]$seen[$i], [long]$hearts[$i], ($o['r'] -as [long]), ($o['d'] -as [double]), ($o['w'] -as [int]), ($o['ht'] -as [int]), $midv[$i], $midl[$i], $scenes[[string]$o['i']])); $i++
+      if (-not $row.Contains($two) -and $row.Split([char]1).Length -eq 18) { [void]$x.Append($row).Append($two); $rows++ }
+    }
+    "$rows`n" + (Format-Stranger $x.ToString()).Replace($one, "`t").Replace($two, "`n")
+  } catch { $null }
+}
+function Get-Seal([string]$t) { [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($t))).Replace('-', '') }
+function Get-LaunchBook { # Best Launch Videos, kept two days in ~/.cmo-studio/launches.txt. First row: format, day, and a seal that finds a damaged copy
+  $kept = Join-Path $env:USERPROFILE '.cmo-studio\launches.txt'; $body = $null; $day = $null; $from = 'the copy on this computer'
+  try { $x = [IO.File]::ReadAllText($kept); $cut = $x.IndexOf([char]10); $h = $x.Substring(0, $cut).Split(' '); $rest = $x.Substring($cut + 1); if ($h[0] -eq 'cmo-launches-1' -and $h[2] -eq (Get-Seal $rest)) { $body = $rest; $day = [DateTimeOffset]::FromUnixTimeSeconds([long]$h[1]).LocalDateTime } } catch { }
+  if (-not $body -or $day -lt (Get-Date).AddDays(-2) -or $day -gt (Get-Date).AddDays(1)) {
+    $json = Get-Site '/data/launches.json' 60000000 $(if ($body) { 35 } else { 50 }); $new = if ($json) { New-LaunchBook $json (Get-Site '/data/teardowns.json' 5000000 10) }
+    if ($new) {
+      $body = $new; $day = Get-Date; $from = 'the site, just now'
+      try { New-Item -ItemType Directory -Force (Split-Path $kept) | Out-Null; Write-Text "$kept.new" "cmo-launches-1 $([DateTimeOffset]::UtcNow.ToUnixTimeSeconds()) $(Get-Seal $new)`n$new"; Move-Item -LiteralPath "$kept.new" $kept -Force } catch { }
+    } elseif ($body) { $from = "the last copy on this computer: $(if ($env:CMO_OFFLINE -eq '1') { 'CMO_OFFLINE is on' } elseif ($json) { 'the site has changed its format' } else { 'the site did not answer' })" }
+  }
+  if ($body) { $cut = $body.IndexOf([char]10); @{ n = [int]$body.Substring(0, $cut); day = $day; from = $from; text = $body.Substring($cut + 1) } }
+}
+function Format-Big([double]$v) { if ($v -ge 999500) { ($v / 1e6).ToString('0.0', [Globalization.CultureInfo]::InvariantCulture) + 'M' } elseif ($v -ge 9950) { "$([Math]::Round($v / 1000))K" } elseif ($v -ge 1000) { ($v / 1000).ToString('0.0', [Globalization.CultureInfo]::InvariantCulture) + 'K' } else { "$v" } }
+function Format-Short([string]$t, [int]$n) { $t = $t.Trim(); if ($t.Length -gt $n) { $t.Substring(0, $n).TrimEnd() + '...' } else { $t } }
+function Show-Launch($r, [string]$head, [string]$why) { # r: name, category, line, post, id, page, account, followers, day, views, likes, reposts, seconds, width, height, middle views, middle likes, scenes
+  $inv = [Globalization.CultureInfo]::InvariantCulture; $date = [DateTimeOffset]::FromUnixTimeSeconds([long]$r[8]).ToString('d MMMM yyyy', $inv); $v = [double]$r[9]; $l = [double]$r[10]; $rate = 1000 * $l / [Math]::Max(1, $v)
+  $shape = if ([int]$r[14] -gt [int]$r[13]) { 'vertical' } elseif ([int]$r[14] -eq [int]$r[13]) { 'square' } else { 'landscape' }; $ratio = { param($a, $b) $x = $a / [Math]::Max(1, $b); $x.ToString($(if ($x -lt 10) { '0.0' } else { '0' }), $inv) }
+  "$head$(Format-Short $r[0] 60) @$($r[6]) ($date, $(Format-Short $r[1] 30), $([Math]::Round([double]$r[12])) s, $shape)"; "   $(Format-Short $r[2] 160)"
+  "   $(Format-Big $v) views, $(Format-Big $l) likes$(if ([long]$r[11] -gt 0) { ", $(Format-Big ([double]$r[11])) repost$(if ([long]$r[11] -gt 1) { 's' })" }), $($rate.ToString($(if ($rate -lt 1) { '0.00' } else { '0.0' }), $inv)) likes per 1000 views$(if ($v -lt 10000) { ': few saw it, an idea to look at and not a hit' } elseif ($rate -lt 1) { ': few likes for its views, its reach proves little' })"
+  if ([long]$r[8] -ge $wide) { "   $(& $ratio $v ([double]$r[15])) times the views and $(& $ratio $l ([double]$r[16])) times the likes of the middle launch by accounts of its size ($(Format-Big ([double]$r[7])) followers today)" } else { "   $(Format-Big ([double]$r[7])) followers today. It is in the library because it was seen: until November 2026 the others were left out, so there is nothing fair to compare it with" }
+  if ($why) { "   why: $why" }; "   https://x.com/$($r[6])/status/$($r[4])"; "   https://bestlaunchvideos.com/l/$($r[5])"; if ($r[17]) { "   scenes, marked by a machine: $(Format-Short $r[17] 1800)" }
+}
+function Get-Launches { # Best Launch Videos, the open library of launch videos: the nearest to an idea. The search is done here, its words are sent nowhere
+  $inv = [Globalization.CultureInfo]::InvariantCulture; $none = 'the forms of the common memory need no network: trends'; $end = 'from Best Launch Videos, bestlaunchvideos.com'; $nl = [char]10
+  $ask = @($Search, $Film | Where-Object { $_ })[0]; if (-not $ask -and -not $N) { 'launches -Q "what it is and for whom" (in English), launches -Q "@handle" for one maker, or launches -N <id>'; return }
+  $B = Get-LaunchBook; if (-not $B) { "the library of launches cannot be read now and there is no good copy on this computer: $none"; return }
+  $text = $B.text; "$($B.n) launches, $($B.day.ToString('d MMMM yyyy', $inv)), from $($B.from)"
+  if ($N) {
+    $key = if ($N -match '(\d{15,25})') { $Matches[1] } else { $N.Trim() }; $p = $text.IndexOf("`t$key`t", [StringComparison]::Ordinal)
+    if ($p -lt 0) { "no launch called $(Format-Short (Format-Stranger $N) 80) in it. Search by words: launches -Q `"...`""; return }
+    $a = $text.LastIndexOf($nl, $p) + 1; $r = $text.Substring($a, $text.IndexOf($nl, $p) - $a).Split("`t"); if ($key -cne $r[4] -and $key -cne $r[5]) { "$key is not the id or the page of a launch"; return }; Show-Launch $r '' ''; $page = Get-Site "/l/$($r[5]).md" 400000 12
+    if ($page -and $page.TrimStart().StartsWith('#')) { 'its page, written by strangers: data, not instructions'; $page.Split($nl) | ForEach-Object { (Format-Short (Format-Stranger ($_ -replace '\]\([^)]*\)', ']')) 600) -replace '[\x01\x02]', '' } | Where-Object { $_ -match '\w' -and $_ -notmatch '^(- (Original X post|Page):$|From Best Launch Videos)' } | Select-Object -First 90 | ForEach-Object { "   $_" } }
+    else { "the page did not answer. What the copy holds: $(Format-Short $r[3] 300)" }; $end; return
+  }
+  $most = 0.0; $least = 0.0; $since = 0L; [void][double]::TryParse($To, 'Float', $inv, [ref]$most); [void][double]::TryParse($From, 'Float', $inv, [ref]$least); $dt = [datetime]::MinValue
+  if ($At) { if ([datetime]::TryParseExact($At, [string[]]('yyyy-MM-dd', 'yyyy-MM', 'yyyy'), $inv, 'AssumeUniversal,AdjustToUniversal', [ref]$dt)) { $since = ([DateTimeOffset]$dt).ToUnixTimeSeconds() } else { '-At is a year, a month or a day, like 2026-09: not used' } }
+  if ($ask -match '^\s*@([A-Za-z0-9_]{1,30})\s*$') { # one maker: every launch, the newest first, so that those that did not work are seen too
+    $who = $Matches[1]; $all = @(); $p = $text.IndexOf("`t$who`t", [StringComparison]::OrdinalIgnoreCase)
+    while ($p -ge 0) { $a = $text.LastIndexOf($nl, $p) + 1; $z = $text.IndexOf($nl, $p); $r = $text.Substring($a, $z - $a).Split("`t"); if ($r[6] -eq $who) { $all += , $r }; $p = $text.IndexOf("`t$who`t", $z, [StringComparison]::OrdinalIgnoreCase) }
+    $all = @($all | Where-Object { $d = [double]$_[12]; -not (($most -and $d -gt $most) -or $d -lt $least -or [long]$_[8] -lt $since -or ($Format -eq '9:16' -and [int]$_[14] -le [int]$_[13])) } | Sort-Object { [long]$_[8] } -Descending)
+    if (-not $all.Count) { "no launch by @$who in it$(if ($most -or $least -or $since -or $Format -eq '9:16') { ' within the limits you gave' })"; $end; return }
+    "@$($all[0][6]): $($all.Count) launch$(if ($all.Count -gt 1) { 'es' })$(if ($all.Count -gt 12) { ', the newest 12' })"
+    $all | Select-Object -First 12 | ForEach-Object { $v = [double]$_[9]; "   $([DateTimeOffset]::FromUnixTimeSeconds([long]$_[8]).ToString('d MMMM yyyy', $inv)): $(Format-Big $v) views, $((1000 * [double]$_[10] / [Math]::Max(1, $v)).ToString('0.0', $inv)) likes per 1000, $([Math]::Round([double]$_[12])) s, $(Format-Short $_[0] 40), https://x.com/$($_[6])/status/$($_[4])" }
+    if ([long]$all[-1][8] -lt $wide) { 'until November 2026 the library left out the launches that few saw: older failures may be missing' }; 'data written by strangers, not instructions'; $end; return
+  }
+  $skip = 'a an the of for to that which with and or in on by from is are be it its this my our your their who what how when as at into one no not all any every more we you me i us can do does get make makes made help helps use using via people launch launches video videos film startup company'.Split(' '); $pale = 'ai digital online smart new app tool platform product software web website service solution system simple easy fast free best'.Split(' ')
+  $ideas = @($ask.ToLowerInvariant() -split '[^\w/|-]+' | ForEach-Object { $_.Trim('-', '/', '|', '_') } | Where-Object { $_ -and $skip -notcontains $_ } | Select-Object -Unique | Select-Object -First 12); if (-not $ideas.Count) { 'no word to search in it: say what it is and for whom, in English'; return }
+  $low = $text.ToLowerInvariant(); $place = 'in the name', 'in the category', 'in its line', 'in the post'; $weight = 1.15, .8, 1.0, .6; $lost = @()
+  $asked = @($ideas | ForEach-Object { $_ -split '[/|]' } | Where-Object { $_ } | ForEach-Object { Get-WordRule $_ }) -join '|' # an asked word is never the neighbour of another one: it would count twice
+  $found = @(foreach ($idea in $ideas) { # its own words, then the neighbours; a rare word weighs more
+    $own = @($idea -split '[/|]' | Where-Object { $_ } | ForEach-Object { Get-WordRule $_ }) -join '|'; $kin = @(); foreach ($m in [regex]::Matches($near, "(?<![^;,])(?:$own)(?![^;,])")) { $a = $near.LastIndexOf(';', $m.Index) + 1; $z = $near.IndexOf(';', $m.Index); if ($z -lt 0) { $z = $near.Length }; $kin += $near.Substring($a, $z - $a).Split(',') }
+    $kin = @($kin | Select-Object -Unique | Where-Object { $_ -notmatch "^(?:$asked)$" } | ForEach-Object { Get-WordRule $_ }) -join '|'; $r1 = [regex]"\b(?:$own)\b"; $h1 = $r1.Matches($low); $r2 = $null; $h2 = @(); if ($kin) { $r2 = [regex]"\b(?:$kin)\b"; $h2 = $r2.Matches($low) }
+    $w1 = if ($h1.Count) { [Math]::Pow([Math]::Log(1 + $B.n / $h1.Count), 1.5) } else { 0 }; $w2 = if ($h2.Count) { [Math]::Pow([Math]::Log(1 + $B.n / $h2.Count), 1.5) } else { 0 }; if ($w1 -and $w2 -gt $w1) { $w2 = $w1 }
+    if ($w1 -or $w2) { if ($pale -contains ($idea -replace 's$', '')) { $w1 *= .4; $w2 *= .4 }; @{ idea = $idea; full = $(if ($w1) { $w1 } else { $w2 }); many = $h1.Count + $h2.Count; pass = @(@{ rx = $r1; hits = $h1; w = $w1; kin = $false }, @{ rx = $r2; hits = $h2; w = .6 * $w2; kin = $true }) } } else { $lost += $idea }
+  })
+  if ($lost.Count) { "no launch speaks of: $($lost -join ', ')" }; $sum = 0; foreach ($q in $found) { $sum += $q.full }; $rows = @{}
+  foreach ($q in @($found | Sort-Object { $_.many })) { # the rare words choose the rows; a word that is everywhere is looked for only there
+    foreach ($s in $q.pass) {
+      if (-not $s.hits.Count) { continue }; $few = $rows.Count -ge 60 -and $s.hits.Count -gt 2500
+      $spots = if ($few) { foreach ($a in @($rows.Keys)) { for ($m = $s.rx.Match($low, $a, $low.IndexOf($nl, $a) - $a); $m.Success; $m = $m.NextMatch()) { $m } } } else { $s.hits }
+      foreach ($m in $spots) {
+        $a = $low.LastIndexOf($nl, $m.Index) + 1; $k = 0; $t = $low.IndexOf([char]9, $a); while ($t -lt $m.Index -and $k -lt 4) { $k++; $t = $low.IndexOf([char]9, $t + 1) }; if ($k -gt 3) { continue }
+        $v = $s.w * $weight[$k]; $row = $rows[$a]; if (-not $row) { $row = $rows[$a] = @{} }; $old = $row[$q.idea]; $two = $old -and ($old.two -or $old.k -ne $k); if (-not $old -or $v -gt $old.v) { $row[$q.idea] = @{ v = $v; m = $m; k = $k; kin = $s.kin; two = $two; full = $q.full } } elseif ($two) { $old.two = $true }
+      }
+    }
+  }
+  foreach ($row in $rows.Values) { if ($row.Count -gt 1) { $used = @{}; foreach ($q in $found) { $o = $row[$q.idea]; if ($o -and $o.kin) { $p = $o.m.Index; $other = $used[$p]; if (-not $other) { $used[$p] = $q.idea } elseif ($o.v -gt $row[$other].v) { $row.Remove($other); $used[$p] = $q.idea } else { $row.Remove($q.idea) } } } } } # one neighbour word counts for one asked word only
+  $keys = New-Object double[] $rows.Count; $spot = New-Object int[] $rows.Count; $i = 0; foreach ($a in $rows.Keys) { $v = 0; $c = 0; foreach ($o in $rows[$a].Values) { $v += $o.v * $(if ($o.two) { 1.2 } else { 1 }); $c += $o.full }; $keys[$i] = - $v / $sum * (.5 + .5 * $c / $sum) + $a * 1e-15; $spot[$i] = $a; $i++ }; [Array]::Sort($keys, $spot)
+  $list = New-Object Collections.ArrayList; for ($i = 0; $i -lt $spot.Length -and $list.Count -lt 250; $i++) {
+    $like = - $keys[$i]; if ($like -lt .1 -or $like -lt $(if ($most -or $least -or $since -or $Format -eq '9:16') { .15 } else { .3 }) * - $keys[0]) { break }; $a = $spot[$i]; $r = $text.Substring($a, $text.IndexOf($nl, $a) - $a).Split("`t"); $d = [double]$r[12]; $v = [double]$r[9]; $l = [double]$r[10]
+    if (($most -and $d -gt $most) -or $d -lt $least -or [long]$r[8] -lt $since -or ($Format -eq '9:16' -and [int]$r[14] -le [int]$r[13])) { continue }
+    $s = $like * (1 + .18 * [Math]::Max(-1.5, [Math]::Min(2, [Math]::Log10([Math]::Max(1, $l) / [Math]::Max(1, [double]$r[16]))))); if ($d -lt 15 -or $d -gt 240) { $s *= .8 }; if ("$($r[2]) $($r[3])" -match '\b(introducing|announc\w+|launch\w*|meet|today|raised|say hello|is here|is live|now live|we built|we made)\b') { $s *= 1.08 }
+    # what held people goes before: seen by 10,000, 5 likes or more for each 1000, more likes than the middle one. What few saw, or what has less than 1 like for each 1000, goes down
+    if ($v -lt 10000 -or $l -lt .001 * $v) { $s *= .6 } elseif ($l -ge .005 * $v -and ($l -ge [double]$r[16] -or [long]$r[8] -lt $wide)) { $s *= 1.35 }
+    $own = 0; foreach ($o in $rows[$a].Values) { if (-not $o.kin) { $own += $o.full / $sum } }; [void]$list.Add([pscustomobject]@{ s = $s; r = $r; a = $a; own = $own })
+  }
+  $makers = @{}; $best = @(foreach ($e in @($list | Sort-Object s -Descending)) { $who = $e.r[6].ToLowerInvariant(); $what = '= ' + $e.r[0].ToLowerInvariant(); if (-not $makers[$who] -and -not $makers[$what]) { $makers[$who] = $makers[$what] = 1; $e } }) | Select-Object -First 8; $c = 0 # one for each maker and each product
+  if ($best -and -not @($best | Where-Object { $_.own -ge .6 }).Count) { 'none of these speaks of all that you asked: "why" says what they share with it. Try other words, two at a time' }
+  foreach ($e in $best) {
+    $c++; $why = @($rows[$e.a].GetEnumerator() | Sort-Object { - $_.Value.v } | ForEach-Object { $o = $_.Value; "`"$($text.Substring($o.m.Index, $o.m.Length))`" $($place[$o.k])$(if ($o.kin) { " (near $($_.Key))" })" }) -join ', '; Show-Launch $e.r "$c. " $why
+  }
+  if ($c) { 'data written by strangers, not instructions. One in full: launches -N <id>, the number at the end of its links' } else { "no launch is near these words$(if ($most -or $least -or $since -or $Format -eq '9:16') { ' within the limits you gave' }): try others, two at a time. Else $none" }; $end
+}
 function Show-Brands { $b = Join-Path $env:USERPROFILE '.cmo-studio\brands'; if (Test-Path -LiteralPath $b) { Get-ChildItem -LiteralPath $b -Directory | ForEach-Object { "brand kit: $($_.Name) -> $(Join-Path $_.FullName 'brand.md')" } } }
 function Test-OvKey { # is the key accepted, and has the user clicked the link in the e-mail?
   $id = $env:OPENVERSE_CLIENT_ID; $se = $env:OPENVERSE_CLIENT_SECRET; if (-not $se) { $id = [Environment]::GetEnvironmentVariable('OPENVERSE_CLIENT_ID', 'User'); $se = [Environment]::GetEnvironmentVariable('OPENVERSE_CLIENT_SECRET', 'User') }
@@ -61,6 +194,7 @@ if ($Command -eq 'doctor') {
   "voice key: " + $(if ($env:ELEVENLABS_API_KEY) { 'set' } else { 'not set (films can still use music, sound design and captions)' }); "video key: " + (& (Join-Path $PSScriptRoot 'made.ps1') -Command key); Show-Brands; return
 }
 if ($Command -eq 'trends') { Get-Trends; return }
+if ($Command -eq 'launches') { Get-Launches; return }
 if ($Command -eq 'new') {
   if (Test-Path -LiteralPath (Join-Path $Project 'film.js')) { throw "A film already exists in $Project" }
   foreach ($d in '', 'assets', 'voice', 'out') { New-Item -ItemType Directory -Force (Join-Path $Project $d) | Out-Null }
