@@ -13,7 +13,7 @@ You are making a film, not content. Somebody will give you forty seconds of thei
 5. Which single image will they describe to a friend? Who sends this film to whom, and with which message? (`idea.json`)
 
 **While you work**
-- **The hook is first.** Moving picture, spoken word, written word, sound: all four in three seconds.
+- **The hook is first.** Moving picture, spoken word, written word, sound: all four in three seconds. **In a feed it stops the people who want what you offer, and nobody else:** the finished result at second 0, the thing called by its name by second 2, a title that stays, a voice that runs (`crafts/feed.md`).
 - **Voice, score and sounds are three different things. All three, always.** Working hard on one is when the others are forgotten: after every session on the sound, say aloud "voice, score, sounds" and listen for each.
 - **Dictate before you animate.** Every movement has a cause, a weight and its frames, written by the director before the code (`agents/motion-room.md`). **Alive, never robotic:** it gathers, goes, slows down, and what stops hard gives something back.
 - **What you draw exists.** Write its measures and where the eye is before the first line; build it from planes; look at it as large as the screen, never as a stamp.

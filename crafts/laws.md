@@ -1,5 +1,5 @@
 # The laws
-Thirteen laws for every film of this studio, first of all for the ones made for strangers in a feed. `laws` measures them on the first cut in a few seconds; `check` measures them again at the end. They cannot be waived in `film.js`, and a film that breaks one keeps **TRIAL** written on every frame.
+Fourteen laws for every film of this studio, first of all for the ones made for strangers in a feed. `laws` measures them on the first cut in a few seconds; `check` measures them again at the end. They cannot be waived in `film.js`, and a film that breaks one keeps **TRIAL** written on every frame.
 
 They exist because of forty-five shorts that were refused: 13 to 18 seconds long, eighteen of them with no voice before the ending, music in pieces, every written line motionless, every department switched off in one line of code. All the rules were already written. Nobody had measured them. Laws 11 and 12 come from one shot: a paper laptop whose keyboard was wider far away than near, and that fell and stopped like a robot. It had passed every check, because it had been judged on pictures as large as a stamp.
 
@@ -18,8 +18,9 @@ They exist because of forty-five shorts that were refused: 13 to 18 seconds long
 | 11 | **Nothing moves like a machine** (`crafts/alive.md`) | everything we move accelerates and brakes, or its stop is answered within ten frames by a rebound, a recoil, a squash. Refused: a dead stop from speed, twelve frames or more at one speed. On purpose? `steady: 'why, in four words'` on the layer. **And no word ever crosses a face**, not even while it arrives or leaves: the place of the face is `who` in `masks.json` |
 | 12 | **A drawn object is an object** (`crafts/alive.md` 2) | `objects` in `film.js`: its parts are planes placed in space, those that share a hinge touch along it, its measures in life are written, and a stranger has named it from one large still and found nothing wrong (`objects.json`) |
 | 13 | **The idea is judged before it is made** (`crafts/idea-gate.md`) | `idea.json`: six ideas or more found in five different ways, scored by somebody who did not invent them; the chosen one has no zero, 12 points of 16, a message a reader really wrote, and beats an ordinary film three times of four. It throws away the weak ones; it does not forecast views |
+| 14 | **A feed has its own door and its own voice** (`crafts/feed.md`, tall films) | `study.json`: five recent posts that worked and two of the same authors that did not; `hook.topic`, what we offer, written or said by 2 s; `hook.title` on screen from .5 s and for 2 s; 2.6 to 4.2 words a second from the first word to the last, one hole over .6 s at most |
 
-**The only exceptions** are idea, length, voice and score, and only when **the user asked**, in their own words: `"asked": { "length": "make it 12 seconds for the shop screen" }` in `direction.json`. Your own opinion that a short one works better is not an exception. When one is used, tell the user.
+**The only exceptions** are idea, length, voice, score, pace and study, and only when **the user asked**, in their own words: `"asked": { "length": "make it 12 seconds for the shop screen" }` in `direction.json`. Your own opinion that a short one works better is not an exception. When one is used, tell the user.
 
 ## What is measured and what is craft
 Say which is which when a user asks. None of this promises views.
@@ -37,9 +38,9 @@ Say which is which when a user asks. None of this promises views.
 | **Turn** | 13-18 | 20-27 | 27-36 | what they believed is wrong, or somebody chooses. A pause of .3 to .75 s before it |
 | **Payoff** | 18-26 | 27-40 | 36-53 | the question is answered, in a picture they have waited for |
 | **Close** | 26-30 | 40-45 | 53-60 | one thing to do, and the first frame seen with other eyes |
-| Words | about 60 | 90 | 120 | measure the real voice: 2 to 2.5 words a second, minus the pauses |
+| Words, tall film for a feed | 85 to 95 | 125 to 140 | 170 to 185 | 2.8 to 3.6 words a second, measured on the real voice |
 
-**Hook.** Write it in four lines before anything: `see` (a picture already in motion, never a title on a background), `hear` (the first word and the first sound), `read` (two to seven words, not the voice written out), `question` (the one that stays open until the payoff). Five that work, one per film: the result before the cause · a contradiction ("this man has never moved") · an action caught in the middle · a number that hurts, with its source · a direct order to the eye ("look at his hand"). Refused: greetings, "in this video", a logo, a slow fade, a question whose answer is yes.
+**Hook.** For a feed open `crafts/feed.md` first: who stops must be who wants what is offered. Write it in four lines before anything, then `topic` (the thing we offer, by its name) and `title` (the line that stays): `see` (a picture already in motion, never a title on a background), `hear` (the first word and the first sound), `read` (two to seven words, not the voice written out), `question` (the one that stays open until the payoff). Five that work, one per film: the result before the cause · a contradiction ("this man has never moved") · an action caught in the middle · a number that hurts, with its source · a direct order to the eye ("look at his hand"). Refused: greetings, "in this video", a logo, a slow fade, a question whose answer is yes.
 
 **Build.** A build-up is not a list. Test it: exchange two shots. If nothing breaks, it is a list. Shots get shorter or nearer, the music adds one instrument at a time, and each piece of news makes the question more expensive.
 
@@ -75,4 +76,4 @@ Say which is which when a user asks. None of this promises views.
 Several shorts from one idea are made as **one film and other openings**, not as many weak films. The body passes the whole gate once. Each version changes the hook (picture, first line, first sound) **and the first phrase of the build, up to about second 10, which must go on with what that hook promised**: a hook about money followed by a sentence about design loses the people it had stopped. Read hook and next line aloud, alone: does the second answer the first? One thing changes from version to version, or nobody learns which one worked; and an idea is judged after three versions, not after one. Write `series: 'name'` in every film of the family: the ledger then lets them share clips, letters and music, and still refuses the clips of other films. **Every version goes through `laws` and `check`**: a batch is where rules are forgotten. If the time is not enough for all of them, make fewer.
 
 ## Order of work
-Beats and hook → directors → words → voice → **score** → camera → motion score → pictures → `laws` on the first cut → sounds, colour, light, effects → sieve → `check`. The score is written before the pictures, so it can never be the thing somebody forgot.
+`study.json` (tall films) → beats and hook → directors → words → voice → **score** → camera → motion score → pictures → `laws` on the first cut → sounds, colour, light, effects → sieve → `check`. The score is written before the pictures, so it can never be the thing somebody forgot.

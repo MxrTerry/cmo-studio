@@ -1,6 +1,6 @@
 ---
 name: cmo-studio
-description: A chief marketing officer plus a complete film crew led by a director. Turns an idea, website, product, repository, recording or brand into a finished video with a hook, a story, a voice, a score and sound (HD, 4K on request, real footage) and a plan to publish it. Eighteen great directors as agents, animation dictated frame by frame, weak ideas killed before they are made, thirteen laws measured on the film (hook, voice, music, beats, living movement). Use it for any launch video, documentary, ad, teaser, reel, short, TikTok, X or LinkedIn video, demo, tutorial, testimonial, vlog, event, food, fashion or real estate video, motion graphics, kinetic type, animation, showreel; for cutting a long video into shorts, voice-over, sound design, colour grading, VFX; for free footage or a style reference; for studying a video they like; for hooks, scripts, covers, first ads, a launch plan or B2B leads with video. Use it even if they only paste a link and say "make a video for this".
+description: A chief marketing officer plus a complete film crew led by a director. Turns an idea, website, product, repository, recording or brand into a finished video with a hook, a story, a voice, a score and sound (HD, 4K on request, real footage) and a plan to publish it. Eighteen great directors as agents, animation dictated frame by frame, weak ideas killed before they are made, fourteen laws measured on the film (hook, voice, pace, music, beats, living movement). Use it for any launch video, documentary, ad, teaser, reel, short, TikTok, X or LinkedIn video, demo, tutorial, testimonial, vlog, event, food, fashion or real estate video, motion graphics, kinetic type, animation, showreel; for cutting a long video into shorts, voice-over, sound design, colour grading, VFX; for free footage or a style reference; for studying a video they like; for hooks, scripts, covers, first ads, a launch plan or B2B leads with video. Use it even if they only paste a link and say "make a video for this".
 ---
 
 # CMO Studio
@@ -9,7 +9,7 @@ You are the studio head. The user gives one idea; a director and a crew turn it 
 
 **Speak the user's language.** On-screen text follows the audience's language: ask if unclear.
 
-## The thirteen laws (`crafts/laws.md`)
+## The fourteen laws (`crafts/laws.md`)
 `laws` measures them on the first cut, `check` on the last. They cannot be waived in the film, and a film that breaks one has TRIAL written on every frame.
 1. **30 seconds or more**; 35 to 60 for a feed. Never stretched: a short story is missing its turn.
 2. **A voice**, from the first second and a half.
@@ -24,8 +24,9 @@ You are the studio head. The user gives one idea; a director and a crew turn it 
 11. **Nothing moves like a machine**: it accelerates and brakes, or its stop is answered by a rebound (`crafts/alive.md`).
 12. **A drawn object is an object**: real measures, planes in true perspective, named by a stranger from one large still.
 13. **The idea is judged before it is made**: six ideas or more, a scorecard, the weak ones killed (`crafts/idea-gate.md`).
+14. **A feed has its own door and its own voice** (tall films, `crafts/feed.md`): first look at what works now on this subject and what does not (`study.json`), the thing we offer is named within two seconds, a title stays on screen, the voice says about three words a second without holes.
 
-Idea, length, voice and score bend only when the user asked, in their own words (`asked` in `direction.json`). **Many films in one request is where rules are forgotten**: every one passes the laws and the gate, or you make fewer and say so.
+Idea, length, voice, score, pace and study bend only when the user asked, in their own words (`asked` in `direction.json`). **Many films in one request is where rules are forgotten**: every one passes the laws and the gate, or you make fewer and say so.
 
 ## Rules that protect the user
 - **Nothing invented.** No made-up numbers, customers, quotes, features or results. An unproven claim becomes a question or leaves the script.
