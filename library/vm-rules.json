@@ -30,14 +30,14 @@
   "genes": {
     "opening": {
       "result-first": "the finished thing is there on the first frame",
-      "claim-sounds-wrong": "a statement that seems a mistake, over the picture that proves it",
+      "claim-sounds-wrong": "a statement that seems a mistake",
       "impossible-picture": "something the eye cannot explain",
       "mid-action": "a movement already half done",
       "question-asked": "a question, said or written, about what is in the picture",
       "number-promised": "how many things are coming",
       "wall-of-results": "many finished things at once",
       "mistake-shown": "something going wrong",
-      "direct-address": "a person looks at you and speaks to you",
+      "direct-address": "a person looks at you and speaks to you, and the sentence is none of the others",
       "before-state": "the poor, dirty or empty version first",
       "text-alone": "only words",
       "strange-sound": "a sound you must find the source of"
@@ -54,7 +54,10 @@
       "story-turn": "something happens to somebody, and turns",
       "evidence-page": "a claim, then the proof laid out for you to check",
       "hidden-detail": "something was in the picture all along",
-      "day-followed": "a stretch of time with somebody"
+      "day-followed": "a stretch of time with somebody",
+      "tour": "room after room, place after place",
+      "performance": "a skill, a dance, an act done so well that you watch it for itself",
+      "opinion-told": "one person says what they think, with nothing to check"
     },
     "pace": {
       "one-shot": "no cut",
@@ -67,17 +70,17 @@
     },
     "letters": {
       "none": "nothing written",
-      "title-first-frame": "a title that is there at once and stays",
+      "title-first-frame": "a title that is there at once",
       "big-capitals": "few huge words",
       "around-the-body": "words broken around the person or the thing",
       "handwritten": "writing by hand",
-      "words-spoken": "the voice written word by word",
+      "words-spoken": "the voice, or the song, written word by word",
       "labels-on-things": "names or numbers attached to objects",
       "counter": "a number, bar or list that advances",
       "chat-bubbles": "messages or a prompt being typed"
     },
     "sound": {
-      "voice-first-second": "somebody speaks at once",
+      "voice-first-second": "somebody speaks at once, at a normal speed",
       "voice-fast": "more than 3.3 words a second",
       "voice-calm": "less than 2.6 words a second",
       "music-led": "music carries it, no voice or little",
@@ -98,7 +101,8 @@
       "screen-recording": "a computer or a phone",
       "drawn": "graphics or animation",
       "tracking": "it follows",
-      "drone": "from the air"
+      "drone": "from the air",
+      "found-footage": "pictures filmed by others: films, archive, clips"
     },
     "ending": {
       "reveal": "the last seconds hold the best thing",
@@ -106,6 +110,7 @@
       "ask-comment": "write a word",
       "ask-send": "send it to somebody",
       "ask-save": "keep it for later",
+      "ask-follow": "follow the page",
       "joke": "a laugh",
       "open-question": "it leaves you with a question",
       "offer": "what to buy, book or visit",
@@ -125,7 +130,7 @@
   },
   "limits": {
     "posts": 8, "beats_min": 3, "beats_max": 10, "packets_a_day": 6, "account_days": 30,
-    "hit": 3, "miss": 0.8, "small": 10000,
+    "hit": 3, "miss": 0.8, "small": 10000, "few": 2000, "miss_age": 7,
     "keep_hits": 48, "keep_misses": 24, "a_cell": 3, "bytes": 49152, "half_life": 45, "too_old": 120, "classics": 4
   }
 }

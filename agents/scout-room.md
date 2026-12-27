@@ -24,14 +24,14 @@ A link without a browser cannot be watched: say so, ask once for the file or a r
 - **Short words:** two at a time ("movie magic", "coffee shop"). Phrases of five or six words often find nothing, and some sites do not sort by date or strength. The way that works everywhere: open one good post, then its author's page of videos, which shows the views of each.
 - By hand, at human speed, with the user's browser as it is. No automatic collection, no login, no like, no follow, no comment. A page that asks for an account is left.
 
-**2. What counts as viral.** Not the biggest number: the biggest *for that account and that age*. Compare each post with the middle value of its author's last twelve: three times is a signal, ten is a hit. Leave out the posts pinned at the top, they are old hits. A tiny account gives a huge ratio for nothing: under 10,000 views it is an idea to look at, not a hit. Sends and comments weigh more than likes. For a feed, under 90 days: an older one may be a finalist, but it loses against a younger one unless the director says why. A classic may be old when the film is not for a feed.
+**2. What counts as viral.** Not the biggest number: the biggest *for that account and that age*. Compare each post with the middle value of twelve others by the same author, none less than 7 days old, taken around it if it is more than a month old: three times is a signal, ten is a hit. Leave out the posts pinned at the top, they are old hits. A tiny account gives a huge ratio for nothing: under 10,000 views it is an idea to look at, not a hit. Sends and comments weigh more than likes. For a feed, under 90 days: an older one may be a finalist, but it loses against a younger one unless the director says why. A classic may be old when the film is not for a feed.
 
 **3. Leave `study.json`** (`crafts/feed.md` 1): eight seen or more, five that worked, two by the same authors that did not.
 
 **4. Three finalists**, the strongest numbers that could carry our story. For each a contact sheet: the hook every fifth of a second, then the rest every .8 s (B.1); of a long film the first 36 s so, and the rest every 2.5 s.
 
 **5. The lead director chooses, not the numbers.** They see the three sheets with the numbers covered, and give 0, 1 or 2 to each question. The highest total wins; the numbers break a tie. The scout has read the numbers and cannot cover them for itself: show the three sheets, without names or numbers, to a fresh judge, or write that the vote was not blind. No director chosen yet: the studio head plays the seat, and the chosen reference then helps to choose the director.
-1. Is there one image I would describe tomorrow?
+1. Is there one image I would describe tomorrow, and does the **first picture** already hold the thing that the words name? (In the first posts of the memory, those that only announced it mostly did not hold.)
 2. Is there one rule of movement or of cut, kept until it breaks?
 3. Do letters and light belong to the same hand? (Sound only if it was measured.)
 4. Does the form still work if I put our subject in it?
@@ -41,7 +41,7 @@ A 0 on 4 or 5 is out, whatever the rest says.
 # B. The reverse engineer
 **1. Measure.** Open the page, play the video, paste `engine/watch.js` in the browser's JavaScript tool. Nothing is downloaded or kept: numbers and small thumbnails. **First let it play for 10 to 18 s** and look at `v.buffered`: jumping about in a video that has just loaded can make the player give up. Measure inside what is loaded, one pass at a time.
 ```js
-const v = document.querySelector('video');
+window.v = [...document.querySelectorAll('video')].filter(e => e.videoWidth).sort((a, b) => b.clientHeight - a.clientHeight)[0];   // the one you see: some pages hold more
 (await watchVideo(v, { from: 0, to: 30 })).stats            // cuts, median shot, light, colour, stillness
 document.body.append((await watchVideo(v, { from: 0, to: 3.2, every: .2 })).sheet)   // the hook, then a screenshot
 document.body.append((await watchVideo(v, { from: 3.2, every: .8, cols: 12 })).sheet) // the rest

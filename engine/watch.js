@@ -1,10 +1,10 @@
 // Reverse-engineer an edit: cuts, shot lengths, light, colour, stillness, tempo, plus a contact sheet.
 // 1) On your own files: studio `measure` command.
-// 2) On a web page that shows a <video>: paste this whole file into the browser's JavaScript tool, then run
-//      const r = await watchVideo(document.querySelector('video'), { from: 0, to: 40 }); r.stats
+// 2) On a web page that shows a <video>: paste this whole file into the browser's JavaScript tool, then run (v is the video you see: agents/scout-room.md, B.1)
+//      const r = await watchVideo(v, { from: 0, to: 40 }); r.stats
 //    and show r.sheet (a canvas) on the page to take a screenshot of it. Keep each call under about 40 s of video.
 //    The hook, a frame every fifth of a second: { from: 0, to: 3.2, every: .2 }.
-// 3) Its sounds: click once on the page, then  await listenVideo(document.querySelector('video'), { from: 0, to: 30 })  plays it once and returns hits, silences and tempo.
+// 3) Its sounds: click once on the page, then  await listenVideo(v, { from: 0, to: 30 })  plays it once and returns hits, silences and tempo.
 // It stores measurements and small thumbnails for study. It does not download the video.
 /** One pass at a time on one video: two of them move the same playhead and spoil each other */
 var alone = async (v, f) => { if (!v) throw Error('No <video> on this page: did the player stop? Reload, play 10 to 18 s, then measure inside v.buffered'); if (v._pass) throw Error('another pass is running on this video: wait for it'); v._pass = 1; try { return await f(); } finally { v._pass = 0; } };
