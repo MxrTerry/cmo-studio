@@ -234,7 +234,7 @@ The authors of the 160-film study interpret these trends as tighter control of a
 
 | Format | Length | ASL | First cut or change by | Longest hold |
 |---|---|---|---|---|
-| TikTok / Reels / Shorts hook-led | 9 to 20 s | 0.8 to 1.8 s | 1.0 s | 2.5 s on the proof |
+| TikTok / Reels / Shorts | 30 to 60 s | 1.2 to 3 s, by the lead director | 1.0 s | the payoff: 3 to 6 s |
 | X launch video | 25 to 60 s | 1.8 to 3.5 s | 1.5 s | 4 s on the demo |
 | LinkedIn B2B | 30 to 75 s | 2.5 to 4 s | 2 s | 6 s talking head |
 | Brand film | 60 to 120 s | 3 to 6 s | 3 s | 12 s, once |

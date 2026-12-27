@@ -6,6 +6,7 @@ import { renderWorld } from './world.js';
 import { openClip } from './footage.js';
 import { applyFx, clock, isMask } from './fx.js';
 import { applyMasks } from './masks.js';
+import powers from './powers.js';
 import { toWords, cutList, timeline, borrowCamera, followFocus, placeScore } from './edit.js';
 
 // ---------- math, easing, keyframes ----------
@@ -18,12 +19,20 @@ export const noise = (t, seed = 0) => { const h = n => { const x = Math.sin(n * 
 const bez = (x1, y1, x2, y2) => t => { if (t <= 0) return 0; if (t >= 1) return 1; let a = 0, b = 1, s = t; for (let i = 0; i < 24; i++) { const x = 3 * s * (1 - s) * (1 - s) * x1 + 3 * s * s * (1 - s) * x2 + s * s * s; if (x < t) a = s; else b = s; s = (a + b) / 2; } return 3 * s * (1 - s) * (1 - s) * y1 + 3 * s * s * (1 - s) * y2 + s * s * s; };
 export const ease = {
   linear: t => t, in: t => t * t * t, out: t => 1 - (1 - t) ** 3, inOut: t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2,
-  sine: t => .5 - Math.cos(Math.PI * t) / 2, outQuart: t => 1 - (1 - t) ** 4, outExpo: t => t >= 1 ? 1 : 1 - 2 ** (-10 * t), inExpo: t => t <= 0 ? 0 : 2 ** (10 * t - 10),
+  sine: t => .5 - Math.cos(Math.PI * t) / 2, outQuart: t => 1 - (1 - t) ** 4, outQuint: t => 1 - (1 - t) ** 5, inQuart: t => t ** 4, outExpo: t => t >= 1 ? 1 : 1 - 2 ** (-10 * t), inExpo: t => t <= 0 ? 0 : 2 ** (10 * t - 10),
   inOutExpo: t => t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 2 ** (20 * t - 10) / 2 : (2 - 2 ** (-20 * t + 10)) / 2,
   back: t => 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2, spring: t => t >= 1 ? 1 : 1 - Math.exp(-6 * t) * Math.cos(9 * t),
-  apple: bez(.28, .11, .32, 1), swift: bez(.4, 0, .1, 1), ramp: bez(.85, 0, .15, 1), hold: t => t >= 1 ? 1 : 0,
+  apple: bez(.28, .11, .32, 1), swift: bez(.4, 0, .1, 1), ramp: bez(.85, 0, .15, 1), glide: bez(.65, 0, .35, 1), settle: bez(.16, 1, .3, 1), launch: bez(.7, 0, .84, 0), slam: bez(.83, 0, .17, 1), hold: t => t >= 1 ? 1 : 0,
 };
-const E = e => typeof e === 'function' ? e : ease[e] || ease.inOut;
+/** A real spring. It goes past by 1.7% at .3 (glass), 3.8% at .4 (a card), 6.8% at .5 (a button), 15% at .7 (rubber); none under .2. It is at rest at the end of the move */
+export const spring = (bounce = .3) => { const z = Math.max(.25, 1 - clamp(bounce) * .7), w = 5.6 / z, d = w * Math.sqrt(Math.max(1e-6, 1 - z * z)); const f = z > .995 ? t => 1 - Math.exp(-w * t) * (1 + w * t) : t => 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t)), left = 1 - f(1); return t => t <= 0 ? 0 : t >= 1 ? 1 : f(t) + left * t ** 5; };
+/** A small move the other way before the big one: amount .06 = 6% of the travel, over the first `part` of the time */
+export const windup = (amount = .06, part = .22, then = 'outExpo') => t => t <= 0 ? 0 : t < part ? -amount * Math.sin(Math.PI / 2 * t / part) : lerp(-amount, 1, E(then)((t - part) / (1 - part)));
+const strange = new Set(), E = e => { if (typeof e === 'function') return e; if (e && !ease[e] && !strange.has(e)) { strange.add(e); throw new Error(`no curve called "${e}": use ${Object.keys(ease).join(', ')}`); } return ease[e] || ease.inOut; };
+/** The same movement, later: what is attached follows the body. x: lag(bodyX, .08) */
+export const lag = (v, by = .08) => (t, u) => val(v, t - by, u);
+/** A drawn path as movement: const p = along('M0 0 C200 -300 600 -300 800 0', { at, dur, ease }); layer: { x: p.x, y: p.y, rz: p.turn } */
+export const along = (d, { at = 0, dur = 1, ease: e = 'swift', x = 0, y = 0 } = {}) => { const q = document.createElementNS('http://www.w3.org/2000/svg', 'path'); q.setAttribute('d', d); const L = q.getTotalLength(), P = t => clamp(E(e)(clamp((t - at) / dur))) * L; return { x: t => x + q.getPointAtLength(P(t)).x, y: t => y + q.getPointAtLength(P(t)).y, turn: t => { const l = P(t), a = q.getPointAtLength(Math.max(0, l - 2)), b = q.getPointAtLength(Math.min(L, l + 2)); return Math.atan2(b.y - a.y, b.x - a.x) / R; }, _span: [at, at + dur] }; };
 /** keyframes: [[time, value, easeIntoThisKey], ...] */
 export function k(keys, t) {
   if (t <= keys[0][0]) return keys[0][1];
@@ -62,8 +71,10 @@ in vec2 a; uniform mat4 M; uniform vec2 size; uniform float pad; out vec2 p;
 void main(){ p = a*(size*.5+pad); gl_Position = M*vec4(p,0.,1.); }`;
 const FS = `#version 300 es
 precision highp float; in vec2 p; out vec4 o;
-uniform vec2 size,texPx; uniform sampler2D T; uniform int kind; uniform vec4 col,uv,clip; uniform float op,blur,rad,tintA,soft,stroke,zc; uniform vec3 tint;
+uniform vec2 size,texPx; uniform sampler2D T; uniform int kind; uniform vec4 col,uv,clip; uniform float op,blur,rad,tintA,soft,stroke,zc; uniform vec3 tint; uniform sampler2D K; uniform vec4 mt;
 float sd(vec2 q,vec2 b,float r){ vec2 d=abs(q)-b+r; return length(max(d,0.))+min(max(d.x,d.y),0.)-r; }
+float hn(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hn(i),hn(i+vec2(1.,0.)),f.x),mix(hn(i+vec2(0.,1.)),hn(i+1.),f.x),f.y); }
 vec4 tx(vec2 q){ vec2 u=q/size+.5; u=u*uv.zw+uv.xy; return texture(T,u); }
 void main(){
   vec2 b=size*.5; float aa=max(fwidth(p.x),fwidth(p.y)); vec4 c;
@@ -76,6 +87,7 @@ void main(){
   vec2 q=p/size+.5; vec2 e=vec2(aa)/size;
   if(clip.x>0.) c*=smoothstep(clip.x-e.x,clip.x+e.x,q.x); if(clip.y>0.) c*=smoothstep(clip.y-e.y,clip.y+e.y,q.y);
   if(clip.z<1.) c*=1.-smoothstep(clip.z-e.x,clip.z+e.x,q.x); if(clip.w<1.) c*=1.-smoothstep(clip.w-e.y,clip.w+e.y,q.y);
+  if(mt.x>0.){ vec2 g=q*size/max(mt.z,1.)+mt.w*vec2(3.7,9.1), j=vec2(0.); float am=2.; for(int i=0;i<4;i++){ j+=am*(vec2(vn(g),vn(g+41.7))-.5); g=g*2.3+11.3; am*=.52; } float k=texture(K,q+j*mt.y/size).a; c*=mt.x>1.?smoothstep(mt.x-1.5-max(fwidth(k),.02),mt.x-1.5+max(fwidth(k),.02),k):k; }
   c.rgb=mix(c.rgb,tint*c.a,tintA); o=c*op; }`;
 const VQ = `#version 300 es
 in vec2 a; out vec2 v; void main(){ v=vec2(a.x*.5+.5,.5-a.y*.5); gl_Position=vec4(a,0.,1.); }`;
@@ -195,6 +207,8 @@ export class Stage {
   rect(o) { return { kind: 'rect', w: 100, h: 100, color: '#111', radius: 0, ...o }; }
   /** Canvas-drawn layer. fn(ctx, {t,u,w,h}) in world units. static:true draws once. */
   draw(w, h, fn, o = {}) { return { kind: 'draw', w, h, fn, ...o }; }
+  /** A line that draws itself. d = SVG path data from the top left of a w x h layer. head = radius of the dot that leads, undo = second at which it is wiped from its start */
+  path(d, { w, h, at = 0, dur = .8, ease: e = 'glide', width = 6, color = '#111', cap = 'round', head = 0, undo, undoDur = .4, ...o } = {}) { const n = document.createElementNS('http://www.w3.org/2000/svg', 'path'); n.setAttribute('d', d); const L = n.getTotalLength(), P = new Path2D(d); return this.draw(w || this.W, h || this.H, (c, { t }) => { const p = E(e)(clamp((t - at) / dur)), q = undo == null ? 0 : E('in')(clamp((t - undo) / undoDur)); if (p <= 0 || q >= 1) return; c.strokeStyle = c.fillStyle = color; c.lineWidth = width; c.lineCap = cap; c.lineJoin = 'round'; c.setLineDash([L * Math.max(0, p - q), L * 2]); c.lineDashOffset = -L * q; c.stroke(P); if (head && p < 1) { const k = n.getPointAtLength(L * p); c.setLineDash([]); c.beginPath(); c.arc(k.x, k.y, head, 0, 7); c.fill(); } }, o); }
   /** Photo/screenshot already loaded with S.load(). look: 'mono' | 'duo:#dark,#light' | 'halftone:#dark,#light' | 'print' */
   image(img, o = {}) { if (!img || !img.width) throw Error('image(): pass the result of await S.load(url)'); const w = o.w || 800, h = o.h || w * img.height / img.width; return { kind: 'image', img, w, h, radius: 0, focus: [.5, .5], ...o }; }
   /** Real footage: const c = await S.footage('assets/x.mp4'); S.clip(c, {from, speed | time:[[t,sourceSecond],..], w, h, focus:[x,y], pan:[[t,[x,y,zoom]],..], radius, loop}). Fills the frame unless w and h are given */
@@ -281,7 +295,7 @@ export class Stage {
   }
   quad(V, L, w, h, m, o) {
     const gl = this.gl, blur = o.blur || 0, pad = (o.rad >= 0 ? blur + (o.soft || 0) : 0) + 1;
-    this.use(this.P.layer, { M: new Float32Array(m.m), size: [w, h], pad, T: 0, zc: o.zc || 0, kind: o.kind ?? (o.tex ? 1 : 0), col: o.col || [0, 0, 0, 1], uv: o.uv || [0, 0, 1, 1], clip: o.clip || [0, 0, 1, 1], texPx: o.tex ? [o.tex.w, o.tex.h] : [1, 1], op: o.op, blur, rad: o.rad ?? -1, tint: o.tint || [0, 0, 0], tintA: o.tintA || 0, soft: o.soft || 0, stroke: o.stroke || 0 });
+    this.use(this.P.layer, { M: new Float32Array(m.m), size: [w, h], pad, T: 0, zc: o.zc || 0, kind: o.kind ?? (o.tex ? 1 : 0), col: o.col || [0, 0, 0, 1], uv: o.uv || [0, 0, 1, 1], clip: o.clip || [0, 0, 1, 1], texPx: o.tex ? [o.tex.w, o.tex.h] : [1, 1], op: o.op, blur, rad: o.rad ?? -1, tint: o.tint || [0, 0, 0], tintA: o.tintA || 0, soft: o.soft || 0, stroke: o.stroke || 0, K: 3, mt: o.matte ? o.matte.mt : [0, 0, 0, 0] }); if (o.matte) this.tex(3, o.matte.t.t);
     if (o.tex) this.tex(0, o.tex.t); const b = o.blend; if (b === 'add') gl.blendFunc(gl.ONE, gl.ONE); else if (b === 'screen') gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); else if (b === 'multiply') gl.blendFunc(gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA); else gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
@@ -298,28 +312,32 @@ export class Stage {
     const wipe = L.wipe ? val(L.wipe, lt, u, 1) : 1, clip = wipe < 1 ? L.wipeDir === 'up' ? [0, 1 - wipe, 1, 1] : L.wipeDir === 'down' ? [0, 0, 1, wipe] : L.wipeDir === 'left' ? [1 - wipe, 0, 1, 1] : [0, 0, wipe, 1] : null;
     if (L.shadow) { const sh = L.shadow === true ? {} : L.shadow, f = sh.size || Math.min(w, h) * .12, m2 = this.matrix(V, { p: [x, y + (sh.y ?? f * .55) * sc, z - .1], ...Stage.axes(rx, ry, rz, sc) }); this.quad(V, L, w, h, m2, { col: [...hex(sh.color || '#000'), 1], op: o * (sh.o ?? .28) * (clip ? wipe : 1), rad: rad + f * .4, soft: f }); }
     const q = { op: o, blur, rad, clip, blend: L.blend, tint: L.tint && hex(L.tint), tintA: val(L.tintA, lt, u, L.tint ? 1 : 0) };
+    if (L.matte && (L.kind === 'image' || L.kind === 'clip')) q.matte = this.matteOf(L, lt, u, first, s);
     if (L.kind === 'rect') { const c = L.colorFn ? L.colorFn(lt, u) : L.color; return this.quad(V, L, w * val(L.sx, lt, u, 1), h * val(L.sy, lt, u, 1), M, { ...q, col: [...hex(c), 1], stroke: L.stroke || 0, soft: L.soft || 0 }); }
     if (L.kind === 'feedback') { if (!this.prev) return; const zz = val(L.zoom, lt, u, 1); return this.quad(V, L, w, h, M, { ...q, tex: this.prev, uv: [.5 - .5 / zz, .5 + .5 / zz, 1 / zz, -1 / zz] }); }
     const d = this.dens(L, L._shot || s);
     if (L.kind === 'world') { const src = L.of || L; if (!L.of && (!L._w || (!L.static && first))) { renderWorld(this, L, lt, u, val, L.dur || s.dur); this.live.add(L); } if (!src._w) return; const zz = val(L.zoom, lt, u, 1); return this.quad(V, L, w, h, M, { ...q, rad: L.radius ? rad : -1, kind: 2, zc: val(L.near, lt, u, 0), tex: src._w, uv: [.5 - .5 / zz, .5 + .5 / zz, 1 / zz, -1 / zz] }); }
     if (L.kind === 'image') { if (!L._t) { L._t = this.upload(this.imageTex(L, d)); this.live.add(L); } const kb = L.pan ? k(L.pan, lt) : null, zz = kb ? kb[2] : 1, room = 1 - 1 / zz; if (!L.radius) q.rad = 0; return this.quad(V, L, w, h, M, { ...q, tex: L._t, uv: kb ? [room * (.5 + kb[0]), room * (.5 + kb[1]), 1 / zz, 1 / zz] : [0, 0, 1, 1] }); }
     if (L.kind === 'clip') { if (!L._t) return; const c = L.clip, kb = L.pan ? k(L.pan, lt) : [0, 0, 1], bx = (L.crop && c.box) || [0, 0, 1, 1], Bw = bx[2] - bx[0], Bh = bx[3] - bx[1], a = Math.max(w / (c.width * Bw), h / (c.height * Bh)) * kb[2], su = w / (c.width * a), sv = h / (c.height * a); if (!L.radius) q.rad = 0; const fo = typeof L.focus === 'function' ? L.focus(lt, u) : Array.isArray(L.focus[0]) ? k(L.focus, lt) : L.focus, put = (f, z, i) => clamp(f - z / 2, bx[i], bx[i + 2] - z); return this.quad(V, L, w, h, M, { ...q, tex: L._t, uv: [L.aim ? put(fo[0], su, 0) : bx[0] + (Bw - su) * clamp(fo[0] + kb[0]), L.aim ? put(fo[1], sv, 1) : bx[1] + (Bh - sv) * clamp(fo[1] + kb[1]), su, sv] }); }
-    if (L.kind === 'draw') { if (!L._t || (!L.static && first)) { const pad = L.pad || 0; const c = this.raster(w, h, Math.min(d, L.static ? 99 : this.px * 1.5), X => L.fn(X, { t: lt, u, w, h, dur: s.dur }), pad); L._t = this.upload(c, L._t); this.live.add(L); } return this.quad(V, L, w + (L.pad || 0) * 2, h + (L.pad || 0) * 2, M, { ...q, rad: L.radius ? rad : -1, tex: L._t }); }
+    if (L.kind === 'draw' && L.gpu) { if (!L._w || first || (L.busy && L.busy(lt))) L.gpu(this, L, { t: lt, u, d }); return L._w && this.quad(V, L, w * val(L.sx, lt, u, 1), h * val(L.sy, lt, u, 1), M, { ...q, rad: L.radius ? rad : -1, tex: L._w }); }
+    if (L.kind === 'draw') { if (!L._t || (!L.static && first)) { const pad = L.pad || 0; const c = this.raster(w, h, Math.min(d, L.static ? 99 : this.px * 1.5), X => L.fn(X, { t: lt, u, w, h, dur: s.dur }), pad); L._t = this.upload(c, L._t); this.live.add(L); } return this.quad(V, L, (w + (L.pad || 0) * 2) * val(L.sx, lt, u, 1), (h + (L.pad || 0) * 2) * val(L.sy, lt, u, 1), M, { ...q, rad: L.radius ? rad : -1, tex: L._t }); }
     throw Error('Unknown layer kind ' + L.kind);
   }
+  /** A drawn shape as a mask on a picture: matte: (ctx, {t,w,h}) => {}. edge: { rough, size, boil, cut } makes its border alive */
+  matteOf(L, lt, u, first, s) { if (!L._m || (!L.matteStill && first)) { const c = this.raster(L.w, L.h, this.px * (L.matteRes || .6), x => { x.fillStyle = x.strokeStyle = '#fff'; L.matte(x, { t: lt, u, w: L.w, h: L.h, dur: s.dur }); }); L._m = this.upload(c, L._m); this.live.add(L); } const e = L.edge; return { t: L._m, mt: e ? [1.5 + (e.cut ?? .5), e.rough ?? 6, e.size ?? 60, Math.floor(lt * (e.boil ?? 8)) * 1.7] : [1, 0, 1, 0] }; }
   textLayer(V, s, L, t, T, blurOf) {
     const st = L.st, sz = st.size, ex = st.exit, d = this.dens(L, L._shot || s), sc = T.sc;
     const A = Stage.axes(T.rx, T.ry, T.rz, sc);
     for (const u of L.units) {
       const t0 = st.at + u.ord * st.stagger, p0 = clamp((t - t0) / st.dur); if (t < t0 && st.enter !== 'none') continue; const p = E(st.ease)(p0); let dx = 0, dy = 0, dz = 0, us = 1, op = 1, bl = 0, rx = 0, clip = null, alt = -1, en = st.enter;
-      const fx = (n, q, dir) => { const i = 1 - q; if (n === 'rise') { dy += i * sz * .55 * dir; op *= clamp(q * 1.8); } else if (n === 'mask') { dy += i * sz * 1.05 * dir; clip = [0, 0, 1, 1]; clip.cut = dir > 0 ? 1 : -1; clip.k = i; } else if (n === 'blur') { bl += i * sz * .16; op *= q; us *= lerp(1.06, 1, q); } else if (n === 'fade') op *= q; else if (n === 'scale') { us *= lerp(.4, 1, q); op *= clamp(q * 2.5); } else if (n === 'slam') { us *= lerp(2.6, 1, q); op *= clamp(q * 3); bl += i * sz * .05; } else if (n === 'flip') { rx += i * -92; op *= clamp(q * 3); } else if (n === 'depth') { dz += i * -900; op *= q; } else if (n === 'type') op *= q > 0 ? 1 : 0; else if (n === 'decode') { if (q < 1) alt = Math.floor(t * 18 + u.x) & 3; op *= clamp(q * 6); } else if (n === 'left') { dx += -i * sz * 1.4 * dir; op *= clamp(q * 2); } else if (n !== 'none') throw Error('Unknown text animation: ' + n); };
+      let ry = 0, rz = 0; const pose = (m, i) => { dx += (m.x || 0) * sz * i; dy += (m.y || 0) * sz * i; dz += (m.z || 0) * i; rx += (m.rx || 0) * i; ry += (m.ry || 0) * i; rz += (m.rz || 0) * i; us *= Math.max(.001, lerp(1, m.s ?? 1, i)); bl += Math.max(0, (m.blur || 0) * sz * i); }; const fx = (n, q, dir) => { const i = 1 - q; if (typeof n === 'function') n = n(u.ord, L.n, u.s); if (n && typeof n === 'object') { pose(n, i); op *= n.o == null ? clamp(q * 2.5) : clamp(lerp(n.o, 1, clamp(q * 1.6))); } else if (n === 'rise') { dy += i * sz * .55 * dir; op *= clamp(q * 1.8); } else if (n === 'mask') { dy += i * sz * 1.05 * dir; clip = [0, 0, 1, 1]; clip.cut = dir > 0 ? 1 : -1; clip.k = i; } else if (n === 'blur') { bl += i * sz * .16; op *= q; us *= lerp(1.06, 1, q); } else if (n === 'fade') op *= q; else if (n === 'scale') { us *= lerp(.4, 1, q); op *= clamp(q * 2.5); } else if (n === 'slam') { us *= lerp(2.6, 1, q); op *= clamp(q * 3); bl += i * sz * .05; } else if (n === 'flip') { rx += i * -92; op *= clamp(q * 3); } else if (n === 'depth') { dz += i * -900; op *= q; } else if (n === 'type') op *= q > 0 ? 1 : 0; else if (n === 'decode') { if (q < 1) alt = Math.floor(t * 18 + u.x) & 3; op *= clamp(q * 6); } else if (n === 'left') { dx += -i * sz * 1.4 * dir; op *= clamp(q * 2); } else if (n !== 'none') throw Error('Unknown text animation: ' + n); };
       fx(en, en === 'decode' || en === 'type' ? p0 : p, 1);
       if (ex) { const e0 = (ex.at ?? s.dur - (ex.dur || .35)) + u.ord * (ex.stagger ?? .015), q = clamp((t - e0) / (ex.dur || .35)); if (q > 0) fx(ex.type || 'rise', 1 - E(ex.ease || 'in')(q), -1); }
-      if (op <= .003) continue; const X = (u.x + dx), Y = (u.y + dy), P = [T.x + A.ax[0] * X + A.ay[0] * Y, T.y + A.ax[1] * X + A.ay[1] * Y, T.z + A.ax[2] * X + A.ay[2] * Y + dz], ax = rx ? Stage.axes(T.rx + rx, T.ry, T.rz, sc * us) : { ax: A.ax.map(v => v * us), ay: A.ay.map(v => v * us) };
+      if (st.live) { const m = st.live(u.ord, t - st.at, L.n, u.s) || {}; pose({ ...m, s: 1 }, 1); if (m.s != null) us *= m.s; if (m.o != null) op *= m.o; } if (op <= .003) continue; const X = (u.x + dx), Y = (u.y + dy), P = [T.x + A.ax[0] * X + A.ay[0] * Y, T.y + A.ax[1] * X + A.ay[1] * Y, T.z + A.ax[2] * X + A.ay[2] * Y + dz], ax = rx || ry || rz ? Stage.axes(T.rx + rx, T.ry + ry, T.rz + rz, sc * us) : { ax: A.ax.map(v => v * us), ay: A.ay.map(v => v * us) };
       const M = this.matrix(V, { p: P, ...ax }); if (M.d < 25) continue; const pad = u.inl ? 0 : sz * .34, w = u.w + pad * 2, h = u.h + pad * 2;
-      const key = u.inl ? 'i' : 'a' + alt; u.tx = u.tx || {}; if (!u.tx[key]) {
+      const heavy = st.grow && !u.inl ? Math.round(clamp(val(st.grow, t - t0, p0), 100, 900) / 25) * 25 : 0, key = u.inl ? 'i' : 'a' + alt + (heavy ? 'w' + heavy : ''); u.tx = u.tx || {}; if (!u.tx[key]) {
         const G = 'ABCDEFGHKLMNPRSTUVXYZabcdefhkmnorstuvxz0123456789#%&/+=<>', q = u.q, str = u.inl ? '' : alt < 0 ? u.s : [...u.s].map((_, i) => G[(u.s.charCodeAt(i) * 7 + i * 13 + alt * 29) % G.length]).join('');
-        u.tx[key] = this.upload(this.raster(u.w, u.h, d, c => { if (u.inl) return u.inl.draw(c, u.w, u.h); c.font = `${q.style} ${q.weight} ${q.size}px "${q.font}", sans-serif`; c.letterSpacing = q.tracking * q.size + 'px'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const m = c.measureText('x'); const by = u.h / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2; if (q.gradient) { const g = c.createLinearGradient(0, 0, q.gradient.v ? 0 : u.w, q.gradient.v ? u.h : 0); (q.gradient.stops || q.gradient).forEach((cc, i, a) => g.addColorStop(i / (a.length - 1), cc)); c.fillStyle = g; } else c.fillStyle = q.color; if (q.outline) { c.strokeStyle = q.color; c.lineWidth = q.outline; c.strokeText(str, 0, by); } else if (alt >= 0) { c.textAlign = 'center'; c.letterSpacing = '0px'; const mw = c.measureText(str).width; const f = Math.min(1, u.w / mw); c.translate(u.w / 2, by); c.scale(f, 1); c.fillText(str, 0, 0); } else c.fillText(str, 0, by); }, pad)); this.live.add(L); }
+        u.tx[key] = this.upload(this.raster(u.w, u.h, d, c => { if (u.inl) return u.inl.draw(c, u.w, u.h); c.font = `${q.style} ${heavy || q.weight} ${q.size}px "${q.font}", sans-serif`; c.letterSpacing = q.tracking * q.size + 'px'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; if (heavy) c.translate((u.w - c.measureText(str).width) / 2, 0); const m = c.measureText('x'); const by = u.h / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2; if (q.gradient) { const g = c.createLinearGradient(0, 0, q.gradient.v ? 0 : u.w, q.gradient.v ? u.h : 0); (q.gradient.stops || q.gradient).forEach((cc, i, a) => g.addColorStop(i / (a.length - 1), cc)); c.fillStyle = g; } else c.fillStyle = q.color; if (q.outline) { c.strokeStyle = q.color; c.lineWidth = q.outline; c.strokeText(str, 0, by); } else if (alt >= 0) { c.textAlign = 'center'; c.letterSpacing = '0px'; const mw = c.measureText(str).width; const f = Math.min(1, u.w / mw); c.translate(u.w / 2, by); c.scale(f, 1); c.fillText(str, 0, 0); } else c.fillText(str, 0, by); }, pad)); this.live.add(L); }
       if (clip) { const e = u.h * .5 + sz * .12; if (clip.cut > 0) { const c = (h / 2 + e - dy) / h; clip = [0, 0, 1, clamp(c, 0, 1)]; } else { const c = (h / 2 - e - dy) / h; clip = [0, clamp(c, 0, 1), 1, 1]; } }
       this.quad(V, L, w, h, M, { tex: u.tx[key], op: op * T.o, blur: bl + blurOf(M.d) / sc, clip, blend: L.blend });
     }
@@ -350,13 +368,13 @@ export class Stage {
       if (s.motionBlur === false) continue; const t = T - s.start, a = t, b = t + sh; if ((s.in && s.in.type !== 'cut' && t < s.in.dur) || T >= s.end) return sub; if (s.view) { const g = q => typeof s.view === 'function' ? s.view(q, q / s.dur) : Array.isArray(s.view[0]) ? k(s.view, q) : s.view, p = g(a), r = g(b); if (p.some((v, i) => Math.abs(v - r[i]) > .0004)) return sub; }
       const V0 = this.view(this.cam(s, a)), V1 = this.view(this.cam(s, b)); const at = (V, L, q, dx, dy, G) => { const lt = q - (L.kind === 'text' ? 0 : L.at || 0), u = q / s.dur, sc = val(L.s, lt, u, 1), ax = Stage.axes(val(L.rx, lt, u), val(L.ry, lt, u), val(L.rz, lt, u), sc); const P = [0, 1, 2].map(i => [val(L.x, lt, u), val(L.y, lt, u), val(L.z, lt, u)][i] + ax.ax[i] * dx + ax.ay[i] * dy); return this.matrix(V, { p: G ? P.map((v, i) => v * G.s + [G.x, G.y, G.z][i]) : P, ax: [1, 0, 0], ay: [0, 1, 0] }); };
       const visit = (L, G) => { if (!L || mv > 40) return; if (L.kind === 'group') { const lt = a - (L.at || 0), l2 = b - (L.at || 0), g = q => ({ x: val(L.x, q, q / s.dur), y: val(L.y, q, q / s.dur), z: val(L.z, q, q / s.dur), s: val(L.s, q, q / s.dur, 1) }), g0 = g(lt), g1 = g(l2); mv = Math.max(mv, (Math.abs(g0.x - g1.x) + Math.abs(g0.y - g1.y) + Math.abs(g0.s - g1.s) * 500 + Math.abs(val(L.rz, lt, 0) - val(L.rz, l2, 0)) * 8) * this.px); L.layers.forEach(c => visit(c, g0)); return; }
-        if (a < (L.kind === 'text' ? L.st.at : L.at || 0) || (L.until != null && a > L.until)) return; if (L.kind === 'text') { const st = L.st, e = st.exit, e0 = e ? (e.at ?? s.dur - (e.dur || .35)) : 1e9; if ((!['fade', 'type', 'none', 'decode'].includes(st.enter) && a < st.at + L.inDur) || (a > e0 && e.type !== 'fade')) { mv = 99; return; } } else if (L.pop && a - (L.at || 0) < (L.pop.dur || .45)) { mv = 99; return; }
+        if (L.busy && a >= (L.at || 0) && L.busy(a - (L.at || 0))) { mv = 99; return; } if (a < (L.kind === 'text' ? L.st.at : L.at || 0) || (L.until != null && a > L.until)) return; if (L.kind === 'text') { const st = L.st, e = st.exit, e0 = e ? (e.at ?? s.dur - (e.dur || .35)) : 1e9; if (st.live || (!['fade', 'type', 'none', 'decode'].includes(st.enter) && a < st.at + L.inDur) || (a > e0 && e.type !== 'fade')) { mv = 99; return; } } else if (L.pop && a - (L.at || 0) < (L.pop.dur || .45)) { mv = 99; return; }
         for (const [x, y] of [[-1, -1], [1, 1], [0, 0]]) { const p = at(V0, L, a, x * L.w / 2, y * L.h / 2, G), q = at(V1, L, b, x * L.w / 2, y * L.h / 2, G); if (p.d > 25 && q.d > 25) mv = Math.max(mv, Math.hypot(p.sx - q.sx, p.sy - q.sy) * this.px); } };
       (s.layers || []).forEach(L => visit(L)); if (mv > 40) return sub; }
     return mv < 1.2 ? 1 : Math.min(sub, Math.max(2, Math.ceil(mv / 2.5)));
   }
   render(T, fps, sub = this.sub) {
-    const gl = this.gl; this.live = this.live || new Set(); const A0 = this.active(T); const sh = (this.film.shutter ?? 180) / 360 / fps, N = this.samples(A0, T, sh, sub); this.bind(this.acc); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    const gl = this.gl; this.live = this.live || new Set(); const A0 = this.active(T); const sh = (this.film.shutter ?? 180) / 360 / fps, N = this.samples(A0, T, sh, sub); this.dt = sh / N; this.bind(this.acc); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     for (let i = 0; i < N; i++) { const t = T + (N > 1 ? i / N * sh : 0), A = A0.filter(s => t < s.tail); this.bind(this.frameF); const mb = hex(this.film.matte || '#000'); gl.clearColor(mb[0], mb[1], mb[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
       const rank = q => (q.overlay ? 1e3 + (q.order ?? q.i) : q.order ?? q.i) + (q.out && q.out.type === 'keep' && t >= q.end ? 1.5 : 0); for (const s of A.sort((a, b) => rank(a) - rank(b))) { this.renderShot(s, clock(s, Math.max(0, t - s.start)), i === 0, t); this.composite(s, t, this.frameF); }
       this.bind(this.acc); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, this.f16 ? 1 / N : 1 / (i + 1)); gl.blendFunc(gl.CONSTANT_ALPHA, this.f16 ? gl.ONE : gl.ONE_MINUS_CONSTANT_ALPHA); this.tex(0, this.frameF.t); this.blit(); gl.disable(gl.BLEND); }
@@ -368,10 +386,11 @@ export class Stage {
   }
   blit() { if (!this.P.copy) this.P.copy = this.prog(VQ, `#version 300 es
 precision highp float; in vec2 v; out vec4 o; uniform sampler2D T; void main(){ o=vec4(texture(T,vec2(v.x,1.-v.y)).rgb,1.); }`); this.use(this.P.copy, { T: 0 }); this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4); }
-  free(L) { const gl = this.gl; if (L._r) { L._r.close(); L._r = null; L._id = null; } if (L._w) { gl.deleteTexture(L._w.t); gl.deleteFramebuffer(L._w.f); L._w = L._t = null; } if (L._t) { gl.deleteTexture(L._t.t); L._t = null; } if (L.units) for (const u of L.units) { for (const q in u.tx || {}) gl.deleteTexture(u.tx[q].t); u.tx = null; } this.live.delete(L); }
+  free(L) { const gl = this.gl; if (L._r) { L._r.close(); L._r = null; L._id = null; } if (L._w) { gl.deleteTexture(L._w.t); gl.deleteFramebuffer(L._w.f); L._w = L._t = null; } if (L._t) { gl.deleteTexture(L._t.t); L._t = null; } if (L._m) { gl.deleteTexture(L._m.t); L._m = null; } if (L.units) for (const u of L.units) { for (const q in u.tx || {}) gl.deleteTexture(u.tx[q].t); u.tx = null; } this.live.delete(L); }
   own() { const walk = (L, s) => { if (!L) return; L._s = L._s && L._s.tail > s.tail ? L._s : s; if (Array.isArray(L.layers)) L.layers.forEach(c => walk(c, s)); }; for (const s of this.film.shots) (s.layers || []).forEach(L => walk(L, s)); }
   /** projected bounds of a text layer (px, 1080-class) for lint */
   bounds(s, L, t) { const V = this.view(this.cam(s, t)), u = t / s.dur, sc = val(L.s, t, u, 1), M = this.matrix(V, { p: [val(L.x, t, u), val(L.y, t, u), val(L.z, t, u)], ...Stage.axes(0, 0, 0, sc) }); return { x: M.sx + this.W / 2, y: M.sy + this.H / 2, w: L.w * M.sc * sc, h: L.h * M.sc * sc, k: M.sc * sc }; }
 }
+powers(Stage, { val, E, clamp, lerp, rng, hex, spring });
 const PROPS = ['x', 'y', 'z', 'rx', 'ry', 'rz', 's', 'o', 'blur', 'blend', 'until', 'order', 'density', 'role'];
 function pickProps(o) { const r = {}; for (const p of PROPS) if (o[p] !== undefined) r[p] = o[p]; return r; }

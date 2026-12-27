@@ -10,6 +10,9 @@ Everything in the picture above was cut and coloured with this skill. New films,
 
 - **A crew, not a prompt.** Thirty specialists, each with one decision: camera, light, colour, letters, sound, cut, words. Seven more on call.
 - **Directors who can say no.** A direction board can stop the script. A picture board can veto a single shot. The same gate is applied to every film, and `check` refuses the final file until each department has passed.
+- **Thirteen laws that cannot be switched off.** Thirty seconds or more, a voice, a hook in the first three seconds, a score under the whole film, five beats, one director who is obeyed, movement dictated frame by frame. `laws` measures them on the film itself, and a film that breaks one keeps TRIAL written on every frame.
+- **Weak ideas die on paper.** Before a script exists, a separate room scores six ideas or more against an ordinary video. A zero kills. It throws away the weak ones; it does not forecast views, and no honest tool can.
+- **Nothing moves like a machine.** Letters and objects speed up, brake, settle, rebound. A drawn object has real measures and real perspective, and somebody who has not read the plan has to name it.
 - **Every shot is questioned.** Which distance, which angle, which light, which sound, does it need words at all? What has no reason leaves the film.
 - **No two films alike.** The studio remembers the clips, typefaces, grades and music of every film it has made, and does not use them again.
 - **Nothing invented.** No made-up numbers, customers or quotes. Every file has a line with its licence.
@@ -22,7 +25,9 @@ Everything in the picture above was cut and coloured with this skill. New films,
 | Camera | 278 techniques, chosen clip by clip with a written reason |
 | Colour | 34 grades, applied shot by shot, plus masks for light, shadow and single colours |
 | Effects and transitions | 69 effects, 27 ways to pass from one clip to the next |
-| Letters | 120 free typeface families |
+| Letters | 120 free typeface families, moved letter by letter |
+| Powers | words that follow something in the picture, solid 3D letters, one shape becoming another, grains, shattering, torn mattes, a person seen many times in one room |
+| Directors | eighteen ways of directing, each with its camera, its rhythm and its light |
 | Sound | real recordings from Openverse first, generated sounds only for what is missing |
 | Archive | films and photographs free to use, with their source |
 | Kinds of video | 26: launch, demo, testimonial, tutorial, food, event, short, documentary and more |
@@ -62,7 +67,7 @@ You also need a Claude plan that can use skills. The first time, the skill leads
 ## How a film is made
 
 1. **Agency.** One sentence, who it is for, what is real.
-2. **Direction board.** Three scripts that differ in idea. The board approves one, or none.
+2. **Idea gate, then direction board.** Six ideas judged by somebody who did not invent them. Then three scripts that differ in idea. The board approves one, or none.
 3. **Sound first.** Voice and the arc of the music decide the length of every shot.
 4. **Camera, picture and look.** A reason for every distance, angle, movement and typeface.
 5. **The cut.** Then colour, light, effects and sound on the locked cut.

@@ -15,7 +15,7 @@ AFTER THE FILM the viewer: {one action}. BEFORE IT they believe: {belief}. AFTER
 FILES: brief.md, scripts.md (winner {id}), frames.json.
 
 Work in this order and write each answer down.
-1. VOICE OR SILENCE. Give the best case for no voice at all. Only if it loses, continue.
+1. WHERE THE VOICE STOPS. A film has a voice (law 2) unless the user asked for none. Name the two or three places where the picture says it better, and be silent there.
 2. WHO SPEAKS. Not a "narrator": a person with a reason to say this, to this viewer, now. One sentence: who, to whom, how close, what they want from them, what they are not saying.
 3. CASTING. Propose three voices that differ in more than pitch, at least one woman and one man unless the story fixes it. For each: age heard, distance, texture, accent, energy, why THIS viewer keeps listening, what could go wrong. Recommend one. The director decides, the user confirms by ear.
 4. THE LINE OF FEELING. Draw the film as five to eight states, each caused by the one before (for example: tired, caught out, curious, relieved, proud). No state twice in a row. Mark the turn. Mark the quietest moment: it carries the most important words.

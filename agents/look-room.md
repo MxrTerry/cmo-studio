@@ -23,11 +23,12 @@ Open only for a question: `references/design-and-type.md` sections 5 to 9, `refe
 - **Subtitles** are the voice written out again at the bottom. The studio does not make them, in any kind of film, unless the user asks in their own words. A client opened two finished films and found that strip under every sentence: "unwatchable, not coherent with the film, these are adverts". Nobody had decided it, so nobody had judged it.
 - **Editing text** is part of the picture, like a prop or a light: a number that lands, a date, a word that enters behind a subject, a question on a label, the name. It exists because that shot, in that second, needs it. It adds what the voice does not say, or it hits one word so that it stays. It has the letters of the film, a place inside the composition, a way in and a way out that come from the cut.
 - The test: cover it with a hand. If nothing is lost, it goes. If it could be pasted on another film, it is drawn again. A shot without words is normal: most shots have none.
-- If the user asks for subtitles, they are designed like a title: `captions: { asked, why }` in `look.json`, and the picture board votes on them in every shot. `check` always leaves `out/<slug>.srt` for whoever wants to switch them on: mention it only if asked.- Three roles, three treatments: the **hook** and the **idea** are pictures made of words, large and composed with the shot; **notes** (source, label) are small and still.
+- If the user asks for subtitles, they are designed like a title: `captions: { asked, why }` in `look.json`, and the picture board votes on them in every shot. `check` always leaves `out/<slug>.srt` for whoever wants to switch them on: mention it only if asked.
+- Three roles, three treatments: the **hook** and the **idea** are pictures made of words, large and composed with the shot; **notes** (source, label) are small and still.
 - Words may stand in the empty part of the picture, behind a subject, on the thing they name. Move the place when the picture changes; keep the size of a role constant.
-- White, centred, fading in, with captions below is what everybody's film looks like: `check` refuses the way in of the last film, and any typeface of the last three. When the film visits several worlds, each has the letter of its own posters, its colour, its place and its way in; captions stay in one quiet voice. More than three families then need `allow: { families: why }`.
+- White, centred, fading in, with captions below is what everybody's film looks like: `check` refuses the way in of the last film, and any typeface of the last three. When the film visits several worlds, each has the letter of its own posters, its colour, its place and its way in. More than three families then need `allow: { families: why }`.
 - One way in per role, and not the one the last film used (`letters` in the ledger). Movement comes from the meaning: something that waits appears slowly, something that sells snaps.
-- Designed captions 80 units or more in 16:9; in 9:16 speech captions 64 to 84, notes 60 in 16:9 and 44 in 9:16 at least (`references/design-and-type.md` section 8 has the table: a wide film is seen small in a tall feed). Speech captions keep one place for the whole film; designed words move with the picture. Never over a face, a petal, the thing the shot is about. Give every phrase its own place in the empty part of its picture, and let it leave with the picture.
+- Editing text 80 units or more in 16:9 and in 9:16, notes 60 in 16:9 and 44 in 9:16 at least (`references/design-and-type.md` section 8 has the table: a wide film is seen small in a tall feed). Words move with the picture. Never over a face, a petal, the thing the shot is about. Give every phrase its own place in the empty part of its picture, and let it leave with the picture.
 
 ## Light and colour
 - **Light rule:** the side it comes from and the depth of the blacks, per section. Reject footage that breaks it. Flip a shot only if it has no writing, no known person and no side that matters, and correct `moves` in `cues.json`.
@@ -76,7 +77,7 @@ An interface, a chart or a drawing has the light its author gave it: `none`, wit
 ## `look.json`
 The film reads it: `export const fonts = 'look.json'` loads `type.head` and `type.text`, `sections` hold palettes for letters and graphics; the grades live in `colour.json`. `motion` is the physics of this film: three curves, three durations, one material, used by everything that moves.
 ```json
-{"principle":"","type":{"head":"Family:wght@400","text":"","why":"","roles":{"hook":{"size":180,"place":"","in":"","out":""},"caption":{"size":84,"place":"","in":"","out":""},"note":{"size":60}}},
+{"principle":"","type":{"head":"Family:wght@400","text":"","why":"","roles":{"hook":{"size":180,"place":"","in":"","out":""},"idea":{"size":120,"place":"","in":"","out":""},"note":{"size":60}}},
  "light":{"rule":""},
  "motion":{"material":"paper","enter":"outQuart","move":"inOut","leave":"in","short":0.18,"middle":0.4,"long":0.9},
  "sections":[{"id":"","from":0,"to":14,"palette":["#","#"]}],
@@ -86,7 +87,7 @@ Final test: cover the logo. Could it be one of our earlier films? Could a compet
 
 ## Two pieces of writing never touch
 A client saw it before we did: "FINE DEL MONDO" landing on itself, and a caption squeezed between thirty labels. Every check had looked at one text at a time.
-- **One lane for the captions.** Decide it first and keep it empty for the whole film: no label, title, button or typed line closer than about one line of the caption. A wall of labelled pictures stops above the lane, or loses its last row of labels.
+- **Subtitles that the user asked for have one lane,** empty for the whole film: nothing written closer than about one line.
 - **An entrance that grows needs room.** `slam` starts at 2.6 times the size: with several words or letters, let one settle before the next (`stagger` at least as long as `dur`), or use an entrance that does not grow (`mask`, `blur`, `rise`).
 - **What moves must be looked at while it moves:** during a zoom, a label that is clear at the end may cross the caption on the way.
 - **Two texts, one place:** the first has left before the second arrives.

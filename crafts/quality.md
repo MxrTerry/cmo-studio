@@ -82,6 +82,7 @@ Find each in the way named, then change the frame. S = still, H = sheet, C = sea
 | Perfectly even stagger | P: one `stagger` value | uneven delays: the first quick, one late. `S.rng` keeps it repeatable |
 | Things appear from nothing, for no reason | S before and after | give a cause: a click, a door, an object that crosses |
 | Exit as slow as the entrance | P | exits about half as long |
+| A word that crosses the face, the ear or the hands of the subject while it enters or leaves | C: five frames of every entrance and exit. The engine refuses a face (law 11), the rest is yours | turn it on its own final line, enter from the side where nobody is, or let it stay until the cut |
 | Slow zoom on each shot | P: `zoom` in all shots | lock two shots. Then one move that means something |
 | Constant speed in a crowd of objects | C | speed up toward the end, then half a second of stillness |
 | Nothing alive during a hold | L: dead air | one small living thing: a cursor, a light, steam. Unless the stillness is the event |
@@ -97,6 +98,9 @@ Find each in the way named, then change the frame. S = still, H = sheet, C = sea
 | Cutting after everything has settled | C | cut while things still move, or hold on purpose. Between the two is dead time |
 | Nothing survives the cut | H: cover every other frame | hand something over: same object, place, direction, or the voice |
 | An object jumps at the cut | C: compare its position | within 15% of the width for the eye; within 3% if it is meant to be the same object |
+| The same object is smaller after a cut, on the same ground | C: put the last and the first frame side by side | the camera has moved: pull back in 8 to 12 frames from the old size, **with the ground**, and let the new objects slide in from outside |
+| The subject walks out of a vertical crop in the last frames | H: the last quarter second of every clip, not only its middle | `focus` with keys that follow the face; end the shot while it is whole |
+| Two noses, two hearts: slow motion of a fast gesture | C: two frames in a row | use a calmer second of the clip, or `speed` above .6; below .4 only for what barely moves |
 | Shake with no reason | C | `shake:0`. Keep it for Documentary and for impact |
 
 ### Product
@@ -117,6 +121,7 @@ Find each in the way named, then change the frame. S = still, H = sheet, C = sea
 |---|---|---|
 | Purple to blue, glass cards, a glowing ball | S | colours the brand owns; a light with a direction |
 | Black background "because premium" | H | use the ground the product lives on. Black needs a reason and lamps |
+| A band or a hole of glowing light that stands for an idea | S: ask a stranger what it is; `a loading bar` is the usual answer | put the idea itself there: a word on paper, an object, the thing that changes |
 | Light from nowhere: a halo behind the title in each shot | H | one key light per place, a side that falls into shade, a contact shadow |
 | Accent colour as decoration | H: count the things in accent | one meaning, one object at a time |
 | Four rendering styles in one film | H | one light, one lens, one way of drawing |

@@ -1,11 +1,13 @@
 // Ready-made props: interface pieces, data, layouts. Every function returns a layer or a list of layers.
 // All sizes are world units (1080-class pixels). Style them with the brand's values; defaults are neutral.
 import { clamp, ease, lerp, rng, k } from './core.js';
+import { hear, impact } from './edit.js';
 
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 const font = (o, d = 28) => `${o.weight || 500} ${o.size || d}px "${o.font || 'Inter Tight'}"`;
 
 export default S => {
+  S.hear = src => hear(S.root || '', src, S.log); S.impact = impact; // the sound of a recording for S.talk({ ear }); a gesture that lands on a drum
   const K = {
     rr,
     /** Pointer. path: [[t,x,y],...] eased between points; clicks: [t,...] */

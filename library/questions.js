@@ -17,7 +17,7 @@ cut-sound|cut sound|sound designer|sound.json cut|How is the way in heard?|whoos
 contacts|contacts|sound designer|sound.json events or quiet|What touches, falls, opens, moves, and what does it sound like?|ambience|.4 the ring closes: latch, metal, small|quick
 place|place heard|sound designer|sound.json room, or sieve.place|With eyes shut, where are we? Is the clip's own sound used?|ambience|small shop, fridge hum; its own track is only wind|
 music|music|composer|sieve.music|Does the music enter, hold, thin, stop or hit here, and for which reason in the picture?|continues|thin: the bass leaves, we wait with her|
-motion|motion|motion and effects|sieve.motion|What moves, what does it weigh, what made it move?|smooth ease|the drawer: heavy, starts slowly, pushed by the click|
+motion|motion|motion director|sieve.motion|What moves, what does it weigh, what made it move, and how does it stop?|smooth ease|the drawer: heavy, pushed by the click, starts slowly, hits the end and comes back 6 px|quick
 length|length|rhythm editor|sieve.length|Longer, shorter or equal to the shot before, and what pays for it?|keeps the pace|twice as long: it is the first face|
 loop|question|hook editor|sieve.loop|If somebody leaves here, which open question would have kept them?|curiosity|who gets the other 90 euro? it closes at 24 s|quick
 own|only ours|art director|sieve.own|What in this frame could a competitor not have?|our style|the client's chalk mark on the cloth|

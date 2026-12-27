@@ -1,0 +1,20 @@
+// Law 13: the idea is judged before it is made (crafts/idea-gate.md). It counts what the two rooms wrote in idea.json; it does not judge, and it never forecasts views.
+import { lazy } from './sieve.js';
+
+export const KEYS = ['stop', 'own', 'question', 'turn', 'feel', 'send', 'show', 'make'], FIRST = KEYS.filter(k => k !== 'turn' && k !== 'send');
+export const OPERATORS = ['neighbour', 'absence', 'literal', 'payer', 'viewer', 'backwards', 'rule', 'small', 'weigh', 'costume', 'wrongguess', 'unsaid'];
+const REASONS = [...KEYS, 'total', 'control', 'slop', 'twin', 'guest', 'unproved'], text = (x, n) => String(x || '').trim().length >= n;
+
+export function checkIdea({ film, D, idea, bad, soft }) {
+  if (film.talk) return; const own = String((((D || {}).asked) || {}).idea || '').trim();
+  if (!idea || !Array.isArray(idea.ideas)) { if (own.length >= 12) return soft(`idea: chosen by the user, "${own.slice(0, 80)}", and never put against others`); return bad('law-idea', 'idea.json is missing: at least six ideas, judged by somebody who did not invent them, before the script (crafts/idea-gate.md). Only if the user brought the idea and wants that one, in their words: direction.json asked.idea'); }
+  const I = idea.ideas, E = [], c = I.find(x => x.id === idea.chosen), quick = film.quick === true || idea.quick === true, val = (x, k) => (x.scores || {})[k], sum = x => KEYS.reduce((a, k) => a + (val(x, k) || 0), 0);
+  if (I.length < 6) E.push(`${I.length} ideas: six at least, the first one is everybody's`); const ops = new Set(I.map(x => x.operator)); if (ops.size < 5) E.push(`only ${ops.size} ways of looking for ideas: five at least`); for (const o of ops) if (!OPERATORS.includes(o)) E.push(`"${o}" is not an operator of the guide`);
+  if (I.filter(x => FIRST.every(k => Number.isInteger(val(x, k)))).length < 4) E.push('fewer than four ideas were scored: the others were only a frame for the chosen one');
+  for (const x of I) { const wrong = KEYS.filter(k => val(x, k) != null && ![0, 1, 2].includes(val(x, k))); if (wrong.length) E.push(`${x.id}: ${wrong.join(', ')} must be 0, 1 or 2`); if (x.killed == null) continue; const why = String(x.killed), r = why.split(':')[0].trim(); if (!REASONS.includes(r) || !text(why.slice(r.length + 1), 8)) E.push(`${x.id}: "killed" is a reason of the guide and one sentence`); }
+  if (!c) { if (own.length >= 12) return soft(`idea: no idea passed; the user wants this one all the same, "${own.slice(0, 80)}"`); E.push(idea.chosen == null ? 'no idea passed: look for others with other operators, never lower the threshold' : `the chosen idea "${idea.chosen}" is not in the list`); }
+  else { if (c.killed != null) E.push(`the chosen idea was killed (${c.killed}): a dead idea is not filmed, find another`); const miss = KEYS.filter(k => !Number.isInteger(val(c, k))); if (miss.length) E.push(`the chosen idea has no score for ${miss.join(', ')}`); const zero = KEYS.filter(k => val(c, k) === 0), n = sum(c); if (zero.length) E.push(`${zero.join(', ')}: a zero kills`); if (n < 12 && !text(idea.asked, 12)) E.push(`${n} points of 16: twelve at least`); if (val(c, 'send') !== 2) E.push('nobody wrote a message that makes sense only for this film ("send" must be 2)');
+    const A = idea.against || {}, need = quick && A.of === 2 ? 2 : Math.ceil((A.of || 4) * .75); if (!(A.of >= (quick ? 2 : 4)) || !(A.wins >= need)) E.push(`against an ordinary film: ${A.wins ?? '?'} of ${A.of ?? '?'}, three of four are needed`); if (!text(A.control, 12)) E.push('the ordinary film it was put against is not described');
+    const s = idea.share || {}; if (!text(s.who, 4) || !text(s.to, 3) || !text(s.message, 12)) E.push('share: who sends it, to whom, and the words a reader really wrote'); const v = idea.evidence || {}; if (!text(v.question, 8) || !text(v.closes, 3) || !text(v.prepared, 3)) E.push('evidence: the question it opens, the shot that closes it, the shot that prepares the turn'); if (lazy(String(idea.why || ''), 6)) E.push(`why ${lazy(String(idea.why || ''), 6)}`); }
+  if (E.length) bad('law-idea', E.join('; '));
+}

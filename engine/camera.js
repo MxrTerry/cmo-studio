@@ -5,10 +5,12 @@ const STEP = 2.05, fam = (id, f) => K[id] && K[id].family === f, val = (v, t, u)
 const IN = ['slow-zoom-in', 'crash-zoom', 'dolly-in', 'zoom-into-eye'], OUT = ['slow-zoom-out', 'dolly-out', 'aerial-pullback'], SIDE = ['pan', 'whip-pan', 'truck-shot', 'slider-shot', 'parallax-shot'], UP = ['tilt', 'whip-tilt', 'pedestal', 'crane-up', 'crane-down', 'jib-shot'];
 
 /** What the film itself adds to a flat clip between two moments of the shot: size, sideways and vertical travel in screen units */
+// a sized box (a strip, a half of a split screen, a window) is a thing that moves in the frame, not the camera
+let FRAME = 0; const whole = L => !FRAME || !L.w || !L.h || L.w * L.h > FRAME * .8;
 function travel(s, a, b) {
   let z = 1, x = 0, y = 0; const add = (o, kx, kz) => { if (!o) return; const at = (k, t, d) => { const v = val(o[k], t, t / Math.max(.001, s.end - s.start)); return v == null ? d : v; }; z *= at(kz, b, 1) / (at(kz, a, 1) || 1); x += at('x', b, 0) - at('x', a, 0); y += at('y', b, 0) - at('y', a, 0); };
   let c = s.camera; if (typeof c === 'function') { const f = c, D = s.end - s.start; c = {}; for (const k of ['x', 'y', 'zoom']) c[k] = t => { const o = f(t, t / D) || {}; return typeof o[k] === 'number' ? o[k] : null; }; } add(c, 'x', 'zoom');
-  for (const L of s.layers || []) if (L && (L.kind === 'clip' || L.kind === 'image')) { add(L, 'x', 's'); if (Array.isArray(L.pan) && L.pan.length > 1) { const p = i => { const q = L.pan[i][1]; return Array.isArray(q) ? q : [0, 0, 1]; }, m = p(0), n = p(L.pan.length - 1); z *= (n[2] || 1) / (m[2] || 1); x += (n[0] - m[0]) * 1000; y += (n[1] - m[1]) * 1000; } break; }
+  for (const L of s.layers || []) if (L && (L.kind === 'clip' || L.kind === 'image') && whole(L)) { add(L, 'x', 's'); if (Array.isArray(L.pan) && L.pan.length > 1) { const p = i => { const q = L.pan[i][1]; return Array.isArray(q) ? q : [0, 0, 1]; }, m = p(0), n = p(L.pan.length - 1); z *= (n[2] || 1) / (m[2] || 1); x += (n[0] - m[0]) * 1000; y += (n[1] - m[1]) * 1000; } if (Array.isArray(L.focus) && Array.isArray(L.focus[0]) && L.focus.length > 1) { const m = L.focus[0][1], n = L.focus[L.focus.length - 1][1]; x += (n[0] - m[0]) * 1000; y += (n[1] - m[1]) * 1000; } break; }
   return { z, x, y };
 }
 export const planOf = (P, id) => ((P && P.shots) || []).find(r => r.shot === id) || null;
@@ -18,7 +20,7 @@ export const beatsOf = (r, dur) => r ? [{ at: 0, do: r.move, why: r.why }, ...(r
 /** bad(rule, message) stops the film, soft(message) informs. list comes from shotList, seen gives what the blind viewer wrote */
 export function checkCamera({ film, list, plan, seen, bad, soft, ledger }) {
   const shots = list.filter(s => s.dur >= .25); if (!plan || !Array.isArray(plan.shots)) return bad('camera', 'camera.json is missing: nobody has decided how each clip is filmed (agents/camera-room.md)');
-  const none = shots.filter(s => !planOf(plan, s.id)); if (none.length) bad('camera', `no camera decision for: ${none.map(s => s.id).join(', ')}`);
+  FRAME = Math.max(0, ...film.shots.flatMap(s => (s.layers || []).filter(L => L && L.kind === 'clip' && L.w && L.h).map(L => L.w * L.h))); const none = shots.filter(s => !planOf(plan, s.id)); if (none.length) bad('camera', `no camera decision for: ${none.map(s => s.id).join(', ')}`);
   if (!plan.rule) bad('camera', 'camera.json has no rule: one sentence on how this film is filmed'); const whys = {}, moves = {}; let before = null;
   for (const s of shots) {
     const r = planOf(plan, s.id); if (!r) { before = null; continue; } const E = [], raw = film.shots.find(q => q.id === s.id && !q.overlay) || s, B = beatsOf(r, s.dur), long = s.dur >= 1;

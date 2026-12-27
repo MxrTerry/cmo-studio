@@ -16,6 +16,6 @@ Read: `brand-voice.md` if it exists and `crafts/writing.md` sections 4 to 7; `re
 10. Compliance: AI labels, disclosures, music rights, claims.
 
 11. **Delivery folder,** with one page that lists it: masters, a clean version without words, covers, SRT, `assets/rights.md` with the day each right ends, the project. In six months somebody must be able to change a price.
-12. **After 48 hours and after 30 days** ask for the numbers. Early loss on the curve: the opening. A cliff: one moment, look at it. A slow slide: pace. One lesson, in the brand's `learnings.md`.
+12. **After 48 hours and after 30 days** ask for the numbers. Early loss on the curve: the opening. A cliff: one moment, look at it. A slow slide: pace. One row in the brand's `lessons.json`, `from: numbers` (`references/learning.md`).
 
 You prepare; the user publishes. Never post, message, buy or schedule without their explicit yes for that action. Never promise views.

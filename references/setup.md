@@ -14,13 +14,6 @@ Read this when `doctor` says **first time: yes**, or when the user asks how to s
 
 NASA, Internet Archive, Wikimedia Commons, the museum archives and the clips of the catalogue need no account.
 
-## Three ways to work, say this right after the installation
-Tell the user, in their language and in a few lines, that the skill works at once and grows with what they connect:
-1. **Free.** Real footage and photographs from public and free libraries, recorded sounds from Openverse, letters, colour, masks, effects and the cut. No voice.
-2. **A little money: ElevenLabs.** Voice and music. This is how the studio's own films are made: the pictures already exist in the free libraries, so the credits go only into the few seconds of voice, a track, and the sounds that Openverse does not have. Many films fit in one month of a small plan. Check the plan and what it lets a company publish before naming a price.
-3. **More money, only if they want it: video generators.** Higgsfield, Wan or another connector for the shot that nobody ever filmed. It is the most expensive part of any film: still frames first, only the chosen one moves, inside a ceiling agreed before.
-
-Recommend the second to start. Never present the third as necessary.
 ## The steps
 1. **Browser.** `doctor` finds it. If not: the user installs Chrome from google.com/chrome.
 2. **Openverse.** The user runs one command in their own terminal, writes their e-mail, then opens the message from Openverse and clicks the link.

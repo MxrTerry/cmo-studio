@@ -26,7 +26,7 @@ Each seat looks at every shot alone and votes before reading the others.
 - Votes: `KEEP`, `REDO` (says what to change) or `VETO` (this way of doing it is wrong: another idea, another source). One `VETO` is enough. Two `REDO` count as a veto.
 - "Interesting", "nice" and "on brand" are not reasons. A reason names something visible at a second.
 - Real thing, real picture: people, hands, food, products, places come from a camera (the user's, or a free library with its licence), or from a video model when the shot maker could show why (`agents/shot-maker.md`): it is judged by the same eight seats, and must pass for a sister of its neighbours. A product that cannot be filmed is a true 3D model with materials and light from a room. Code draws graphics, letters, transitions and worlds that admit to being drawn.
-- **Calibration:** one bad shot, freshly made, is hidden among the others. If it gets a `KEEP`, the session is void.
+- **Calibration:** one bad shot is hidden among the others. Make it from a mistake that really got through (`~/.cmo-studio/mistakes`, its row in `lessons.json`): the same fault on another object, in another light, so that it cannot be recognised. No past mistakes: a drawn object with one part facing the wrong way. If it gets a `KEEP`, the session is void: a colder agent starts again, and the lesson gets a sharper `test`.
 
 ## What it leaves
 `picture-board.json`, one row for each shot:

@@ -5,7 +5,7 @@ Read: only the scripts given with neutral ids, the ICP card and the list of fact
 
 ## Who runs it
 Always an agent that wrote none of the scripts. Without subagents: finish the scripts, start the reading again from the ICP card alone, and answer every row of the tables in writing before giving a verdict.
-**Calibration:** hide one known failure among the scripts, freshly written and not quoted in this file (a board that recognises the example has not been tested). If it gets through, the whole session is void: start a new, colder one. When the board itself rewrites the winner, those new lines go to a **second board that did not write them**, with a new hidden failure.
+**Calibration:** hide one known failure among the scripts, freshly written and not quoted in this file and, when `lessons.json` has one for the agency, built on the fault of a script that the user refused (a board that recognises the example has not been tested). If it gets through, the whole session is void: start a new, colder one. When the board itself rewrites the winner, those new lines go to a **second board that did not write them**, with a new hidden failure.
 
 ## Vetoes: one is enough
 Which of them apply depends on the `situation` written on the ICP card (feed, page, room, meeting, lesson, series: table in `agency.md`). With no situation written, all seven. A lesson is not an advert: do not kill it because nobody loses money by second 8.
@@ -20,7 +20,7 @@ Which of them apply depends on the `situation` written on the ICP card (feed, pa
 | **Embarrassing** | The buyer would not forward it to their boss, or a colleague would laugh for the wrong reason |
 
 ## The nine seats
-Lenses built from documented craft, never impersonations: no invented quotes, no names in public. For mixed styles pick the seats from `library/directors.js`.
+Lenses built from documented craft: no invented quotes, no names in public. The **lead director** of the film (`directors.md`) sits here as a tenth reader and answers one question: can I make somebody feel this, and where?
 | Seat | Looks for | Rejects |
 |---|---|---|
 | Suspense | the viewer knows something is at stake before the film explains it | information with no danger |
@@ -38,9 +38,9 @@ Lenses built from documented craft, never impersonations: no invented quotes, no
 2. **The business seat reads last**, only the spoken words, as the person on the ICP card, and writes in one sentence what this film says about their money, time or risk. Cannot? Veto.
 3. **The attack:** the best script is attacked by the three seats that like it most.
 4. **Verdict:** `APPROVED` needs seven YES out of nine, no veto, the business sentence. Otherwise `REWRITE`, with the lines to change, or `KILLED`, with the reason. Three rounds of rewriting at most (the same limit as the audience), then back to the strategist: the idea is wrong, not the words.
-5. Write `direction.json`:
+5. Write `direction.json`. The verdict is on the whole of it: words, director, hook, five beats, news and silence (`crafts/laws.md` has each field). A script that is only words is not approved:
 ```json
-{ "verdict": "APPROVED", "script": "k7", "words": "every spoken word, in order", "business": "the one sentence",
+{ "verdict": "APPROVED", "script": "k7", "words": "every spoken word, in order", "business": "the one sentence", "directors": {}, "hook": {}, "beats": [], "news": [], "silence": [],
   "votes": [ { "seat": "Suspense", "vote": "YES", "at": 0, "why": "", "instead": "" } ], "vetoes": [], "killed": [ { "id": "m2", "why": "" } ] }
 ```
    With no voice, `words` is every word meant to be read on screen, in order, and `voice/score.json` has `"lines": []`: `check` compares `words` with the letters of the film. `quote` compares `words` with `voice/score.json`: change a word after the verdict and it asks for the board again. `voice` refuses to spend credits without it.

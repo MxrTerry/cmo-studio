@@ -100,9 +100,9 @@ Times are targets. The words decide, at the reading speed in `references/design-
 
 | Length | Use | Shape | Product proof |
 |---|---|---|---|
-| **6 to 10 s** | teaser, loop, reply | one picture, one change, name | the change itself |
-| **15 s** | a feature, paid test | hook 3, proof 8, end 3, one breath | one task, entry to result |
-| **20 to 35 s** | strangers in a feed (our default) | hook 3, tension 3, reveal at 20 to 30%, proof 40%, payoff at 70 to 80%, end | one task, with one moment that surprises |
+| **6 to 10 s** | teaser, loop, reply: **only if the user asks** (`asked.length`) | one picture, one change, name | the change itself |
+| **15 s** | a paid test the user asked for | hook 3, proof 8, end 3, one breath | one task, entry to result |
+| **30 to 60 s** | strangers in a feed (our default, `crafts/laws.md`) | hook 3, build, turn, payoff, close at most a fifth | one task, with one moment that surprises |
 | **45 to 75 s** | launch to people who follow | two or three chapters; each opens with a claim and closes with a proof; a change of place between chapters | two to four, tied by one object or one piece of data |
 | **90 s and more** | documentary, keynote opener | Documentary profile | evidence, slowly |
 

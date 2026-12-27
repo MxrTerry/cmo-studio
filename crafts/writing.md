@@ -58,7 +58,7 @@ Copy habits, not catchphrases: a tic used in every post becomes a parody. Do not
 3. **Chain the beats with BUT and THEREFORE.** Write each beat on a line and say the joining word aloud. If the honest word is "and then", you have a list: cut a beat or find the conflict. Alternate what we know with what breaks it.
 4. **Put one person in one moment.** "On Tuesday at 23:40 the invoice bounced" beats "businesses struggle with payments". Only moments the user really lived or has permission to tell.
 5. **Give it a jagged edge.** One idea per line, short line after long. If five lines in a row have the same length, break one.
-6. **Budget by voice speed:** 2.3 to 2.7 words per second, so 35 to 40 words for 15 s, 70 to 80 for 30 s, 140 to 160 for 60 s, minus silences. On-screen words follow the smaller budget in `agents/agency.md`.
+6. **Budget by voice speed:** 2.3 to 2.7 words per second, minus the silences: about 60 words for 30 s, 90 for 45, 120 for 60 (30 s is the shortest film, law 1). On-screen words follow the smaller budget in `agents/agency.md`.
 7. **Audit.** Can you name who wants what, and what stops them? Does every beat change something? Would the story survive without the product? Then the product is a guest: rewrite. Is there one beat a viewer would describe to a friend?
 
 ```

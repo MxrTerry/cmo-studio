@@ -62,14 +62,16 @@ Priority in the mix: **voice, then effects, then music.** Write the list first: 
 ## 4. Levels
 Effects are set against the **voice**, never against the finished mix. Distances from the voice's loud moments [J]: small interface sounds 14 dB below, whooshes 12, impacts 8. Music under speech 18 to 20 dB below as the aim, 14 to 22 as the limits, whatever the source file's level.
 
-`audio` prints the level second by second. Read it like a graph: lower under words, a hole at the silence, a peak where the story turns. If it is flat, the mix has no story.
+`audio` prints these distances for every effect, with "louder than the words" over +1.5 dB, "almost nobody will hear it" under -22 and the aim when it is more than 4 dB away; `check` repeats the first two. A sound can be out of the numbers on purpose: say why.
+
+It also prints the level second by second. Read it like a graph: lower under words, a hole at the silence, a peak where the story turns. If it is flat, the mix has no story.
 
 ## 5. Music: the score comes before the cut
 A soundtrack chosen at the end is wallpaper. A score is a second script: it says where the film holds its breath and where it opens. Work in this order.
 
 **1. Draw the arc, in words, before any sound.** One row per section of the script: second, what the viewer should feel, how loud (0 to 1), what plays, what stops. Mark the **hits**, the two or three seconds that must land: the turn, the idea, the logo. If every section is above .6 there is no climax, there is noise.
 
-**2. Decide the silence first.** The biggest moment needs an empty place before it. There are two holes, not one: the *silence* of the film (1 to 4 s, once) and the *gap* before a hit (.2 to .7 s). Stop everything 1 to 4 s before the idea, let the voice speak alone, let the music come back under the last words, then open. The drop is loud because of what came before it, not because of its level.
+**2. Decide the silence first.** The biggest moment needs an empty place before it. There are two holes, not one: the *silence* of the film (once, 2.5 s at most: law 3) and the *gap* before a hit (.2 to .45 s, or it counts as a hole). Stop everything one or two seconds before the idea, let the voice speak alone, let the music come back under the last words, then open. The drop is loud because of what came before it, not because of its level.
 
 **3. Leave a place without a voice.** After the idea give the music 3 to 5 s alone. It is where the fast images go, and where the viewer feels instead of listening. A film with words from the first second to the last has no soundtrack, only a background.
 

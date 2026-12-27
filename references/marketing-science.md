@@ -422,7 +422,7 @@ Do: tell a new account to expect hundreds of views, not thousands. On X, put the
 | Reels | 45 to 60 s (10,374) | over 180 s (4,428) | Engagement also peaks at 45 to 60 s |
 | LinkedIn | 120 to 180 s (900) | 45 to 60 s (420) | Engagement also peaks at 120 to 180 s |
 
-Do: make the video as long as the story earns. Default 45 to 60 s Reels, 60 to 120 s LinkedIn and X launch, 20 to 60 s paid.
+Do: make the video as long as the story earns. Default 45 to 60 s Reels, 60 to 120 s LinkedIn and X launch, 30 to 60 s paid (law 1: shorter only if the user asks).
 
 ### 7.5 Paid: clicks and leads
 

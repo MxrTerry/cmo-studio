@@ -59,12 +59,13 @@ S.clip(c, { time: [[0, 3], [.8, 3.5], [1.1, 6], [2, 6.9]] })
 | a word or a shadow that stays while the place changes | `keep-dark`, `keep-light` |
 | whip between two places | `in: {type:'whipL', dur:.25}` with cut sound `whip` |
 | words behind a person | `crafts/edit.md` section 11: needs a cut-out |
-| words one at a time | `kit.captions`, or `lib.burst` |
+| one word at a time, for a burst of the edit and never for the whole voice | `lib.burst`, or `S.text` with `live` (`references/engine.md` 6b) |
 | a sharp place among soft things | `blur-circle`, `blur-cinema`, `blur-half` |
 
 **The passage is made by the last frame of A and the first of B,** not by the effect between them. Same height of the eye, same direction, or a deliberate opposite. An effect on a bad join is a bandage.
 
 ## 4. The first three seconds
+Length, five beats, score, voice and what a hook must contain: `laws.md`, which wins over everything here.
 - Build **three different openings on the same speech**, not three wordings. Compare them silent, at the size of a phone, then cut the rest. The hook can be read by .8 to 1 s [J].
 - First visual change within about a second, on the first strong word [J]. Frame zero works as a cover.
 - On screen six words or fewer, different from the spoken line.

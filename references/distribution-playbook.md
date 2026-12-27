@@ -310,7 +310,7 @@ Minimum before judging: 1,000 impressions organic, or 50 clicks paid. Below that
 3. **Explain** (15): one sentence each: "It worked because ...". Read 20 comments; copy the exact words people use.
 4. **Decide** (10): one *keep*, one *kill*, one *test*. Only one variable per test: hook, length, format or poster.
 5. **Write** (10): next week's three hooks, taken from the comments.
-6. **Log** (5): update `learnings.md`: hypothesis, result, confidence (low, medium, high), date. Reverse old lessons when the data turns.
+6. **Log** (5): add a row to the brand's `lessons.json` (`references/learning.md`): hypothesis, result, confidence (low, medium, high), date. Reverse old lessons when the data turns.
 
 Monthly: re-read the X weights file, LinkedIn news and AI-label rules, then update this playbook's dates.
 

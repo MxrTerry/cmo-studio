@@ -22,7 +22,7 @@ if os.path.isfile(PACK) and not os.path.isdir(STILLS):
                         _o.write(base64.b64decode(_data))
     except OSError as _e:
         print('library/stills could not be opened here (%s): copy the skill to a folder you can write in' % _e)
-PAGES = ['board', 'frames', 'sheet', 'still', 'lint', 'audio', 'render', 'measure', 'score', 'listen', 'beats', 'take', 'camera', 'clip', 'grab', 'probe', 'find', 'sounds', 'check', 'dailies', 'shotlist', 'soundmap', 'foley', 'colours', 'masks', 'effects', 'turns', 'sieve', 'log', 'letters']
+PAGES = ['board', 'frames', 'sheet', 'still', 'lint', 'audio', 'render', 'measure', 'score', 'listen', 'beats', 'take', 'camera', 'track', 'clip', 'grab', 'probe', 'find', 'sounds', 'check', 'dailies', 'shotlist', 'soundmap', 'foley', 'colours', 'masks', 'effects', 'turns', 'sieve', 'log', 'letters', 'laws', 'joins']
 SOUND = ['quote', 'credits', 'voices', 'voice', 'sfx', 'music']
 AGENT = 'CMOStudioArchive/1.0 (free media finder)'
 PEXELS = 'Pexels licence: free for commercial use, no credit needed, do not resell the file or suggest endorsement'

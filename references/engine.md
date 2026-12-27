@@ -3,7 +3,7 @@
 A film is one JavaScript file, `film.js`. The engine draws every frame in headless Chrome or Edge at the output resolution (real 3840x2160, not an upscale), scores it, masters the sound and writes an H.264 MP4. Nothing else to install.
 Code samples in the other reference files explain ideas; **this file is the API**.
 
-**Contents:** 1 Commands · 2 film.js · 3 Units and formats · 4 Animated values · 5 Layers · 6 Text · 7 Camera · 8 Shots, transitions, mirrors · 9 Grade and lens · 10 Kit · 11 Scene library · 12 Worlds, 12b Real footage · 13 Board and plan · 13b The plans the engine reads · 14 Sound · 15 Voice · 16 QA loop · 17 Speed · 18 Problems
+**Contents:** 1 Commands · 2 film.js · 3 Units and formats · 4 Animated values · 5 Layers · 6 Text · 7 Camera · 7b Powers · 8 Shots, transitions, mirrors · 9 Grade and lens · 10 Kit · 11 Scene library · 12 Worlds, 12b Real footage · 13 Board and plan · 13b The plans the engine reads · 14 Sound · 15 Voice · 16 QA loop · 17 Speed · 18 Problems
 
 ## 1. Commands
 Windows: `powershell -ExecutionPolicy Bypass -File <skill>/scripts/studio.ps1 <command> -Project <folder> [options]`
@@ -19,7 +19,8 @@ macOS, Linux: `python3 <skill>/scripts/studio.py <command> --project <folder> [o
 | `sheet` | contact sheet with times and shot names, a few seconds | `-Format 9:16 -N 30` or `-At 1.2,4,7.5`, `-Cols` |
 | `still` | one full-quality frame | `-At 4.2 -Quality 4k` |
 | `lint` | small text, unreadable speed, unsafe areas, contrast, dead air, pace | `-Format` |
-| `audio` | writes `mix.wav`, prints loudness per second | |
+| `audio` | writes `mix.wav`, prints loudness per second, music and every effect against the voice | |
+| `joins` | every cut on one page, three frames before and three after: `out/joins-9x16.jpg`. Prints the silence at each join of a voice, pauses of .3 s left inside, sound holes, frames that flash alone near a cut | `-Format 9:16 -From -To` |
 | `render` | the MP4 | `-Quality draft/hd/2k/4k` (HD if you say nothing; 4K only when the user asks for it after seeing the HD) `-Format 16:9/9:16/1:1/4:5 -From -To -Fps -Out`. `-Rate .28 -Out name-light.mp4` = the same film at 28% of the bits, for a chat or a phone (47 s in HD: about 25 MB) |
 | `measure` | measures any video in the project: cuts, pace, light, palette, tempo | `-Film out/film.mp4` |
 | `letters` | the same line in several typefaces, on a frame of the film: `out/letters.jpg` | `-Film "line one/line two" -At "Fraunces:wght@400|Archivo:wght@800" -Out assets/frame.jpg` |
@@ -33,7 +34,8 @@ macOS, Linux: `python3 <skill>/scripts/studio.py <command> --project <folder> [o
 | `soundmap` | frames, wave of the finished mix, a pin for every sound: `out/soundmap.jpg` | `-Format 9:16` |
 | `sounds` | real recordings for each moment, from Openverse, free and with nobody to credit, measured, the best first: `out/sounds.json`, and `out/sounds.html` to hear them. Then `get -Film picks` (number 1 of each) or `get -Film ov:<id> -Out door.mp3 -Force` for another | `-Film "door=door creak close@1.5 \| shop=room:small shop ambience"`, `-N 6` for each. Up to four moments in one command; the ones of before stay |
 | `foley` | plays the engine's own sounds, one after the other: `out/foley.wav`, `out/foley.json` (level, peak) | `-Film "whoosh,switch"` |
-| `check` | the gate: one test per department, `out/check-16x9.json` (one file per format). `render` in 2k and 4k needs a PASS of the film as it is now and a `finishing-16x9.json` (same `stamp` as the check) without open P0 or P1. Pieces longer than 3 s count as masters too. HD is free but is named `trial-` until the check passes | `-Format 9:16` |
+| `laws` | the laws on the first cut, in a few seconds: idea, length, voice, score, hook, beats, director, motion score, living movement, drawn objects (`crafts/laws.md`) | `-Format 9:16` |
+| `check` | the gate: one test per department, `out/check-16x9.json` (one file per format). `render` in 2k and 4k needs a PASS of the film as it is now and a `finishing-16x9.json` (same `stamp` as the check) without open P0 or P1. Pieces longer than 3 s count as masters too. HD is free, but until the check passes it is named `trial-` and TRIAL is written on every frame | `-Format 9:16` |
 | `log` | adds a film to `studio-log.json`, one folder up, without rendering (a master does it by itself) | |
 | `score` | the audience gate, reads `audience.json` | |
 | `find` | searches the archive by sector, mood, decade, director or word (Italian too): `out/find.jpg`, `out/find.json` | `-Film "medicine calm"`; `-Quality live` adds open archives and the photographs of Openverse (one of its few daily searches) |
@@ -44,8 +46,9 @@ macOS, Linux: `python3 <skill>/scripts/studio.py <command> --project <folder> [o
 | `animate` | moves the frame chosen in `made.picked`, into `assets/made-<shot>.mp4` with its rights line | `-Film <shot> -Quality 1080p`; `-Force` = second and last attempt |
 | `get` | downloads a whole file and writes its rights line | `-Film <id or link> -Licence "..." -N <max MB>` |
 | `beats` | reads a piece of music: tempo, beats, lifts, falls, silences, energy: `out/beats-<name>.json` | `-Film assets/sound/music.mp3` |
-| `listen` | finds speech and silences in a recording, or the offset between two | `-Film assets/talk.mp4` |
+| `listen` | finds speech and silences in a recording, or the offset between two. With a transcript: what to doubt in it, every attempt at every line, the pauses that hold a laugh | `-Film assets/talk.mp4`, `-Film talk.mp4,talk.srt,script.txt` |
 | `camera` | reads the camera of a reference, shot by shot: `out/camera-<name>.json` | `-Film assets/ref.mp4 -From -To` |
+| `track` | follows one thing in a clip and keeps its movement for `S.clone` (section 7b): `out/track-<name>.json`, `.jpg` | `-Film assets/ref.mp4 -At 1.2 -To 2.6 -World "x,y,w,h"` |
 | `quote` | reads `voice/score.json`: length, cost, mistakes. Free, no key | |
 | `voices`, `credits` | voices to choose from; what is left on the plan | `-Search -Gender female -Language it` |
 | `voice`, `sfx`, `music` | make the lines, effects and music of the score with ElevenLabs. They spend the user's credits | `-Film <id>` redoes one and keeps the old take |
@@ -98,8 +101,78 @@ Common: `x y z rx ry rz s o blur at until order blend('add'|'screen'|'multiply')
 Enter and exit types: `rise mask blur fade scale slam flip depth type decode left none`.
 Returns `.w .h .inDur .box(/regex/?)`: use `lib.boxOf(text)` for a box in shot coordinates (handles, markers).
 
+### 6b. Letters and movement (what the motion score asks for)
+Every entrance above is a preset. The motion director dictates poses, and the engine plays them:
+
+```js
+// a pose is where a letter comes from: x y in heights of the letter, z units, rx ry rz degrees, s scale, blur, o opacity
+S.text('NOBODY', { split: 'char', stagger: .03, dur: .5, ease: S.spring(.3), enter: { y: -2.4, rz: -6, o: 1 } })                  // cut paper, falls, goes a little past and comes back
+S.text('one of them lies', { enter: (i, n, w) => w === 'lies' ? { x: 1.2, ry: 70 } : { y: .3, o: 0 }, exit: { type: { y: .8, rz: 4 }, at: 2.4, dur: .22 } })  // each word its own way in and out
+S.text('slower', { split: 'char', live: (i, t, n) => ({ y: Math.sin(t * 2 + i * .7) * .04, s: 1 + .03 * Math.sin(t + i) }) })   // alive after landing: (index, seconds, how many, letter)
+S.text('louder', { font: 'Bricolage Grotesque', grow: [[0, 200], [.7, 800, 'settle']] })                              // weight that changes: variable fonts, loaded with a range (wght@200..800)
+S.path('M0 200 C300 0 600 400 900 200', { w: 900, h: 400, at: .2, dur: .9, width: 8, color: '#111', head: 14 })    // a line that draws itself
+const p = S.along('M0 0 C200 -300 600 -300 800 0', { at: .3, dur: 1.1, ease: 'glide' });  S.rect({ id: 'card', x: p.x, y: p.y, rz: p.turn })  // an object on a path
+const body = [[0, -400], [.5, 0, S.spring(.2)]];  S.rect({ id: 'plate', y: body });  S.text('9 am', { y: S.lag(body, .07) })               // what is attached follows, late
+```
+- Curves: every name of `crafts/motion.md` 2, plus `glide settle launch slam`, `S.spring(bounce)`, `S.windup(amount, part, then)`, or any `t => 0..1`.
+- Give an `id` to every layer that moves and is not a written line: `motion.json` names it. A drawing that contains words needs `says: 'the words'` or the hook law cannot read it.
+- `laws` compares the frame of the start (`at`) and of the landing (`at + dur + stagger x (n - 1)`) with `motion.json`.
+
 ## 7. Camera
 `camera: {x,y,z,zoom,lens,yaw,pitch,roll,focus,blur,shake}`. `lens` in millimetres: animate it alone for a dolly zoom. `blur` is aperture, `focus` the sharp z. `shake` .3 to 1 for handheld. `roll` turns everything in the shot, words too: put headlines in an `overlay:true` shot, and zoom to about 1.8 during a half turn or the corners show. Real perspective: give layers different `z` before you add camera moves.
+
+## 7b. Powers
+`engine/powers.js`. What each one makes the viewer feel, and when it looks cheap: `crafts/powers.md`. All are pure functions of time: any frame can be drawn alone. The layers take the usual options (`x y z s rx ry rz o id at until`), write their own `says` when the source is a text, and give `.lands` (second of the landing) for the sound. A source is a text, a drawing `(ctx, {w, h}) => {}` with `w, h`, or an image where noted. Milliseconds: one 1080x1920 frame on a laptop with integrated graphics; layers that move are painted once per shutter sample (8 in HD).
+
+**Movement: numbers, no cost**
+```js
+const hero = S.track([0, 0], [[.4, [300, -200], 'morph'], [1.1, [-200, 100], 'press'], [1.8, [0, 0], 9, .72]]); // x: hero.x, y: hero.y
+const eye = S.chase(t => [hero.x(t), hero.y(t)], { dur: 2.4, freq: 6, lead: .15, share: .8, max: [200, 200] }); // camera: { x: eye.x, y: eye.y, zoom: eye.zoom }
+const hop = S.hop([[-300, 200], [0, 200], [250, -40]], [.3, .8, 1.4], { height: 190 });                         // x y sx sy rz: hop.x ...; hop.contacts = seconds of the touches
+```
+- `S.track(start, [[second, value, preset | freq, damping], ...])`: one spring whose target changes and which keeps its speed. Presets `morph press camera heavy soft`. Use it when something changes its mind while moving; for one movement keyframes are enough.
+- **Order in depth.** There is no depth test: layers are painted by the `z` of their centre. When planes are tilted or stand behind one another give each its `order` (1 = first, furthest), or the table covers the laptop's lid.
+- **For the laws:** `steady: 'why, in four words'` on a layer that moves at one speed on purpose (a wheel, rain); `starts: s` when a drawing begins to act later than its shot; `says: 'WORDS'` when a drawing contains writing. In the film: `objects: [{ name, shot, at, parts: ['id', ...], hinges: [['id', 'id']], real: 'its measures in life' }]`, or `objects: 'none: why'`.
+- `S.chase(who, {dur, freq, lead, share, stations, breathe, max})`: a camera that follows late and looks ahead. `stations: [[from, to, [x, y], weight]]` are places where it stops.
+- `S.hop(points, times, {gravity, hold, squash, stretch, lean, height})`: real parabolas, squash at the contact, base on the ground.
+
+**`S.solid(source, {...})`**: a thing with thickness, ray-marched. 20 to 40 ms.
+```js
+S.solid('NOVA', { font: 'Archivo', weight: 900, size: 300, material: 'chrome', gloss: .5, yaw: [[0, -24], [2, 8, 'out']], light: [[0, -18], [2, 14]], letters: { stagger: .11, dur: .8 } })
+```
+- `material`: `chrome gold clay paper glass-dark`, or `{base, color, rough}`; `color` for clay and paper. `depth` (.2 of the size) and `bevel` (.022) in film units. `yaw pitch roll light` are numbers, keyframes or functions, in degrees.
+- `stand`: `'floor'` (default: shadow and, with `gloss`, reflection), `'wall'` (lies on the background), `null`. `letters`: they flip up one by one. `into: {to, w, h, at, dur}`: the metal becomes another shape.
+- Never over a photograph with another light, never for a sentence: one to six letters or a mark.
+
+**`S.morph(a, b, {at, dur, ease, mode, color: [from, to], a: {}, b: {}})`**: a shape becomes another; the middle always has the ink of both. 1 to 2 ms.
+```js
+S.morph('NOISE', 'ONE', { font: 'Archivo', weight: 900, size: 280, at: .4, dur: .8, color: ['#121214', '#e4572e'], b: { size: 420 } })
+```
+- `mode: 'outline'` keeps corners sharp: for two single silhouettes. `'field'` melts: for words. Without `mode` it chooses. `at` is the second of the change; the first shape is there from `on` (0). Never between two long words: the middle is a stain. `S.field(source, {...})` is the distance field alone.
+
+**`S.gather(source | image, {at, dur, from, scatter, swirl, colors, release: {at, dur, to}})`**: grains arrive and become the thing, exactly; `release` blows it away. 2 to 3 ms.
+```js
+S.gather('SALT', { font: 'Archivo', weight: 900, size: 360, color: '#f3efe6', at: .1, dur: 2.2, from: 'left', release: { at: 3, dur: 1.4, to: 'right' } })
+```
+- `origin: [x, y]` with `originSize`: they come out of an object in the shot. `max` grains (9000; a photograph wants 14000).
+
+**`S.shatter(image | drawing, {w, h, at, hit: [x, y], pieces, style: 'glass' | 'stone', slow})`**: cracks, then real pieces with a thickness. 3 ms.
+```js
+S.shatter(photo, { w: 980, h: 1300, at: .4, hit: [140, -260], pieces: 110 })   // what is behind it is the layer before
+```
+- `hit` is measured from the centre. `slow: t => t < .35 ? t : .35 + (t - .35) * .35` is slow motion. A drawing with words needs `says`.
+
+**`matte` on `S.clip` and `S.image`**: what you draw is where the picture shows, with a living edge.
+```js
+S.clip(v, { from: 1, matte: (c, { t, w, h }) => { c.lineWidth = 250; c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w * S.ease.out(S.clamp(t)), h / 2); c.stroke(); }, edge: { rough: 26, size: 90, boil: 8 } })
+```
+- `rough` how torn, `size` of the teeth, `boil` how many times a second the edge changes. `matteStill: true` if the drawing does not move.
+
+**`S.clone(json, {dur, amount, still, smooth, at, size})`** gives `x y s rz`: the movement of one thing in a reference. First `studio track -Film assets/ref.mp4 -At 1.2 -To 2.6 -World "x,y,w,h"` (centre and size of a box on it, from 0 to 1), then **look at `out/track-ref.jpg`: the box must stay on the thing**.
+```js
+const mv = S.clone(await S.json('out/track-ref.json'), { dur: 1.2 }); S.rect({ w: 220, h: 220, x: t => 300 + mv.x(t), y: mv.y, rz: mv.rz })
+```
+- `track` also says where the speed peaks, how far it overshoots and the nearest curve. The path is measured in heights of the picture: `size` is that height in units (default: the frame; a wide reference in a vertical film wants about 1080, or the thing leaves the frame). It needs texture under the box; it stops, and says so, when the thing is hidden.
 
 ## 8. Shots, transitions, mirrors
 - Shot: `{id,start,end,bg,camera,layers,in,grade,lens,view,viewZoom,viewRadius,mirror,fisheye,rgb,overlay,motionBlur,sfx,order,o}`.
@@ -176,7 +249,10 @@ S.clip(c, { from: 3.2, speed: .8, focus: [.5, .4] })                // fills the
 // below .75 of the speed each picture melts into the next, so slow motion does not go in steps (smooth: false switches it off). A fast gesture then shows a soft double edge: look at two frames in a row
 // a focus that starts at 0 or 1 is held at the edge of the clip and then jumps: start from where the crop can really move
 S.clip(c, { time: [[0, 3], [1, 3.6], [1.2, 3.6, 'hold']] })         // ramps and freezes: [second in the shot, second in the source]
-const T = S.talk(clip, { words: await S.words('assets/talk.json'), src: 'assets/talk.mp4' }); // talking head without silences and fillers: T.layers T.words T.voice T.dur
+S.clip(c, { time: S.impact({ hit: 1.8, pose: 12.4 }) })             // a gesture that lands on the drum: options before 1, after .25, peak 3, back 1 (speeds), rise .35, fall .13, hold .12, rest .35 (seconds), dur, from instead of pose
+S.clip(c, { aim: true, focus: S.follow(points, { taut: true }) })   // the straightest crop that holds a moving subject; crop .32 = share of the source width that is seen, slack .16
+const ear = await S.hear('assets/talk.mp4');                        // the sound of a recording: ear.snap(cuts), ear.floor, ear.loud, ear.weak
+const T = S.talk(clip, { words: await S.words('assets/talk.json'), ear, src: 'assets/talk.mp4' }); // talking head without silences and fillers: T.layers T.words T.voice T.dur. gap .5, breath [.22, .34], edge [.12, .4], or pad for the same air everywhere
 camera: S.borrow(await S.json('out/camera-ref.json'), 0, 3)         // the camera of shot 0 of a reference, on your own picture, for 3 s
 ```
 Music in `audio.music.parts` may come from several files: give a part its own `src`, and one film can pass through a western, a comedy and a disaster on the cut. , pan: [[0, [0, 0, 2.2]]] })` puts that point of the source in the middle of the frame. `S.clip(c, { twin: other, ... })` shows the frame another clip layer, earlier in the same shot, has already decoded: a wall of thirty crops of one take costs one decode.
@@ -209,12 +285,17 @@ Library grades work by id anywhere: `grade:'golden-hour'`, `'dir:tarkovsky'`, `'
 | File | Written by | The engine | Off with |
 |---|---|---|---|
 | `camera.json` | camera room | compares it with the film | |
-| `colour.json` | colourist | grades every shot | `colour: false` |
-| `masks.json` | gaffer | lights again every shot of a second or more | `masks: false` |
-| `effects.json` | motion and effects | adds effects and turns | `effects: false` |
-| `sound.json` | sound designer | places cuts, contacts, rooms, muffled music | `sound: false` |
-| `sieve.json` | studio head | joins the five above with the rest of the questions | `sieve: false` |
-A plan that is switched off is said to the user. Changing a plan changes the film: `check` and finishing are done again.
+| `colour.json` | colourist | grades every shot | nothing: `check` refuses it |
+| `masks.json` | gaffer | lights again every shot of a second or more | nothing: `check` refuses it |
+| `effects.json` | motion and effects | adds effects and turns | nothing: `check` refuses it |
+| `sound.json` | sound designer | places cuts, contacts, rooms, muffled music | nothing: `check` refuses it |
+| `sieve.json` | studio head | joins the five above with the rest of the questions | nothing: `check` refuses it |
+| `motion.json` | motion room | `laws` compares its frames with the film | nothing |
+| `direction.json` | directors and board | `laws` reads directors, hook, beats, news, silence, asked | nothing |
+| `idea.json` | agency, before the scripts | `laws` reads scores, kills, the control and who sends it to whom (`crafts/idea-gate.md`) | nothing |
+| `objects.json` | a fresh eye, one large still for each drawn object | `check` compares name, faults and stamp with `objects` in `film.js` | nothing |
+
+The switches `colour: false` and the others exist for a test, never for a film. Changing a plan changes the film: `check` and finishing are done again.
 
 ## 14. Sound
 ```js
@@ -225,6 +306,7 @@ audio: { music: { style: 'cinema', bpm: 100, key: 'D', scale: 'minor', energy: [
 - **The sound of cuts, contacts and places lives in `sound.json`** (`agents/sound-room.md`, part B), read by the engine; `sound: false` switches it off. Every name of `library/sounds.js` is played in code: `sfx: [[3.2, 'drop:plastic', { on: 'wood', gain: .6 }]]`, `beds: [{ name: 'rain', at: 0, to: 12, gain: .25 }]` (rooms: room, hum, wind, rain, sea, city, night, fire, vinyl, tape, underwater, void). A file `assets/sound/<id>.wav` or `.mp3` takes the place of the event with that `id`.
 - SFX: `whoosh impact sub riser swell click key pop tick shimmer shutter glitch heart notify success tape`. Per shot: `sfx:[[t,name,{gain,pitch,dur}]]`. Transitions add their own; `auto:false` stops that.
 - Files: `sfx: [[3.2, { src: 'assets/sound/paper.mp3', gain: .5 }]]` puts its loudest instant on that second. `beds: [{ src, at, to, gain, fade, duck }]` are places that go on under a scene.
+- Voice pieces that touch on the film and come from one file are one take: one level, joins crossed over 35 ms, the room of the recording under them. `audio.tone: false` takes the room off, `true` also puts it between lines placed by hand; `level: false` leaves the levels alone.
 - Energy decides which instruments play. Put a drop where the story turns, and a silence before it. Mastering to -14 LUFS (-20 when there is neither music nor voice), peaks under -1 dB, is automatic.
 
 ## 15. Voice
@@ -242,6 +324,8 @@ audio: { voice: say.voice, sfx: say.sfx, beds: say.beds, music: say.music || { s
 Without recordings the lines are timed by estimate and stay silent, so the cut can start first. In `frames.json` write `"score": true`. The key is read from the environment variable `ELEVENLABS_API_KEY`, set by the user in their own terminal; it never goes in chat or in a file.
 
 ## 16. QA loop
+
+**What `check` tests:** the laws; words approved; no writing on another in any frame; a camera decision for every clip and every two seconds, and a film that obeys it; a colour, light shaped by masks from one second up, an effect or its refusal, a sound or a chosen silence for every cut and shot, recorded and not made by code when it is a real thing; every question of the sieve answered; no second in which nothing happens unless somebody wrote why; a cue for every spoken shot; every shot kept by the picture board; every generated shot with its reason, two searches before it, its chosen still, inside the ceiling; every shot seen by the blind viewer; no clip twice, none from earlier films, no look-alikes; new letters with a reason; different music; nothing burnt or black by accident; one held shot, no metronome, no dangerous flashing; a licence for every file; readable, safe, fast enough.
 1. `sheet` in the main format. **Look at the picture.** Fix composition before motion.
 2. `sheet -At` around fast moments, then the second format.
 3. `lint`; fix, or note why a warning is intended (a `burst` is fast on purpose).

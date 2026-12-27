@@ -7,13 +7,13 @@ Use this when the user brings a recording: a person talking, an interview, a pod
 Numbers marked **[J]** are working judgement from editors' notes, not measured laws. Start there, then trust your eyes.
 
 ## 1. Order of work
-Words, then picture, then graphics, then captions, then sound. Each step depends on the one before: move a cut later and every caption, graphic and effect after it is wrong.
+Words, then picture, then graphics, then sound. Each step depends on the one before: move a cut later and every graphic and effect after it is wrong. Captions only if the user asked for them.
 
 1. **Look** at the file (section 2) and listen for speech with `listen`.
 2. **Transcript**, corrected by the user (`captions.md` section 2).
 3. **Cut plan as text.** Show the user the lines that stay, the lines that go, and how the sentence reads after each cut. Text costs a minute to change; a finished edit costs an hour.
 4. **Cut**, make a `sheet`, fix.
-5. **Reframe**, then B-roll, then captions, then sound.
+5. **Reframe**, then B-roll, then sound. Captions only if the user asked.
 
 **Two lanes.** *Inside the engine* needs only Chrome and covers most jobs. *With FFmpeg* is for what the browser cannot do: files it will not open, HDR, stabilising, denoising, person cut-outs. Check with `ffmpeg -version`. If it is missing, say which step needs it and let the user decide. Never install it yourself.
 
@@ -51,19 +51,24 @@ studio listen -Film assets/take.mp4 -N .7      # treat only gaps over .7 s as pa
 2. If two are complete, usually the later: people repeat a line because the earlier one felt wrong. Not always, so compare the energy.
 3. Several sentences said in one breath stay together. The rhythm inside a good run is better than any rhythm you build.
 
-**Transcripts hide failed takes.** Speech-to-text tends to merge a restart into one clean sentence. Suspect it when one short word lasts a second, or when a long stretch of voice has few words. Compare with `listen`: speech where the transcript shows nothing is a hidden take.
+**Transcripts hide failed takes.** Speech-to-text tends to merge a restart into one clean sentence. Give `listen` the transcript, and the script if there is one:
+```
+studio listen -Film assets/take.mp4,assets/take.srt,assets/script.txt
+```
+It prints the doubts (a word that lasts too long, voice with no words, a word with no voice, two sentences that open alike), every attempt at every line with its seconds and how many words it has, and the pauses that hold a laugh or a breath. They are suspects: go and hear each one. It lists the attempts, you choose.
 
 **What to remove**
 | Remove | Keep |
 |---|---|
 | "um", "uh", "ehm", "mmm" when they stand alone | the pause before an important line |
-| pauses that carry nothing (how long: `agents/on-call.md`, story producer; in the engine `gap` of `S.talk`, .55 s by default) | the breath before a thought: without it the person sounds chopped |
+| pauses that carry nothing (longer than `gap` of `S.talk`, .5 s by default) | the breath before a thought: without it the person sounds chopped |
+| | a laugh, a gasp, a comic silence: a transcript calls them pauses |
 | false starts, self-corrections, words to the crew | repetition for emphasis ("important, really important") |
 | "like", "cioè", "you know" only when removal leaves the sentence whole | the same words when they mean something |
 
-Leave more air after a sentence (about .3 s) than inside one (about .2 s) [J]: equal gaps everywhere sound like a machine. When a pause might be deliberate, ask.
+**What `S.talk` does by itself, when it has the ear** (`ear: await S.hear(file)`, always give it): it takes the edges of each word from the voice and not from the transcript; it leaves .22 s of a cut pause inside a sentence and .34 s after a full stop, most of it after the old word; it never reaches into a removed word; it keeps a pause in which something is heard, and prints it. The mix then crosses every join over 35 ms with the room of the recording underneath, and gives the whole take one level.
 
-**Handles.** Never cut on the word's exact edge. The seconds to leave before and after are in `agents/on-call.md`, story producer (in the engine `pad` of `S.talk`, .09 s by default), because consonants start before the timestamp and voices fade after it. Never reach into the next word. When the eyes close right after the last word, end before the blink.
+**What stays yours.** After a punchline leave .4 to .6 s. When a pause might be deliberate, ask. A kept pause that is only a cough goes in `remove`. "No silence at ..." means that the cut falls inside a sound: move it to another word. When the eyes close right after the last word, end before the blink. If the voice is less than 8 dB over its room, the ear says so and nothing is measured: listen to every join.
 
 ## 4. Cutting inside the engine
 `S.talk` turns a transcript into picture, sound and word times from one list, so they cannot drift apart.
@@ -71,14 +76,14 @@ Leave more air after a sentence (about .3 s) than inside one (about .2 s) [J]: e
 ```js
 const c = await S.footage('assets/take.mp4');
 const words = await S.words('take.srt');              // SRT, VTT, Whisper JSON or [{w,s,e}]
-const T = S.talk(c, { words,
+const ear = await S.hear('assets/take.mp4');          // edges, room and laughs come from the sound
+const T = S.talk(c, { words, ear,
   remove: [[12.4, 19.8], [44.1, 46]],                 // failed takes, in seconds of the source
-  gap: .55,                                           // a longer pause is cut
-  pad: .12,                                           // air left around each piece
+  gap: .5,                                            // a longer pause is cut
+  breath: [.22, .34],                                 // what is left of it: inside a sentence, after its end
   punch: 1.07 });                                     // every other piece slightly closer; 1 = off. It hides a join and is not a decision of the camera: a closer cut starts near 1.3
 return { duration: T.dur, shots: [
-  { id: 'talk', start: 0, end: T.dur, layers: T.layers },
-  { id: 'caps', start: 0, end: T.dur, order: 9, overlay: true, layers: kit.captions([{ words: T.words }]) }],
+  { id: 'talk', start: 0, end: T.dur, layers: T.layers }],   // asked for captions? add { id: 'caps', start: 0, end: T.dur, order: 9, overlay: true, layers: kit.captions([{ words: T.words }]) }
   audio: { voice: T.voice } };                        // without this line the film is silent
 ```
 
@@ -87,7 +92,8 @@ return { duration: T.dur, shots: [
 | `remove:[[a,b]]` | failed takes. The engine cannot judge them; you list them |
 | `keep:[[a,b]]` | only these ranges: how a short comes out of a long video |
 | `drop:['um','cioè']` | replaces the built-in English and Italian filler list |
-| `cuts:[{from,to}]` | skip the transcript and give the pieces yourself, for example from `listen` |
+| `cuts:[{from,to}]` | skip the transcript and give the pieces yourself, for example from `listen`; `cuts: ear.snap([...])` moves them to the edges of the voice |
+| `pad: .09` | the same air everywhere, as films made before `breath` had |
 | `at` | film second where the talk starts. The shot must start at the same second |
 
 - `T.words` and `T.seg` are on the film clock. `T.film(sourceSecond)` converts, and returns `null` if that moment was cut.
@@ -101,7 +107,7 @@ voice: [{ src: 'assets/a.mp4', from: 4, to: 9.2, at: 0, cut: true },
         { src: 'assets/b.mp4', from: 1.7, to: 8, at: 5.2, cut: true }]   // its picture starts at 5.5, from second 2
 ```
 
-**Speed.** `S.clip(c, { time: [[0,10],[2,12],[2.6,18],[4,19.4]] })` maps film seconds to source seconds: a ramp, or a freeze when two values are equal. Do not speed up a voice to fit a length beyond about 1.15x; cut words instead. A frozen moving person looks like an error.
+**Speed.** `S.clip(c, { time: [[0,10],[2,12],[2.6,18],[4,19.4]] })` maps film seconds to source seconds: a ramp, or a freeze when two values are equal. `time: S.impact({ hit: 1.8, pose: 12.4 })` writes the ramp of a gesture that lands on a drum: source second 12.4 is seen at film second 1.8, the speed peaks two frames before it and then drops (`before`, `after`, `peak`, `back` are speeds). It needs some film before the pose, and says how much. Do not speed up a voice to fit a length beyond about 1.15x; cut words instead. A frozen moving person looks like an error.
 
 ## 5. Long video to shorts
 **Find the moments.** Read the transcript and mark 8 to 12 candidates per half hour. Loudness is a poor guide: laughter and shouting are loud, the best sentence often is not. Score each one, then show the table to the user.
@@ -152,6 +158,7 @@ T.layers[0].focus = T.seg.map((s, i) => [s.at, [X[i] ?? .42, .4], 'hold']);   //
 ```js
 S.clip(c, { aim: true, focus: S.follow([[0, .3, .4], [2.5, .45, .4], [6, .6, .4]], { dead: .06 }) })   // [second, x, y]
 ```
+For somebody who keeps walking, `S.follow(points, { taut: true })` reads the whole path first: it does not move if one place holds them all, otherwise it takes the straightest line that keeps them near the centre, and is never late.
 Read the points off a sheet: one every 2 or 3 seconds is enough. `studio camera -Film assets/take.mp4` also writes `out/camera-take.json`, whose `shots[i].subject` can go straight into `S.follow` after you copy the file into the project. **It is not face detection**: it finds the centre of whatever moves, so a second person, a screen or a moving title pulls it away, and on steady movement it lags behind. Always check the sheet, and mark by hand when it is wrong.
 
 **Rules**
@@ -330,7 +337,7 @@ With FFmpeg: H.264 High, `yuv420p`, even width and height, constant frame rate e
 Also give the user the cut list as text (source time, film time, line), so another editor can rebuild it.
 
 ## 16. Check before delivery
-- `sheet -At` a tenth of a second before and after **every** join: no blink, no half word, no jump in brightness.
+- `joins`: three frames before and after **every** cut on one page, with the silence at each join, the holes in the sound and the frames that flash alone. Look for a blink, a half gesture, a jump in brightness; listen where it says that the voice is cut inside a sound.
 - Read `T.words` aloud as one text. Does it still say what the person meant?
 - Voice and lips agree at the start, in the middle and at the end.
 - No graphic touches eyes or mouth at any moment it is visible.

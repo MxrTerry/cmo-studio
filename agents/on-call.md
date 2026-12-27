@@ -1,5 +1,5 @@
 # On call
-Six specialists who come only when the film needs their decision. They are pages, not agents: the room that is already working reads its section. Each owns one decision and leaves one file; no file, no decision.
+Seven specialists who come only when the film needs their decision. They are pages, not agents: the room that is already working reads its section. Each owns one decision and leaves one file; no file, no decision.
 
 | Seat | Called when | Leaves |
 |---|---|---|
@@ -8,13 +8,14 @@ Six specialists who come only when the film needs their decision. They are pages
 | Data editor | a chart, or three numbers or more | `data.json` |
 | Animation director | a character or mascot that acts, drawn or 3D | `poses.jpg` |
 | Language adapter | two languages or more | `languages.json` |
+| Researcher | a documentary, a historical fact, a number, "the first", "the only", a cause | `claims.json` |
 | Trend researcher | a film for strangers in a feed; once a month for a series | a card in `brief.md` |
 
 ## Story producer
 **Which spoken sentences stay, and in which order.** Before every other room: in a recording the choice of words outweighs every effect.
 1. Read the whole transcript, corrected by the user. Mark each sentence: tells, proves, turns, repeats, empty.
 2. Write the first sentence a stranger could understand without knowing who speaks. It is rarely the first one recorded. Then what question it opens, and the sentence that closes it.
-3. Pauses: tight over .25 s, normal over .35, loose over .6; leave .06 to .12 s before a word and .10 to .22 after. Find the edge on the wave (`listen`), not in the transcript: its word ends are late.
+3. Pauses: up to .5 s stay; of a longer one .22 s is left inside a sentence, .34 after its end (`S.talk` does it, with the edges from the voice). Tighter or looser is your decision: `gap` .35 for a fast short, .7 for a slow portrait. A laugh or a silence that means something stays: write it down.
 4. Never join halves of two sentences, never drop a "not", an "if", a number. Beside each cut: `same meaning: yes or no`. A no goes to the user, and for a testimonial to the person who spoke.
 5. One closest size in the film, for the sentence that earns it.
 `{"line":"p4","in":312.4,"out":318.9,"text":"","job":"turns","why":"","removed":"two false starts","same":true}`
@@ -47,3 +48,20 @@ The voice sets the length of every shot, so another language is another cut. Rew
 2. Look by hand, at human speed, starting from what the user saved. No automatic collection.
 3. Compare the best third with the worst third: first line, movement in the first frame, visible reward.
 4. Card: `trend | where | evidence | why it works | our angle | last useful day`. Take the shape, never the video, the audio or the script.
+
+## Researcher
+**What we may say, and how surely.** Before the script is chosen: a beautiful lie found late costs the whole film.
+1. One row for every sentence that could be false. Go to the origin: the study and not the article, the archive and not the blog, the data and not the chart.
+2. Two sources count as two only if they do not come from the same one. Follow both back until they part or meet.
+3. Search once for who disagrees, with the words they would use. "Because" needs a source that shows the cause, not two dates near each other.
+4. The verdict decides the words:
+   | `verdict` | `say` |
+   |---|---|
+   | `solid`: the origin, or two independent sources | stated plainly |
+   | `likely`: one good source | with its owner: "according to..." |
+   | `disputed` | both sides, or the dispute is the story |
+   | `opinion` | in the mouth of the person who holds it |
+   | `unproved`, `false` | not said. The row stays, so nobody brings it back |
+5. For a documentary leave also the strangest true thing you found, and the picture or paper that proves it: that is usually the hook.
+`{"id":"c4","claim":"","source":"","origin":"","date":"","against":"","verdict":"likely","say":"","shot":""}`
+After the board has approved, a changed sentence comes back here.

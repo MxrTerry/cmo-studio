@@ -4,6 +4,7 @@
 #           sounds                                                    real recordings from Openverse, on a page to choose by ear
 #           find | grab | get | clip | probe | listen | beats | camera                    real footage
 #           colours | masks | effects | turns | soundmap | foley | sieve               see the looks, the effects, the sound; every shot asked about everything
+#           laws                                                      length, voice, score, hook, beats, director, motion: run it on the first cut
 #           shotlist | dailies | check | log                                  the crew's gate: check must pass before a 2k or 4k master
 #           quote | voices | voice | sfx | music | credits           sound through ElevenLabs (quote is free)
 #           price | imagine | animate                                 a shot nobody filmed: still frames first, then the chosen one moves (Nano Banana, Wan)
@@ -69,7 +70,7 @@ if ($Command -eq 'get') { # downloads one file into assets/ and writes its line 
   $fs = [IO.File]::Create($to); try { $p.GetResponseStream().CopyTo($fs, 1MB) } finally { $fs.Close(); $p.Close() }
   $rf = Join-Path $proj 'assets\rights.md'; if (-not (Test-Path -LiteralPath $rf)) { Write-Text $rf "# Rights`n`n| File | Source | Licence | Credit |`n|---|---|---|---|`n" }; $c = $(if ($e -and $e.credit) { $e.credit } else { '' }); if ($Force) { Write-Text $rf ((([IO.File]::ReadAllText($rf) -split "`r?`n") | Where-Object { -not $_.StartsWith("| $name |") }) -join "`n") }; [IO.File]::AppendAllText($rf, "| $name | $(if ($page) { $page } else { $u }) | $lic | $c |`n", (New-Object Text.UTF8Encoding $false)); "saved $at/$name ($mb MB). $lic"; return
 }
-if ($Command -notin 'board', 'frames', 'sheet', 'still', 'lint', 'audio', 'render', 'score', 'measure', 'listen', 'beats', 'take', 'camera', 'clip', 'grab', 'probe', 'find', 'sounds', 'check', 'dailies', 'shotlist', 'soundmap', 'foley', 'colours', 'masks', 'effects', 'turns', 'sieve', 'log', 'letters') { throw "Unknown command: $Command" }
+if ($Command -notin 'board', 'frames', 'sheet', 'still', 'lint', 'audio', 'render', 'score', 'measure', 'listen', 'beats', 'take', 'camera', 'track', 'clip', 'grab', 'probe', 'find', 'sounds', 'check', 'dailies', 'shotlist', 'soundmap', 'foley', 'colours', 'masks', 'effects', 'turns', 'sieve', 'log', 'letters', 'laws', 'joins') { throw "Unknown command: $Command" }
 
 # ---- local server (loopback only, random secret path) + headless browser ----
 $browser = Find-Browser; $outDir = Join-Path $proj 'out'; New-Item -ItemType Directory -Force $outDir | Out-Null

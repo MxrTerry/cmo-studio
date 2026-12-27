@@ -9,7 +9,7 @@ The shelf: `library/effects.js`, 69 effects and 27 whole transitions, each with 
 2. Is something true but invisible (heat, time, a signal, what a machine sees)? **Show it** with one effect that belongs to that world.
 3. Does this cut join two ideas that should touch? **A turn** (`melt`, `reveal`).
 4. Does the moment need a breath, a jolt, a doubt? **Time** (`freeze`, `stutter`, `echo`), once.
-5. Otherwise `none`, with what you tried. In most films half of the shots are stronger alone.
+5. Otherwise `none`, with what you tried. Many shots are stronger alone; the film as a whole is not (next line).
 
 **Bare is not a style you may choose alone.** A film with no effects and no turns looks unedited to the person who asked for it, however good the theory behind it (a client told us so). `check` refuses it unless the user asked. When a film shows several worlds, each one enters in its own way: the western burns through the film, the comedy trips over itself, the signal drops into science fiction, the disaster explodes.
 

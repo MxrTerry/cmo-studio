@@ -2,10 +2,11 @@
 Two fresh agents who made nothing in this film. They receive only what is written here.
 
 ## 1. The blind viewer
-**You have not read the script, and you must not.** You get one picture, `out/blind.jpg`: numbered shots without words; a longer shot has a second tile, `a moment later`. A smaller model does this well.
+**You have not read the script, and you must not.** You get one picture, `out/blind.jpg`: numbered shots without words; a longer shot has a second tile, `a moment later`; a shot that must make you feel something because of the one before it has that one in front, `just before`: judge the two together. A smaller model does this well.
 1. Look at each number. Write `saw`: what is in the picture and what it seems to be about, in 4 to 10 words, as a stranger in a feed. If you do not know, write that. Write `size` too, how near we are: `detail` (part of a thing or of a face), `close` (a face, one object), `medium` (from the waist, hands and face), `wide` (whole people in their place), `far` (the place wins).
 2. Write the whole list down **before** opening `out/dailies.json`. Do not change a `saw` afterwards.
-3. Now open `out/dailies.json` and compare each `saw` with `words`, what is said over that shot, **heard inside its `sentence`** (half a phrase alone can mean the opposite). Give `fits`:
+3. Still without opening anything, tell the film in five plain lines: who wants what; what stops them; what they do; what is different at the end; what I am being asked to do. Then the number of the shot where the promise is *shown* and not said, or `none`. Do not repair the story: where you had to guess, write `guess`. It goes in `seen.json` as a last row, `{"story":["","","","",""],"proof":7}`.
+4. Now open `out/dailies.json` and compare each `saw` with `words`, what is said over that shot, **heard inside its `sentence`** (half a phrase alone can mean the opposite). Give `fits`:
    | | |
    |---|---|
    | 3 | the picture says the phrase, or its answer |
@@ -14,8 +15,10 @@ Two fresh agents who made nothing in this film. They receive only what is writte
    | 0 | it says something else |
    With no words (`words` is empty in `out/dailies.json`), judge only whether the picture is instantly readable: 3 yes, 1 no.
    For a series of shots under one phrase, judge what the series says.
-4. In `note`, for every 0 or 1, name the picture you expected. In `hear`, for every shot, what you would expect to hear if you were standing there ("the drawer closing", "street"), or `nothing`: write it before you open any other file.
-5. Write `seen.json` in the project folder: `[{"n":1,"shot":"till","sig":"copied from out/dailies.json","saw":"a cashier packs a coat","size":"medium","hear":"paper bag, till","fits":3,"note":""}]`. Copy `shot` and `sig` from `out/dailies.json`; if `seen.json` exists, replace only the rows of those shots, after writing yours. Without the right `sig` a row does not count: it ties your eyes to the picture you really saw. A tile marked TYPE is made of words on purpose: judge whether it reads at once. A brand name of up to three words stays visible when the film marks it (`name: true` on the text layer): there the name is the picture.
+5. In `note`, for every 0 or 1, name the picture you expected. In `hear`, for every shot, what you would expect to hear if you were standing there ("the drawer closing", "street"), or `nothing`: write it before you open any other file.
+6. Write `seen.json` in the project folder: `[{"n":1,"shot":"till","sig":"copied from out/dailies.json","saw":"a cashier packs a coat","size":"medium","hear":"paper bag, till","fits":3,"note":""}]`. Copy `shot` and `sig` from `out/dailies.json`; if `seen.json` exists, replace only the rows of those shots, after writing yours. Without the right `sig` a row does not count: it ties your eyes to the picture you really saw. A tile marked TYPE is made of words on purpose: judge whether it reads at once. A brand name of up to three words stays visible when the film marks it (`name: true` on the text layer): there the name is the picture.
+
+The head compares the five lines with the one sentence of `brief.md`. "What is different" missing or guessed: the turn is only in the words, back to the cutting room (P1). `proof: none`: a picture is missing, not a caption.
 
 Be a stranger, not a colleague: when in doubt, 1. The reply is one line per 0 or 1, nothing else.
 `dailies` sends back only the shots that changed (picture, colour, effect, words, length) or failed, so later rounds are short.

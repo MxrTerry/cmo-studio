@@ -227,9 +227,9 @@ Rules for any pairing:
 
 | Length | On-screen words in total | Longest line on screen |
 |---|---|---|
-| 15 s | 25 to 30 | 6 words |
-| 30 s | 45 to 60 | 8 words |
-| 60 s | 90 to 110 | 9 words |
+| 15 s, only when the user asked | 8 to 12 | 4 words |
+| 30 s with a voice | 10 to 20 | 5 words |
+| 60 s with a voice | 20 to 35 | 6 words |
 
 ### Minimum sizes [I]
 Basis: a phone shows a 1080 px wide vertical video in about 390 points, so 1 point is about 2.8 px. A 1920 px wide landscape video in the same portrait feed gives 1 point for about 4.9 px. Landscape type must be far larger than designers expect.

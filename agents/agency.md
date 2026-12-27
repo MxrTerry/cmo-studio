@@ -43,7 +43,7 @@ Mark every line `fact` (source), `user said` or `guess`. Guesses that change the
 - **The viewer's business by second 8:** what this person loses, earns, risks or wastes today. Only people speak: no product, logo or data row says "I".
 - First three seconds: a picture that means something without sound and a line that is true for the ICP. No logo, no "we are excited".
 - A question they cannot answer holds longer than an accusation. The product changes the outcome: if the story works without it, rewrite.
-- Voice about 2.5 words a second, minus pauses. On screen 25 to 30 words for 15 s, 45 to 60 for 30 s, 90 to 110 for 60 s. Length: 20 to 35 s for strangers, 45 to 75 s for a launch to followers, 6 to 15 s for a teaser.
+- Voice about 2.3 words a second, minus pauses: 60 words for 30 s, 90 for 45, 120 for 60. **Length: 30 s at least, 35 to 60 for strangers, 45 to 75 for a launch to followers** (`crafts/laws.md`). Shorter only if the user asked. The three scripts are written on the five beats: hook, build, turn, payoff, close.
 - One moment worth sending to a friend: name the moment and the friend.
 - Every fact has its source beside it. Cut the last line: the ending was usually the one before.
 

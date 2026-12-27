@@ -35,6 +35,8 @@ Objects start and stop; nothing real moves at constant speed. Percent of the way
 | `in` | 0/2/13/42 | exits | leaves faster and faster, so the next thing is awaited |
 | `inExpo` | 0/1/3/18 | a dive that ends in a cut | hides everything until the last frames |
 | `back` | 41/82/109/106 | badge, sticker, tick | overshoots about 9% |
+| `S.spring(b)` | by `b` | anything with a weight | a real spring. Past the mark by .5% at .2, 1.7% at .3, 3.8% at .4, 6.8% at .5, 15% at .7: a rebound that people see needs .4 to .6, and on a travel longer than a third of the frame 1.7% is already a lot (`crafts/alive.md`) |
+| `S.windup(a)` | goes back first | heavy or fast things | anticipation in one curve: `S.windup(.06)` |
 | `spring` | 66/114/101/99 | playful, physical objects | overshoots 14% early: never on text people must read |
 | `linear` | 10/25/50/75 | loops, clocks, typing, a move that crosses a cut | any other ease seems to brake at each cut |
 
@@ -282,6 +284,6 @@ const roller = (words, { size = 110, font = 'Geist', weight = 600, color = '#111
 4. Name the one mover of every shot. If you hesitate, remove something.
 5. Can the slowest reader finish every line? Is every number sourced and exact?
 6. Did any signature move happen twice? Remove the weaker one.
-7. Cut 10% of the length. It is nearly always better.
+7. What could go and nobody would miss it? Take it out and give its time to the payoff. Never under the 30 seconds of `laws.md`.
 
 Built from: Vincentwei1021/video-shotcraft (Apache-2.0), Tejashmakwana/motionmaxxing (Apache-2.0), iart-ai/motion-skills (MIT), bangtutorial/bang-motion (MIT), heygen-com/hyperframes (Apache-2.0), nexu-io/html-video (Apache-2.0). Rewritten for this engine; no code copied.
