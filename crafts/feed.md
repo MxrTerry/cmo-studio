@@ -52,3 +52,18 @@ Mechanisms to try, one per film: the finished thing, then the poor version of th
 
 ## 5. After it is out
 At 24 hours write in `learnings.md`: views, share who watched past three seconds (or skipped), average watch time, comments, sends, beside the user's own median. Change **one** thing in the next one. Under a few hundred views a number says nothing: say that, too. Nobody can promise that a film will spread.
+
+**Read it at 12 and at 24 hours, never at one or three.** On one small account, seven trial reels of 27 December 2026: six were near a hundred people in the first evening or the morning after, some in ninety minutes and some in ten hours, and an early reading made us condemn two that were only slow. One reel stopped at 135 views and started again the next morning. What tells them apart is whether they go on **after** the first hundred. [observed, one account]
+- **Two columns, always:** people reached, and people who asked (comments, follows). The reel shown most (883 views at 15 hours) had brought no request; one of the least shown (101) brought the only one. Which film spreads and which film sells may be two different films.
+- **On the insights page in a browser the clock beside the film is the player running,** not the time people stayed. True watch time is in the phone app, or in the publishing tool a day later.
+- **Do not publish a weak film to reach a number,** and give no second opening to a film that did not start.
+
+## 6. The hidden trick: a form to try
+The one reel of those seven that went past the first hundred: a true film of 1895, and Claude hid a cut in it. One case, not a law. What it had and the others did not: something that really happens at once, a task for the eye, an answer that makes you watch again. If you try it:
+1. **Test the trick alone, first, without voice or titles,** on fresh readers who know only the question. It costs nothing. Everybody sees it at once: no film. (One of ours died here: a cut hidden on a crash, seen by four of four.) Nobody can find it even when told: it is not fair, change it.
+2. **Something real happens before second 2, at its true speed.** Old film slowed down to fill a line looks like a stall. Measure how long the action lasts, then write the line over it.
+3. **The task never leaves the screen** until the answer: people leave when it does. The next question arrives before the old card goes. No date and no explanation between the dare and the action.
+4. **The answer is shown, then replayed,** and a replay is announced as a replay.
+5. **Say what is original and what is added,** in the film and in the caption. The trick is on the eye, never on the facts.
+6. **Beside every spoken fact, the words of the source.** A word the source does not have is yours: take it out. (Ours said "four times on one strip"; the source said four exposures, and nothing about the strip.)
+7. Tie the offer to the trick while the picture is still being looked at. An advertisement that begins when the game is over is where people go.

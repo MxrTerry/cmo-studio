@@ -21,7 +21,7 @@ macOS, Linux: `python3 <skill>/scripts/studio.py <command> --project <folder> [o
 | `lint` | small text, unreadable speed, unsafe areas, contrast, dead air, pace | `-Format` |
 | `audio` | writes `mix.wav`, prints loudness per second, music and every effect against the voice | |
 | `joins` | every cut on one page, three frames before and three after: `out/joins-9x16.jpg`. Prints the silence at each join of a voice, pauses of .3 s left inside, sound holes, frames that flash alone near a cut | `-Format 9:16 -From -To` |
-| `render` | the MP4 | `-Quality draft/hd/2k/4k` (HD if you say nothing; 4K only when the user asks for it after seeing the HD) `-Format 16:9/9:16/1:1/4:5 -From -To -Fps -Out`. `-Rate .28 -Out name-light.mp4` = the same film at 28% of the bits, for a chat or a phone (47 s in HD: about 25 MB) |
+| `render` | the MP4 | `-Quality draft/hd/2k/4k` (HD if you say nothing; 4K only when the user asks for it after seeing the HD) `-Format 16:9/9:16/1:1/4:5 -From -To -Fps -Out`. `-Rate .28 -Out name-light.mp4` = the same film at 28% of the bits, for a chat or a phone (47 s in HD: about 25 MB). It stops with "Encoding error" on a busy computer? Make the small copy with `-Quality draft` (37 s: about 20 MB) |
 | `measure` | measures any video in the project: cuts, pace, light, palette, tempo | `-Film out/film.mp4` |
 | `letters` | the same line in several typefaces, on a frame of the film: `out/letters.jpg` | `-Film "line one/line two" -At "Fraunces:wght@400|Archivo:wght@800" -Out assets/frame.jpg` |
 | `dailies` | every shot without words, numbered: `out/blind.jpg`, and `out/dailies.json` with the words. Only new, changed or failed shots | `-N all` for every shot |
@@ -41,7 +41,7 @@ macOS, Linux: `python3 <skill>/scripts/studio.py <command> --project <folder> [o
 | `check` | the gate: one test per department, `out/check-16x9.json` (one file per format). `render` in 2k and 4k needs a PASS of the film as it is now and a `finishing-16x9.json` (same `stamp` as the check) without open P0 or P1. Pieces longer than 3 s count as masters too. HD is free, but until the check passes it is named `trial-` and TRIAL is written on every frame | `-Format 9:16` |
 | `log` | adds a film to `studio-log.json`, one folder up, without rendering (a master does it by itself) | |
 | `score` | the audience gate, reads `audience.json` | |
-| `find` | searches the archive by sector, mood, decade, director or word (Italian too): `out/find.jpg`, `out/find.json` | `-Film "medicine calm"`; `-Quality live` adds open archives and the photographs of Openverse (one of its few daily searches) |
+| `find` | searches the archive by sector, mood, decade, director or word (Italian too): `out/find.jpg`, `out/find.json` | `-Film "medicine calm"`; `-Quality live` adds open archives and the photographs of Openverse (one of its few daily searches). A film found with an id that begins with `nasa:` is not opened by `clip`: give `clip` the direct link of the file |
 | `grab` | frames of a long film without downloading it | `-Film <id> -N 12`, or `-At 232,1007` to save them in `assets/` |
 | `clip` | a few seconds of a film, saved in `assets/`: picture only, no sound, 60 s at most (to keep the sound: `crafts/edit.md` section 13) | `-Film <id> -From 232 -To 238` |
 | `price` | what the shots planned as generated would cost; free, needs no key | `-N <frames> -Quality 1080p` |
