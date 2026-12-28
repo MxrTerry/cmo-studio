@@ -56,6 +56,7 @@ At 24 hours write in `learnings.md`: views, share who watched past three seconds
 **Read it at 12 and at 24 hours, never at one or three.** On one small account, seven trial reels of 27 December 2026: six were near a hundred people in the first evening or the morning after, some in ninety minutes and some in ten hours, and an early reading made us condemn two that were only slow. One reel stopped at 135 views and started again the next morning. What tells them apart is whether they go on **after** the first hundred. [observed, one account]
 - **Two columns, always:** people reached, and people who asked (comments, follows). The reel shown most (883 views at 15 hours) had brought no request; one of the least shown (101) brought the only one. Which film spreads and which film sells may be two different films.
 - **On the insights page in a browser the clock beside the film is the player running,** not the time people stayed. True watch time is in the phone app, or in the publishing tool a day later.
+- **Write the guess first.** `prediction.json` before publishing (`references/idea-machine.md`, last part), the real numbers beside it at 24 hours. A panel that is never compared with reality is only an opinion.
 - **Do not publish a weak film to reach a number,** and give no second opening to a film that did not start.
 
 ## 6. The hidden trick: a form to try

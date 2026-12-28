@@ -99,7 +99,7 @@ Every step leaves a file, so work can stop and resume.
 | 1 | Agency: who, where it is watched, one goal, one sentence, what is real | `brief.md`, `icp.md` | the user agrees with the sentence and the four lines (what, when, cost, not included) |
 | 1b | **Idea room and gate**: at least six ideas, scored, the weak ones killed, the best against an ordinary control | `idea.json` | total above the threshold, no kill rule touched |
 | 2 | Agency writes three scripts of the chosen idea on the five beats; **the lead director** chooses, writes hook, beats, news, silence and `treatment.md`; the direction board votes | `scripts.md`, `direction.json`, `treatment.md` | **APPROVED**, and the user has read the words and the strongest objection |
-| 3 | Audience, twice, order swapped (`references/idea-machine.md`, last part) | `audience.json` | `score` says GO |
+| 3 | Audience, twice, order swapped (`references/idea-machine.md`, last part) | `audience.json`, `prediction.json` | `score` says GO: at least as many stop as for the control. The rest is advice |
 | 4 | Sound room: voice, then **the score of the whole film**, its growth, its one silence | `voice/score.json`, takes, music | the user chose the voice and accepted the cost |
 | 5a | Camera room, inside the lead's rule | `camera.json` | a reason true for each clip alone |
 | 5b | Picture room and look room, side by side | `cues.json`, footage, `look.json` | every phrase has its picture; letters of this film only |
