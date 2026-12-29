@@ -46,4 +46,9 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$V" /tmp/b/cmo-studio.skill --title "CMO Studio $V" --notes "Download cmo-studio.skill and upload it where you manage your skills in Claude."
+        run: |
+          set -e
+          # the notes are the newest entry of docs/CHANGELOG.md, when it is about this version
+          if [ -f docs/CHANGELOG.md ]; then awk -v v="$V" '/^## /{n++; ok=(n==1 && $2==v); next} ok' docs/CHANGELOG.md > /tmp/notes.md; fi
+          printf '\nDownload cmo-studio.skill and upload it where you manage your skills in Claude.\n' >> /tmp/notes.md
+          gh release create "$V" /tmp/b/cmo-studio.skill --title "CMO Studio $V" --notes-file /tmp/notes.md
