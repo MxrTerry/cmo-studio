@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Films made with CMO Studio</title>
+<meta name="description" content="Three finished films made with CMO Studio, a skill for Claude.">
+<style>
+:root{color-scheme:dark;--ink:#f3ead9;--soft:#b3a48c;--ground:#14100b;--line:#3a3025;--sun:#e9b44c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:21px;margin:16px 0 4px}
+p{margin:0;color:var(--soft);max-width:62ch}
+a{color:var(--sun)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--line)}
+header{margin-bottom:28px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:32px;margin-top:48px}
+.pair video{aspect-ratio:9/16}
+.wide video{aspect-ratio:16/9}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>One sentence in. A finished film out.</h1>
+<p>Three films made with <a href="https://github.com/MxrTerry/cmo-studio">CMO Studio</a>, a skill for Claude. Turn the sound on.</p>
+</header>
+<section class="wide" id="launch">
+<video controls preload="none" playsinline poster="demo-launch.webp" src="demo-launch.mp4"></video>
+<h2>The launch film</h2>
+<p>58 seconds, in Italian. Asked, in Italian, as a video to launch CMO Studio that shows its full power in one minute at most. The man in the shop is one and the same shot all along: only light, colour, sound and cut change.</p>
+</section>
+<div class="pair">
+<section id="sorry">
+<video controls preload="none" playsinline poster="demo-sorry.webp" src="demo-sorry.mp4"></video>
+<h2>Which sorry do you forgive?</h2>
+<p>37 seconds. The same word, four kinds of letters, four ways to arrive. Every picture is drawn in code. Made by Claude running CMO Studio for @trribile.</p>
+</section>
+<section id="axe">
+<video controls preload="none" playsinline poster="demo-axe.webp" src="demo-axe.mp4"></video>
+<h2>One hidden cut</h2>
+<p>45 seconds. A trick from an 1895 film in the public domain, explained while the video plays the same trick on you. Made by Claude running CMO Studio for @trribile.</p>
+</section>
+</div>
+<footer><p>Voice, music and most sounds were made with ElevenLabs. CMO Studio is an independent project, not made or endorsed by Anthropic.</p></footer>
+</main>
+</body>
+</html>
